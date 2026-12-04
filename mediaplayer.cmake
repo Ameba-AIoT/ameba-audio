@@ -30,6 +30,7 @@ ameba_add_merge_module_library(playback ${c_CMPT_AUDIO_DIR}/libs/${c_SOC_TYPE}/$
     audio_media_codec_lite
     audio_media_codec_common_amrnb
     audio_media_codec_common_amrwb
+    audio_media_codec_common_pvaac
     audio_media_codec_common_pvmp3
     audio_media_core_standard
     audio_media_core_pico

@@ -57,14 +57,12 @@ if MEDIA_PLAYER_MENU
         config MEDIA_FORMAT_AAC_MENU
             bool "AAC"
             select MEDIA_DEMUX_AAC if WHC_HOST || WHC_NONE
-            select MEDIA_CODEC_HAAC if WHC_HOST || WHC_NONE
-            select THIRD_PARTY_HAAC_MENU
+            select MEDIA_CODEC_PVAAC if WHC_HOST || WHC_NONE
 
         config MEDIA_FORMAT_M4A_MENU
             bool "M4A"
             select MEDIA_DEMUX_MP4 if WHC_HOST || WHC_NONE
-            select MEDIA_CODEC_HAAC if WHC_HOST || WHC_NONE
-            select THIRD_PARTY_HAAC_MENU
+            select MEDIA_CODEC_PVAAC if WHC_HOST || WHC_NONE
 
         config MEDIA_FORMAT_FLAC_MENU
             bool "FLAC"
@@ -161,7 +159,7 @@ config MEDIA_CODEC_PCM
 config MEDIA_CODEC_MP3
     bool
 
-config MEDIA_CODEC_HAAC
+config MEDIA_CODEC_PVAAC
     bool
 
 config MEDIA_CODEC_VORBIS
