@@ -68,6 +68,10 @@ ameba_list_append_if(CONFIG_MEDIA_CODEC_HAAC private_definitions
     MEDIA_CODEC_HAAC
 )
 
+ameba_list_append_if(CONFIG_MEDIA_CODEC_PVAAC private_definitions
+    MEDIA_CODEC_PVAAC
+)
+
 ameba_list_append_if(CONFIG_MEDIA_CODEC_MP3 private_definitions
     MEDIA_CODEC_MP3
 )
