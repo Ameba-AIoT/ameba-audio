@@ -15,6 +15,8 @@
 #ifndef AMEBA_AUDIO_AUDIO_HAL_AMEBASMART_AMEBA_AUDIO_STREAM_RENDER_H
 #define AMEBA_AUDIO_AUDIO_HAL_AMEBASMART_AMEBA_AUDIO_STREAM_RENDER_H
 
+#include "time.h"
+
 #include "audio_hw_compat.h"
 #include "ameba_audio_stream.h"
 
