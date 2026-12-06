@@ -87,7 +87,7 @@ void *CreateMP3Dec(
         const char *name, const void *callbacks,
         void *appData, void **component);
 
-void *CreateHAACDec(
+void *CreatePvAACDec(
         const char *name, const void *callbacks,
         void *appData, void **component);
 
@@ -126,11 +126,9 @@ MediaDecoderConfig gMediaDecoderConfigs[] = {
 #if defined(MEDIA_CODEC_MP3)
     { "mp3", CreateMP3Dec },
 #endif
-#if defined(MEDIA_CODEC_HAAC)
-    { "aac", CreateHAACDec },
-#endif
-#if defined(MEDIA_CODEC_HAAC)
-    { "mp4", CreateHAACDec },
+#if defined(MEDIA_CODEC_PVAAC)
+    { "aac", CreatePvAACDec },
+    { "mp4", CreatePvAACDec },
 #endif
 #if defined(MEDIA_CODEC_PCM)
     { "flac", CreatePCMDec },
