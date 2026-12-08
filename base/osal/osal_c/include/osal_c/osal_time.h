@@ -50,7 +50,6 @@ void osal_usleep(uint32_t usec);
 
 int32_t osal_get_time(osal_clock_t clock, osal_timespec *time);
 int64_t osal_get_sys_time_ms(osal_clock_t clock);
-int64_t osal_get_sys_time_us(osal_clock_t clock);
 int64_t osal_get_sys_time_ns(osal_clock_t clock);
 int64_t osal_get_debug_time_us(osal_clock_t clock);
 
