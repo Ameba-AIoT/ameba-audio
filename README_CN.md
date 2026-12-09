@@ -52,7 +52,6 @@ ameba-audio/
 ├── audio_driver/        # Codec / 功放驱动（如 HT513、dummy amp）
 ├── media_registry/      # demuxer 与 codec 的运行时注册表
 ├── base/                # 基础工具：cutils、log、osal、xlib
-├── foundation/          # AHandler / ALooper / AMessage 消息框架
 ├── configs/             # 音频策略与编译期硬件配置
 ├── cmds/                # 控制台命令：aplay、arecord、player、equalizer、vad …
 ├── examples/            # 可运行示例（HAL render/capture、manager、speexdsp …）
