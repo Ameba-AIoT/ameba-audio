@@ -64,7 +64,6 @@ ameba_list_append(private_includes
     ${c_CMPT_AUDIO_DIR}/base/cutils/include
     ${c_CMPT_AUDIO_DIR}/base/log/include
     ${c_CMPT_AUDIO_DIR}/base/osal/osal_c/include
-    ${c_CMPT_AUDIO_DIR}/foundation/include
     ${c_CMPT_AUDIO_DIR}/apps/speechmind/src
     ${CMAKE_CURRENT_SOURCE_DIR}
     ${c_COMPONENT_DIR}/os/freertos/freertos_posix/FreeRTOS-Plus-POSIX/include
