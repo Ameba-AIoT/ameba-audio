@@ -52,7 +52,6 @@ ameba-audio/
 ├── audio_driver/        # Codec / amplifier drivers (e.g. HT513, dummy amp)
 ├── media_registry/      # Runtime registry of demuxers and codecs
 ├── base/                # Utilities: cutils, log, osal, xlib
-├── foundation/          # AHandler / ALooper / AMessage message framework
 ├── configs/             # Audio policy and build-time hardware configs
 ├── cmds/                # Console commands: aplay, arecord, player, equalizer, vad …
 ├── examples/            # Runnable examples (HAL render/capture, manager, speexdsp …)
