@@ -74,7 +74,7 @@ void example_audio_manager_thread(void *param)
 		sinks[0].type = AUDIO_PATCH_NODE_DEVICE;
 		sinks[0].node.device = DEVICE_OUT_SPEAKER;
 
-		int32_t patch_index = AudioManager_CreateAudioPatch(audio_manager, 1, sources, 1, sinks);
+		int patch_index = AudioManager_CreateAudioPatch(audio_manager, 1, sources, 1, sinks);
 
 		if (sinks[0].node.device == DEVICE_OUT_SPEAKER) {
 			AudioControl_SetHardwareVolume(0.5, 0.5);
@@ -99,7 +99,7 @@ void example_audio_manager_thread(void *param)
 	}
 #else
 		while (1) {
-			EXAMPLE_MANAGER_DEBUG("patch:%ld, LOOP I2S IN -> I2S OUT \n", patch_index);
+			EXAMPLE_MANAGER_DEBUG("patch:%d, LOOP I2S IN -> I2S OUT \n", patch_index);
 			rtos_time_delay_ms(10000);
 		}
 #endif

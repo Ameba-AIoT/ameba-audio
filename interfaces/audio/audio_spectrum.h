@@ -102,15 +102,15 @@ void AudioSpectrum_Destroy(struct AudioSpectrum *spectrum);
  * For example AUDIO_SPECTRUM_SESSION_OUTPUT_PRIMARY feeds the final PCM of the
  * primary output thread to the analyzer.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | the operation is invalid.
- * AUDIO_ERR_INVALID_PARAM | the params are invalid.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | the operation is invalid.
+ * AMEDIA_ERR_INVALID_PARAM | the params are invalid.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioSpectrum_Init(struct AudioSpectrum *spectrum, int32_t priority, int32_t session);
+int AudioSpectrum_Init(struct AudioSpectrum *spectrum, int32_t priority, int32_t session);
 
 /**
  * @brief Set AudioSpectrum enable or disable.
@@ -119,14 +119,14 @@ int32_t AudioSpectrum_Init(struct AudioSpectrum *spectrum, int32_t priority, int
  * @param spectrum is the pointer of struct AudioSpectrum.
  * @param enabled true means enable, false means disable.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | the operation is invalid.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | the operation is invalid.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioSpectrum_SetEnabled(struct AudioSpectrum *spectrum, bool enabled);
+int AudioSpectrum_SetEnabled(struct AudioSpectrum *spectrum, bool enabled);
 
 /**
  * @brief Set the FFT size (capture size) of the analyzer.
@@ -135,15 +135,15 @@ int32_t AudioSpectrum_SetEnabled(struct AudioSpectrum *spectrum, bool enabled);
  * @param spectrum is the pointer of struct AudioSpectrum.
  * @param size is the FFT size in samples.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | the operation is invalid.
- * AUDIO_ERR_INVALID_PARAM | the params are invalid.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | the operation is invalid.
+ * AMEDIA_ERR_INVALID_PARAM | the params are invalid.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioSpectrum_SetCaptureSize(struct AudioSpectrum *spectrum, uint32_t size);
+int AudioSpectrum_SetCaptureSize(struct AudioSpectrum *spectrum, uint32_t size);
 
 /**
  * @brief Get the FFT size (capture size) of the analyzer.
@@ -177,15 +177,15 @@ int32_t AudioSpectrum_GetSamplingRate(struct AudioSpectrum *spectrum);
  * @param float_count is the number of floats the fft buffer can hold; it should
  * be at least GetCaptureSize() + 2.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | the operation is invalid.
- * AUDIO_ERR_INVALID_PARAM | the params are invalid.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | the operation is invalid.
+ * AMEDIA_ERR_INVALID_PARAM | the params are invalid.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioSpectrum_GetFft(struct AudioSpectrum *spectrum, float *fft, uint32_t float_count);
+int AudioSpectrum_GetFft(struct AudioSpectrum *spectrum, float *fft, uint32_t float_count);
 
 /** @} End of AudioSpectrum_Functions group */
 

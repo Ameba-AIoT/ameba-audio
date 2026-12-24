@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -36,6 +36,8 @@
 #ifndef AMEBA_AUDIO_INTERFACES_HARDWARE_AUDIO_AUDIO_HW_STREAM_H
 #define AMEBA_AUDIO_INTERFACES_HARDWARE_AUDIO_AUDIO_HW_STREAM_H
 
+#include <sys/types.h>
+
 #include "hardware/audio/audio_hw_types.h"
 
 #ifdef __cplusplus
@@ -63,7 +65,7 @@ struct AudioHwStream {
 	 * @param stream is the pointer of the audio stream.
 	 * @param rate is the sampling rate set to the audio stream.
 	 */
-	int32_t (*SetSampleRate)(struct AudioHwStream *stream, uint32_t rate);
+	int (*SetSampleRate)(struct AudioHwStream *stream, uint32_t rate);
 
 	/**
 	 * @brief Get size of input/output buffer in bytes for this stream for AudioHwStream,
@@ -90,7 +92,7 @@ struct AudioHwStream {
 	 * @return Returns 0 if the operation is successful;
 	 * returns < 0 if error happens.
 	 */
-	int32_t (*SetChannels)(const struct AudioHwStream *stream, uint32_t channel);
+	int (*SetChannels)(const struct AudioHwStream *stream, uint32_t channel);
 
 	/**
 	 * @brief Return the audio format for AudioHwStream.
@@ -108,7 +110,7 @@ struct AudioHwStream {
 	 * @return Returns 0 if the operation is successful;
 	 * returns < 0 if error happens.
 	 */
-	int32_t (*SetFormat)(struct AudioHwStream *stream, enum AudioHwFormat format);
+	int (*SetFormat)(struct AudioHwStream *stream, enum AudioHwFormat format);
 
 	/**
 	 * @brief Notify audio stream to standby.
@@ -117,7 +119,7 @@ struct AudioHwStream {
 	 * @return Returns 0 if the operation is successful;
 	 * returns < 0 if error happens.
 	 */
-	int32_t (*Standby)(struct AudioHwStream *stream);
+	int (*Standby)(struct AudioHwStream *stream);
 
 	/**
 	 * @brief dump audio stream status.
@@ -126,7 +128,7 @@ struct AudioHwStream {
 	 * @return Returns 0 if the operation is successful;
 	 * returns < 0 if error happens.
 	 */
-	int32_t (*Dump)(const struct AudioHwStream *stream, int32_t fd);
+	int (*Dump)(const struct AudioHwStream *stream, int32_t fd);
 
 	/**
 	 * @brief set audio stream parameters.
@@ -136,7 +138,7 @@ struct AudioHwStream {
 	 * @return Returns 0 if the operation is successful;
 	 * returns < 0 if error happens.
 	 */
-	int32_t (*SetParameters)(struct AudioHwStream *stream, const char *strs);
+	int (*SetParameters)(struct AudioHwStream *stream, const char *strs);
 
 	/**
 	 * @brief get audio stream parameters.
@@ -154,7 +156,7 @@ struct AudioHwStream {
 	 * @return Returns returns buffer status.
 	 * returns < 0 if error happens.
 	 */
-	int32_t (*GetBufferStatus)(struct AudioHwStream *stream);
+	ssize_t (*GetBufferStatus)(struct AudioHwStream *stream);
 };
 
 #ifdef __cplusplus

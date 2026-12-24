@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-#include "errno.h"
+#include "audio_hw_errnos.h"
 
 #include "audio_hw_debug.h"
 
@@ -154,7 +154,7 @@ struct string_cell *string_cells_create_from_str(const char *string)
 
 }
 
-int32_t string_cells_has_key(struct string_cell *cell_head, const char *key)
+bool string_cells_has_key(struct string_cell *cell_head, const char *key)
 {
 	struct string_cell *cell_iterate = cell_head;
 	while (cell_iterate != NULL) {
@@ -166,14 +166,14 @@ int32_t string_cells_has_key(struct string_cell *cell_head, const char *key)
 		HAL_AUDIO_VERBOSE("%s cell_iterate->key:%s, key:%s", __func__, cell_iterate->key, key);
 		if (!strcmp(cell_iterate->key, key)) {
 			HAL_AUDIO_VERBOSE("found key");
-			return TRUE;
+			return true;
 		}
 		cell_iterate = cell_iterate->next;
 	}
-	return FALSE;
+	return false;
 }
 
-int32_t string_cells_get_str(struct string_cell *cell_head, const char *key, char *val,
+ssize_t string_cells_get_str(struct string_cell *cell_head, const char *key, char *val,
 						 int32_t len)
 {
 	struct string_cell *cell_iterate = cell_head;
@@ -191,10 +191,10 @@ int32_t string_cells_get_str(struct string_cell *cell_head, const char *key, cha
 		cell_iterate = cell_iterate->next;
 	}
 
-	return -ENOENT;
+	return AUDIO_HW_ERR_NOT_FOUND;
 }
 
-int32_t string_cells_get_int(struct string_cell *cell_head, const char *key, int32_t *val)
+int string_cells_get_int(struct string_cell *cell_head, const char *key, int32_t *val)
 {
 	struct string_cell *cell_iterate = cell_head;
 	while (cell_iterate != NULL) {
@@ -207,7 +207,7 @@ int32_t string_cells_get_int(struct string_cell *cell_head, const char *key, int
 		if (!strcmp(cell_iterate->key, key)) {
 			char *value = cell_iterate->value;
 			if (!value) {
-				return -ENOENT;
+				return AUDIO_HW_ERR_NOT_FOUND;
 			}
 			char *end;
 			*val = (int32_t)strtol(value, &end, 0);
@@ -219,5 +219,5 @@ int32_t string_cells_get_int(struct string_cell *cell_head, const char *key, int
 		cell_iterate = cell_iterate->next;
 	}
 
-	return -EINVAL;
+	return AUDIO_HW_ERR_INVALID_PARAM;
 }

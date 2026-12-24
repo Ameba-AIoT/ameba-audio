@@ -55,7 +55,6 @@
 
 #include "audio/audio_service.h"
 #include "audio/audio_drc.h"
-#include "common/audio_errnos.h"
 
 #include "audio_cmd_common.h"
 
@@ -137,7 +136,7 @@ static void DrcTask(void *param)
         goto done;
     }
 
-    if (AudioDrc_Init(drc, 0, 0) != AUDIO_OK) {
+    if (AudioDrc_Init(drc, 0, 0) != AMEDIA_OK) {
         RTK_LOGS(LOG_TAG, RTK_LOG_ALWAYS, "AudioDrc_Init failed\n");
         AudioDrc_Destroy(drc);
         goto done;
@@ -145,7 +144,7 @@ static void DrcTask(void *param)
 
     /* Mode MUST be set before SetEnabled(true); the framework rejects mode
      * changes on an enabled DRC. */
-    if (AudioDrc_SetMode(drc, p->mode) != AUDIO_OK) {
+    if (AudioDrc_SetMode(drc, p->mode) != AMEDIA_OK) {
         RTK_LOGS(LOG_TAG, RTK_LOG_ALWAYS,
                  "AudioDrc_SetMode(%d) failed, is any AudioTrack running?\n", p->mode);
         AudioDrc_Destroy(drc);
@@ -153,7 +152,7 @@ static void DrcTask(void *param)
     }
 
     if (p->mode == AUDIO_DRC_MODE_MULTI_BANDS) {
-        if (AudioDrc_SetMultiBandsConfig(drc, &DRC_CFG_MULTI) != AUDIO_OK) {
+        if (AudioDrc_SetMultiBandsConfig(drc, &DRC_CFG_MULTI) != AMEDIA_OK) {
             RTK_LOGS(LOG_TAG, RTK_LOG_ALWAYS, "AudioDrc_SetMultiBandsConfig failed\n");
             AudioDrc_Destroy(drc);
             goto done;
@@ -163,7 +162,7 @@ static void DrcTask(void *param)
                  (int)DRC_CFG_MULTI.split_freq.fc_lo,
                  (int)DRC_CFG_MULTI.split_freq.fc_hi);
     } else {
-        if (AudioDrc_SetConfig(drc, &DRC_CFG_SINGLE) != AUDIO_OK) {
+        if (AudioDrc_SetConfig(drc, &DRC_CFG_SINGLE) != AMEDIA_OK) {
             RTK_LOGS(LOG_TAG, RTK_LOG_ALWAYS, "AudioDrc_SetConfig failed\n");
             AudioDrc_Destroy(drc);
             goto done;
@@ -174,7 +173,7 @@ static void DrcTask(void *param)
                  (int)(DRC_CFG_SINGLE.makeup_gain * 100.0f));
     }
 
-    if (AudioDrc_SetEnabled(drc, true) != AUDIO_OK) {
+    if (AudioDrc_SetEnabled(drc, true) != AMEDIA_OK) {
         RTK_LOGS(LOG_TAG, RTK_LOG_ALWAYS, "AudioDrc_SetEnabled failed\n");
         AudioDrc_Destroy(drc);
         goto done;

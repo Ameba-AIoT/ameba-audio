@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -28,7 +28,7 @@
 #include <string.h>
 
 #include "audio_hw_debug.h"
-#include "audio_hw_osal_errnos.h"
+#include "audio_hw_errnos.h"
 #include "hardware/audio/audio_hw_vad.h"
 
 #include "ameba_audio_vad.h"
@@ -80,15 +80,15 @@ static int parse_uint_kv(const char *strs, const char *key, uint32_t *out)
  * Vtable ops — each one is a thin forwarder onto ameba_audio_vad_*.
  *----------------------------------------------------------------------------*/
 
-static int32_t primary_audio_hw_vad_init(struct AudioHwVad *base, const struct AudioHwVadConfig *cfg)
+static int primary_audio_hw_vad_init(struct AudioHwVad *base, const struct AudioHwVadConfig *cfg)
 {
     struct PrimaryAudioHwVad *self = (struct PrimaryAudioHwVad *)base;
     if (!self || !cfg) {
-        return HAL_OSAL_ERR_NO_INIT;
+        return AUDIO_HW_ERR_NO_INIT;
     }
     if (self->initialised) {
         HAL_AUDIO_ERROR("PrimaryAudioHwVad: already initialised");
-        return HAL_OSAL_ERR_INVALID_OPERATION;
+        return AUDIO_HW_ERR_INVALID_OPERATION;
     }
 
     struct AmebaAudioVadConfig low_cfg;
@@ -96,34 +96,34 @@ static int32_t primary_audio_hw_vad_init(struct AudioHwVad *base, const struct A
 
     self->lower = ameba_audio_vad_open(&low_cfg);
     if (!self->lower) {
-        return HAL_OSAL_ERR_NO_MEMORY;
+        return AUDIO_HW_ERR_NO_MEMORY;
     }
 
     self->initialised = true;
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
-static int32_t primary_audio_hw_vad_start(struct AudioHwVad *base)
+static int primary_audio_hw_vad_start(struct AudioHwVad *base)
 {
     struct PrimaryAudioHwVad *self = (struct PrimaryAudioHwVad *)base;
     if (!self || !self->initialised) {
-        return HAL_OSAL_ERR_NO_INIT;
+        return AUDIO_HW_ERR_NO_INIT;
     }
-    int32_t ret = ameba_audio_vad_arm(self->lower);
-    if (ret == HAL_OSAL_OK) {
+    int ret = ameba_audio_vad_arm(self->lower);
+    if (ret == AUDIO_HW_OK) {
         self->running = true;
     }
     return ret;
 }
 
-static int32_t primary_audio_hw_vad_stop(struct AudioHwVad *base)
+static int primary_audio_hw_vad_stop(struct AudioHwVad *base)
 {
     struct PrimaryAudioHwVad *self = (struct PrimaryAudioHwVad *)base;
     if (!self || !self->initialised) {
-        return HAL_OSAL_ERR_NO_INIT;
+        return AUDIO_HW_ERR_NO_INIT;
     }
-    int32_t ret = ameba_audio_vad_disarm(self->lower);
-    if (ret == HAL_OSAL_OK) {
+    int ret = ameba_audio_vad_disarm(self->lower);
+    if (ret == AUDIO_HW_OK) {
         self->running = false;
     }
     return ret;
@@ -142,65 +142,65 @@ static void primary_audio_hw_vad_deinit(struct AudioHwVad *base)
     self->running     = false;
 }
 
-static int32_t primary_audio_hw_vad_wait(struct AudioHwVad *base, uint32_t timeout_ms)
+static int primary_audio_hw_vad_wait(struct AudioHwVad *base, uint32_t timeout_ms)
 {
     struct PrimaryAudioHwVad *self = (struct PrimaryAudioHwVad *)base;
     if (!self || !self->initialised) {
-        return HAL_OSAL_ERR_NO_INIT;
+        return AUDIO_HW_ERR_NO_INIT;
     }
     return ameba_audio_vad_wait_wakeup(self->lower, timeout_ms);
 }
 
-static int32_t primary_audio_hw_vad_read_lookback(struct AudioHwVad *base,
+static ssize_t primary_audio_hw_vad_read_lookback(struct AudioHwVad *base,
         void *buffer, size_t buffer_bytes)
 {
     struct PrimaryAudioHwVad *self = (struct PrimaryAudioHwVad *)base;
     if (!self || !self->initialised) {
-        return HAL_OSAL_ERR_NO_INIT;
+        return AUDIO_HW_ERR_NO_INIT;
     }
     return ameba_audio_vad_read_lookback(self->lower, buffer, buffer_bytes);
 }
 
-static int32_t primary_audio_hw_vad_prepare_record(struct AudioHwVad *base)
+static int primary_audio_hw_vad_prepare_record(struct AudioHwVad *base)
 {
     struct PrimaryAudioHwVad *self = (struct PrimaryAudioHwVad *)base;
     if (!self || !self->initialised) {
-        return HAL_OSAL_ERR_NO_INIT;
+        return AUDIO_HW_ERR_NO_INIT;
     }
     return ameba_audio_vad_switch_to_record(self->lower);
 }
 
-static int32_t primary_audio_hw_vad_rearm(struct AudioHwVad *base)
+static int primary_audio_hw_vad_rearm(struct AudioHwVad *base)
 {
     struct PrimaryAudioHwVad *self = (struct PrimaryAudioHwVad *)base;
     if (!self || !self->initialised) {
-        return HAL_OSAL_ERR_NO_INIT;
+        return AUDIO_HW_ERR_NO_INIT;
     }
-    int32_t ret = ameba_audio_vad_rearm_full(self->lower);
-    if (ret == HAL_OSAL_OK) {
+    int ret = ameba_audio_vad_rearm_full(self->lower);
+    if (ret == AUDIO_HW_OK) {
         self->running = true;
     }
     return ret;
 }
 
-static int32_t primary_audio_hw_vad_register_callback(struct AudioHwVad *base,
+static int primary_audio_hw_vad_register_callback(struct AudioHwVad *base,
         AudioHwVadWakeCallback cb, void *user)
 {
     struct PrimaryAudioHwVad *self = (struct PrimaryAudioHwVad *)base;
     if (!self) {
-        return HAL_OSAL_ERR_NO_INIT;
+        return AUDIO_HW_ERR_NO_INIT;
     }
     if (self->lower) {
         ameba_audio_vad_set_wake_cb(self->lower, (AmebaAudioVadWakeCb)cb, user);
     }
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
-static int32_t primary_audio_hw_vad_set_parameters(struct AudioHwVad *base, const char *strs)
+static int primary_audio_hw_vad_set_parameters(struct AudioHwVad *base, const char *strs)
 {
     struct PrimaryAudioHwVad *self = (struct PrimaryAudioHwVad *)base;
     if (!self || !self->initialised || !strs) {
-        return HAL_OSAL_ERR_NO_INIT;
+        return AUDIO_HW_ERR_NO_INIT;
     }
 
     struct AmebaAudioVadConfig low_cfg;

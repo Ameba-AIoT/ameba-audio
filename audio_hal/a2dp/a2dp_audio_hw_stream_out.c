@@ -1,5 +1,5 @@
 /*
-* Copyright (c) 2025 Realtek, LLC.
+* Copyright (c) 2026 Realtek Semiconductor Corp.
 * All rights reserved.
 *
 * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -16,7 +16,7 @@
 #include "os_wrapper.h"
 
 #include "audio_hw_compat.h"
-#include "audio_hw_osal_errnos.h"
+#include "audio_hw_errnos.h"
 #include "audio_hw_debug.h"
 #include "audio_hw_params_handle.h"
 #include "ameba_audio_stream_buffer.h"
@@ -85,11 +85,11 @@ static uint32_t A2dpGetStreamOutSampleRate(const struct AudioHwStream *stream)
     return out->sample_rate;
 }
 
-static int32_t A2dpSetStreamOutSampleRate(struct AudioHwStream *stream, uint32_t rate)
+static int A2dpSetStreamOutSampleRate(struct AudioHwStream *stream, uint32_t rate)
 {
     struct A2dpAudioHwStreamOut *out = (struct A2dpAudioHwStreamOut *)stream;
     out->sample_rate = rate;
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
 static size_t A2dpGetStreamOutBufferSize(const struct AudioHwStream *stream)
@@ -106,12 +106,12 @@ static uint32_t A2dpGetStreamOutChannels(const struct AudioHwStream *stream)
     return out->channel_count;
 }
 
-static int32_t A2dpSetStreamOutChannels(const struct AudioHwStream *stream, uint32_t channel)
+static int A2dpSetStreamOutChannels(const struct AudioHwStream *stream, uint32_t channel)
 {
     struct A2dpAudioHwStreamOut *out = (struct A2dpAudioHwStreamOut *)stream;
 
     out->channel_count = channel;
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
 static enum AudioHwFormat A2dpGetStreamOutFormat(const struct AudioHwStream *stream)
@@ -121,28 +121,28 @@ static enum AudioHwFormat A2dpGetStreamOutFormat(const struct AudioHwStream *str
     return out->format;
 }
 
-static int32_t A2dpSetStreamOutFormat(struct AudioHwStream *stream, enum AudioHwFormat format)
+static int A2dpSetStreamOutFormat(struct AudioHwStream *stream, enum AudioHwFormat format)
 {
     (void) stream;
     (void) format;
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
 /* must be called with hw device and output stream mutexes locked */
-static int32_t DoStandbyOutput(struct A2dpAudioHwStreamOut *out)
+static int DoStandbyOutput(struct A2dpAudioHwStreamOut *out)
 {
     if (!out->standby) {
         out->standby = 1;
     }
 
     HAL_AUDIO_INFO("a2dp standby");
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
-static int32_t A2dpStandbyStreamOut(struct AudioHwStream *stream)
+static int A2dpStandbyStreamOut(struct AudioHwStream *stream)
 {
     struct A2dpAudioHwStreamOut *out = (struct A2dpAudioHwStreamOut *)stream;
-    int32_t status;
+    int status;
 
     //rtos_mutex_take(out->pri_card->lock, MUTEX_WAIT_TIMEOUT);
     rtos_mutex_take(out->lock, MUTEX_WAIT_TIMEOUT);
@@ -153,26 +153,26 @@ static int32_t A2dpStandbyStreamOut(struct AudioHwStream *stream)
     return status;
 }
 
-static int32_t A2dpDumpStreamOut(const struct AudioHwStream *stream, int32_t fd)
+static int A2dpDumpStreamOut(const struct AudioHwStream *stream, int32_t fd)
 {
     (void) stream;
     (void) fd;
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
-static int32_t A2dpGetStreamOutBufferStatus(struct AudioHwStream *stream)
+static ssize_t A2dpGetStreamOutBufferStatus(struct AudioHwStream *stream)
 {
     struct A2dpAudioHwStreamOut *out = (struct A2dpAudioHwStreamOut *)stream;
     if (!out) {
         HAL_AUDIO_ERROR("A2dpGetStreamOutBufferStatus stream_out is not initialized");
-        return HAL_OSAL_ERR_NO_INIT;
+        return AUDIO_HW_ERR_NO_INIT;
     }
 
     //todo
     return 0;
 }
 
-static int32_t A2dpSetStreamOutParameters(struct AudioHwStream *stream, const char *str_pairs)
+static int A2dpSetStreamOutParameters(struct AudioHwStream *stream, const char *str_pairs)
 {
     HAL_AUDIO_INFO("%s, keys = %s", __FUNCTION__, str_pairs);
     struct A2dpAudioHwStreamOut *out = (struct A2dpAudioHwStreamOut *)stream;
@@ -186,7 +186,7 @@ static int32_t A2dpSetStreamOutParameters(struct AudioHwStream *stream, const ch
     }
 
     string_cells_destroy(cells);
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
 static char *A2dpGetStreamOutParameters(const struct AudioHwStream *stream, const char *keys)
@@ -203,13 +203,13 @@ static uint32_t A2dpGetStreamOutLatency(const struct AudioHwStreamOut *stream)
     return 0;
 }
 
-static int32_t A2dpGetPresentationPosition(const struct AudioHwStreamOut *stream, uint64_t *frames, struct timespec *timestamp)
+static int A2dpGetPresentationPosition(const struct AudioHwStreamOut *stream, uint64_t *frames, struct timespec *timestamp)
 {
     (void) frames;
     (void) timestamp;
 
     struct A2dpAudioHwStreamOut *out = (struct A2dpAudioHwStreamOut *)stream;
-    int32_t ret = -1;
+    int ret = -1;
 
     rtos_mutex_take(out->lock, MUTEX_WAIT_TIMEOUT);
     //todo
@@ -218,10 +218,10 @@ static int32_t A2dpGetPresentationPosition(const struct AudioHwStreamOut *stream
     return ret;
 }
 
-static int32_t A2dpGetPresentTime(const struct AudioHwStreamOut *stream, int64_t *now_ns, int64_t *audio_ns)
+static int A2dpGetPresentTime(const struct AudioHwStreamOut *stream, int64_t *now_ns, int64_t *audio_ns)
 {
     struct A2dpAudioHwStreamOut *out = (struct A2dpAudioHwStreamOut *)stream;
-    int32_t ret = -1;
+    int ret = -1;
     (void) now_ns;
     (void) audio_ns;
 
@@ -239,15 +239,15 @@ static int64_t A2dpGetTriggerTime(const struct AudioHwStreamOut *stream)
     return 0;
 }
 
-static int32_t A2dpSetStreamOutVolume(struct AudioHwStreamOut *stream, float left,
-                                    float right)
+static int A2dpSetStreamOutVolume(struct AudioHwStreamOut *stream, float left,
+                                  float right)
 {
     HAL_AUDIO_VERBOSE("A2dpSetStreamOutVolume enter, left: %f, right: %f", left, right);
     (void) stream;
     (void) left;
     (void) right;
     //todo set a2dp volume.
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
 int32_t a2dp_hal_buffer_read(int8_t *buffer, int32_t bytes)
@@ -257,7 +257,7 @@ int32_t a2dp_hal_buffer_read(int8_t *buffer, int32_t bytes)
 
     if (!k_out) {
         HAL_AUDIO_WARN("a2dp wait for init");
-        return HAL_OSAL_ERR_NO_INIT;
+        return AUDIO_HW_ERR_NO_INIT;
     }
     remain_size = ameba_audio_stream_buffer_get_remain_size(k_out->rb);
 
@@ -277,12 +277,12 @@ int32_t a2dp_hal_buffer_read(int8_t *buffer, int32_t bytes)
 }
 
 /* must be called with hw device and output stream mutexes locked */
-static int32_t StartAudioHwStreamOut(struct A2dpAudioHwStreamOut *out)
+static int StartAudioHwStreamOut(struct A2dpAudioHwStreamOut *out)
 {
     HAL_AUDIO_VERBOSE("start output stream enter");
 
     (void) out;
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
 static ssize_t A2dpStreamOutWrite(struct AudioHwStreamOut *stream, const void *buffer,
@@ -291,7 +291,7 @@ static ssize_t A2dpStreamOutWrite(struct AudioHwStreamOut *stream, const void *b
     (void) block;
     HAL_AUDIO_VERBOSE("write:%ld", bytes);
 
-    int32_t ret = 0;
+    int ret = 0;
     struct A2dpAudioHwStreamOut *out = (struct A2dpAudioHwStreamOut *)stream;
 
     size_t frame_size = A2dpAudioHwStreamOutFrameSize((const struct AudioHwStreamOut *)stream);

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -30,14 +30,14 @@
 typedef _Atomic(uint32_t)       atomic_uint;
 
 AUDIO_HAL_ATOMIC_INLINE
-int32_t AudioHALAtomicCompareAddSwap(volatile uint32_t *addr, uint32_t *oldvalue, uint32_t *newvalue)
+bool AudioHALAtomicCompareAddSwap(volatile uint32_t *addr, uint32_t *oldvalue, uint32_t *newvalue)
 {
 	return __iar_atomic_compare_exchange_strong((volatile atomic_uint *)addr, (atomic_uint *)oldvalue, (atomic_uint)(*newvalue), __MEMORY_ORDER_SEQ_CST__,
 			__MEMORY_ORDER_SEQ_CST__);
 }
 #else
 AUDIO_HAL_ATOMIC_INLINE
-int32_t AudioHALAtomicCompareAddSwap(volatile uint32_t *addr, uint32_t *oldvalue, uint32_t *newvalue)
+bool AudioHALAtomicCompareAddSwap(volatile uint32_t *addr, uint32_t *oldvalue, uint32_t *newvalue)
 {
 	return __atomic_compare_exchange(addr, oldvalue, newvalue,
 									 false,

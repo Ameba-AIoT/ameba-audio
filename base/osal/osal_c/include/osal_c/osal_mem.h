@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -17,35 +17,56 @@
 #define AMEBA_BASE_OSAL_OSAL_C_INCLUDE_OSAL_C_OSAL_MEM_H
 
 #include <stddef.h>
+#include <stdlib.h>
+
+#include "osal_c/osal_macros.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-typedef enum {
-    OSAL_MEM_COMMON,
-    OSAL_MEM_TAG_MAX
-} osal_memory_tag_t;
-
-void *osal_malloc_type(osal_memory_tag_t type, size_t size);
-void *osal_calloc_type(osal_memory_tag_t type, size_t size);
-void *osal_realloc_type(osal_memory_tag_t type, void *p, size_t size);
-void  osal_free_type(osal_memory_tag_t type, void *p);
-
-static inline void *osal_malloc(size_t size) {
-    return osal_malloc_type(OSAL_MEM_COMMON, size);
+/**
+ * @brief Allocate @p size bytes, uninitialized.
+ *
+ * @param[in] size Number of bytes.
+ * @return The memory, or NULL if it could not be allocated.
+ */
+OSAL_STATIC_INLINE
+void *osal_malloc(size_t size) {
+    return malloc(size);
 }
 
-static inline void *osal_calloc(size_t size) {
-    return osal_calloc_type(OSAL_MEM_COMMON, size);
+/**
+ * @brief Allocate @p size bytes, zero-filled.
+ *
+ * @param[in] size Number of bytes.
+ * @return The memory, or NULL if it could not be allocated.
+ */
+OSAL_STATIC_INLINE
+void *osal_calloc(size_t size) {
+    return calloc(1, size);
 }
 
-static inline void *osal_realloc(void *p, size_t size) {
-    return osal_realloc_type(OSAL_MEM_COMMON, p, size);
+/**
+ * @brief Resize memory from osal_malloc() / osal_calloc() / osal_realloc().
+ *
+ * @param[in] p    Memory to resize; NULL behaves like osal_malloc().
+ * @param[in] size New size in bytes.
+ * @return The resized memory, or NULL if it could not be resized (@p p is then left unchanged).
+ */
+OSAL_STATIC_INLINE
+void *osal_realloc(void *p, size_t size) {
+    return realloc(p, size);
 }
 
-static inline void  osal_free(void *p) {
-    osal_free_type(OSAL_MEM_COMMON, p);
+/**
+ * @brief Free memory from osal_malloc() / osal_calloc() / osal_realloc().
+ *
+ * @param[in] p Memory to free; NULL does nothing.
+ */
+OSAL_STATIC_INLINE
+void osal_free(void *p) {
+    free(p);
 }
 
 #ifdef __cplusplus

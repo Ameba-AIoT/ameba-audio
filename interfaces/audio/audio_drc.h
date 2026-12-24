@@ -177,15 +177,15 @@ void AudioDrc_Destroy(struct AudioDrc *drc);
  * @param priority designed for future use, now please set 0.
  * @param session designed for future use, now please set 0.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | the operation is invalid.
- * AUDIO_ERR_INVALID_PARAM | the params are invalid.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | the operation is invalid.
+ * AMEDIA_ERR_INVALID_PARAM | the params are invalid.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioDrc_Init(struct AudioDrc *drc, int32_t priority, int32_t session);
+int AudioDrc_Init(struct AudioDrc *drc, int32_t priority, int32_t session);
 
 /**
  * @brief Set AudioDrc enable or disable.
@@ -196,14 +196,14 @@ int32_t AudioDrc_Init(struct AudioDrc *drc, int32_t priority, int32_t session);
  * @param drc is the pointer of struct AudioDrc.
  * @param enabled true means enable, false means disable.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | the operation is invalid.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | the operation is invalid.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioDrc_SetEnabled(struct AudioDrc *drc, bool enabled);
+int AudioDrc_SetEnabled(struct AudioDrc *drc, bool enabled);
 
 /**
  * @brief Select single-band or three-band DRC.
@@ -214,15 +214,15 @@ int32_t AudioDrc_SetEnabled(struct AudioDrc *drc, bool enabled);
  * @param drc is the pointer of struct AudioDrc.
  * @param mode one of AUDIO_DRC_MODE_SINGLE_BAND or AUDIO_DRC_MODE_MULTI_BANDS.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | the operation is invalid.
- * AUDIO_ERR_INVALID_PARAM | the params are invalid.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | the operation is invalid.
+ * AMEDIA_ERR_INVALID_PARAM | the params are invalid.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioDrc_SetMode(struct AudioDrc *drc, int32_t mode);
+int AudioDrc_SetMode(struct AudioDrc *drc, int32_t mode);
 
 /**
  * @brief Apply a full single-band DRC config.
@@ -232,15 +232,15 @@ int32_t AudioDrc_SetMode(struct AudioDrc *drc, int32_t mode);
  * @param drc is the pointer of struct AudioDrc.
  * @param config is the single-band DRC config to apply. Must not be NULL.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | the operation is invalid.
- * AUDIO_ERR_INVALID_PARAM | the params are invalid.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | the operation is invalid.
+ * AMEDIA_ERR_INVALID_PARAM | the params are invalid.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioDrc_SetConfig(struct AudioDrc *drc, const struct AudioDrcConfig *config);
+int AudioDrc_SetConfig(struct AudioDrc *drc, const struct AudioDrcConfig *config);
 
 /**
  * @brief Apply a full three-band DRC config.
@@ -250,15 +250,15 @@ int32_t AudioDrc_SetConfig(struct AudioDrc *drc, const struct AudioDrcConfig *co
  * @param drc is the pointer of struct AudioDrc.
  * @param config is the three-band DRC config to apply. Must not be NULL.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | the operation is invalid.
- * AUDIO_ERR_INVALID_PARAM | the params are invalid.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | the operation is invalid.
+ * AMEDIA_ERR_INVALID_PARAM | the params are invalid.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioDrc_SetMultiBandsConfig(struct AudioDrc *drc, const struct AudioMultiBandsDrcConfig *config);
+int AudioDrc_SetMultiBandsConfig(struct AudioDrc *drc, const struct AudioMultiBandsDrcConfig *config);
 
 /** @} End of AudioDrc_Functions group */
 

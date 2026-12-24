@@ -148,14 +148,14 @@ typedef struct {
  * @param left_volume volume of left channel, 0.0-1.0.
  * @param right_volume volume of right channel, 0.0-1.0.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_SetHardwareVolume(float left_volume, float right_volume);
+int AudioControl_SetHardwareVolume(float left_volume, float right_volume);
 
 /**
  * @brief Get Hardware Volume of audio dac.
@@ -163,14 +163,14 @@ int32_t AudioControl_SetHardwareVolume(float left_volume, float right_volume);
  * @param left_volume pointer of volume of left channel to get, 0.0-1.0.
  * @param right_volume pointer of volume of right channel to get, 0.0-1.0.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | HAL control instance not created.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | HAL control instance not created.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_GetHardwareVolume(float *left_volume, float *right_volume);
+int AudioControl_GetHardwareVolume(float *left_volume, float *right_volume);
 
 /**
  * @brief Set max Hardware Volume of audio dac.
@@ -181,14 +181,14 @@ int32_t AudioControl_GetHardwareVolume(float *left_volume, float *right_volume);
  *
  * @param volume_db max dac volume in dB, ranges -65.625dB ~ 0dB.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_SetMaxHardwareVolume(float volume_db);
+int AudioControl_SetMaxHardwareVolume(float volume_db);
 
 /**
  * @brief Set Amplifier En Pin.
@@ -197,14 +197,14 @@ int32_t AudioControl_SetMaxHardwareVolume(float volume_db);
  * fwlib/include/ameba_pinmux.h, for example, if your pin is _PB_7, it's value is "#define _PB_7 (0x27)"
  * which is 39 of uint32_t.So the amp_pin here should set 39.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_SetAmplifierEnPin(uint32_t amp_pin);
+int AudioControl_SetAmplifierEnPin(uint32_t amp_pin);
 
 /**
  * @brief Set Amplifier En Pin.
@@ -216,7 +216,7 @@ int32_t AudioControl_SetAmplifierEnPin(uint32_t amp_pin);
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_GetAmplifierEnPin(void);
+int AudioControl_GetAmplifierEnPin(void);
 
 /**
  * @brief Set Amplifier Mute.
@@ -225,14 +225,14 @@ int32_t AudioControl_GetAmplifierEnPin(void);
  *
  * @param mute true means mute amplifier, false means unmute amplifier.
  * @return  Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | HAL control instance not created.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | HAL control instance not created.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_SetAmplifierMute(bool mute);
+int AudioControl_SetAmplifierMute(bool mute);
 
 /**
  * @brief Get Amplifier Mute State.
@@ -248,14 +248,14 @@ bool AudioControl_GetAmplifierMute(void);
  *
  * @param mute true means mute dac, false means unmute dac.
  * @return  Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | HAL control instance not created.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | HAL control instance not created.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_SetPlaybackMute(bool mute);
+int AudioControl_SetPlaybackMute(bool mute);
 
 /**
  * @brief Get Audio Codec Mute State.
@@ -271,14 +271,14 @@ bool AudioControl_GetPlaybackMute(void);
  *
  * @param device_category the device of playback, maybe DEVICE_OUT_SPEAKER or DEVICE_OUT_HEADPHONE.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_SetPlaybackDevice(uint32_t device_category);
+int AudioControl_SetPlaybackDevice(uint32_t device_category);
 
 /**
  * @brief Get Playback Device.
@@ -288,7 +288,7 @@ int32_t AudioControl_SetPlaybackDevice(uint32_t device_category);
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_GetPlaybackDevice(void);
+int AudioControl_GetPlaybackDevice(void);
 
 /**
  * @brief Set Capture Mic type for channel.
@@ -298,14 +298,14 @@ int32_t AudioControl_GetPlaybackDevice(void);
  *       [amebalite] support AMIC1-AMIC3, DMIC1-DMIC4
  *       [amebasmart] support AMIC1-AMIC5, DMIC1-DMIC8
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_SetChannelMicCategory(uint32_t channel_num, uint32_t mic_category);
+int AudioControl_SetChannelMicCategory(uint32_t channel_num, uint32_t mic_category);
 
 /**
  * @brief Get Mic Category.
@@ -317,7 +317,7 @@ int32_t AudioControl_SetChannelMicCategory(uint32_t channel_num, uint32_t mic_ca
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_GetChannelMicCategory(uint32_t channel_num);
+int AudioControl_GetChannelMicCategory(uint32_t channel_num);
 
 /**
  * @brief Set Capture volume for channel.
@@ -328,14 +328,14 @@ int32_t AudioControl_GetChannelMicCategory(uint32_t channel_num);
   *          0x00 -17.625dB
   *          0xaf 48dB
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_SetCaptureChannelVolume(uint32_t channel_num, uint32_t volume);
+int AudioControl_SetCaptureChannelVolume(uint32_t channel_num, uint32_t volume);
 
 /**
  * @brief Get Capture volume for channel.
@@ -348,7 +348,7 @@ int32_t AudioControl_SetCaptureChannelVolume(uint32_t channel_num, uint32_t volu
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_GetCaptureChannelVolume(uint32_t channel_num);
+int AudioControl_GetCaptureChannelVolume(uint32_t channel_num);
 
 /**
  * @brief Set Capture volume for channel.
@@ -359,14 +359,14 @@ int32_t AudioControl_GetCaptureChannelVolume(uint32_t channel_num);
   *          0x00 -17.625dB
   *          0xaf 48dB
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_SetCaptureVolume(uint32_t channels, uint32_t volume);
+int AudioControl_SetCaptureVolume(uint32_t channels, uint32_t volume);
 
 /**
  * @brief Set Micbst Gain.
@@ -376,14 +376,14 @@ int32_t AudioControl_SetCaptureVolume(uint32_t channels, uint32_t volume);
  *       [amebasmart] support AMIC1-AMIC5, DMIC1-DMIC8
  * @param gain can be AUDIO_MICBST_GAIN_0DB-AUDIO_MICBST_GAIN_40DB
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_SetMicBstGain(uint32_t mic_category, uint32_t gain);
+int AudioControl_SetMicBstGain(uint32_t mic_category, uint32_t gain);
 
 /**
  * @brief Get MicBst gain of microphone.
@@ -395,7 +395,7 @@ int32_t AudioControl_SetMicBstGain(uint32_t mic_category, uint32_t gain);
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_GetMicBstGain(uint32_t mic_category);
+int AudioControl_GetMicBstGain(uint32_t mic_category);
 
 /**
  * @brief Set adc's hfp fc.
@@ -412,14 +412,14 @@ int32_t AudioControl_GetMicBstGain(uint32_t mic_category);
  *	           @arg 6: 7.8125e10^-5 Fs
  *	           @arg 7: 3.90625e10^-5 Fs
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_SetCaptureHpfFc(uint32_t channel_num, uint32_t fc);
+int AudioControl_SetCaptureHpfFc(uint32_t channel_num, uint32_t fc);
 
 /**
  * @brief Get adc's hfp fc.
@@ -437,7 +437,7 @@ int32_t AudioControl_SetCaptureHpfFc(uint32_t channel_num, uint32_t fc);
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_GetCaptureHpfFc(uint32_t channel_num);
+int AudioControl_GetCaptureHpfFc(uint32_t channel_num);
 
 /**
  * @brief Set capture eq enable.
@@ -445,14 +445,14 @@ int32_t AudioControl_GetCaptureHpfFc(uint32_t channel_num);
  * @param channel_num channel to enable eq, ranges 0 ~ (total_channel-1).
  * @param state true means enable eq, false means disable eq for this channel.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_SetCaptureEqEnable(uint32_t channel_num, bool state);
+int AudioControl_SetCaptureEqEnable(uint32_t channel_num, bool state);
 
 /**
  * @brief Set capture eq coef.
@@ -461,14 +461,14 @@ int32_t AudioControl_SetCaptureEqEnable(uint32_t channel_num, bool state);
  * @param band_sel band to set eq filter, ranges 0 ~ 4.
  * @param eq_filter_coef eq filter coefficient.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_SetCaptureEqFilter(uint32_t channel_num, uint32_t band_sel, EqFilterCoef *eq_filter_coef);
+int AudioControl_SetCaptureEqFilter(uint32_t channel_num, uint32_t band_sel, EqFilterCoef *eq_filter_coef);
 
 /**
  * @brief Set capture eq band state.
@@ -477,14 +477,14 @@ int32_t AudioControl_SetCaptureEqFilter(uint32_t channel_num, uint32_t band_sel,
  * @param band_sel band to set eq filter, ranges 0 ~ 4.
  * @param state true to enable band, false to disable band.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_SetCaptureEqBand(uint32_t channel_num, uint32_t band_sel, bool state);
+int AudioControl_SetCaptureEqBand(uint32_t channel_num, uint32_t band_sel, bool state);
 
 /**
  * @brief Set mic usage.
@@ -495,14 +495,14 @@ int32_t AudioControl_SetCaptureEqBand(uint32_t channel_num, uint32_t band_sel, b
  *        The reference data is always recorded from amic, even if the usage is
  *        AUDIO_CAPTURE_USAGE_DMIC, the default setting is AUDIO_CAPTURE_USAGE_AMIC.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_SetMicUsage(uint32_t mic_usage);
+int AudioControl_SetMicUsage(uint32_t mic_usage);
 
 /**
  * @brief Get mic usage.
@@ -516,7 +516,7 @@ int32_t AudioControl_SetMicUsage(uint32_t mic_usage);
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_GetMicUsage(void);
+int AudioControl_GetMicUsage(void);
 
 /**
  * @brief Adjust PLL clk .
@@ -536,14 +536,14 @@ float AudioControl_AdjustPLLClock(uint32_t rate, float ppm, uint32_t action);
  * @param channel the channel to mute or unmute record.
  * @param mute true means mute record, false means unmute record.
  * @return  Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | HAL control instance not created.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | HAL control instance not created.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioControl_SetRecordMute(uint32_t channel, bool mute);
+int AudioControl_SetRecordMute(uint32_t channel, bool mute);
 
 /**
  * @brief Get Audio Record Mute State.

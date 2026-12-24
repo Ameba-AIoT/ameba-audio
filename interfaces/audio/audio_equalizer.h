@@ -83,43 +83,43 @@ void AudioEqualizer_Destroy(struct AudioEqualizer *equalizer);
  * @param priority designed for future use, now please set 0.
  * @param session designed for future use, now please set 0.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | the operation is invalid.
- * AUDIO_ERR_INVALID_PARAM | the params are invalid.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | the operation is invalid.
+ * AMEDIA_ERR_INVALID_PARAM | the params are invalid.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioEqualizer_Init(struct AudioEqualizer *equalizer, int32_t priority, int32_t session);
+int AudioEqualizer_Init(struct AudioEqualizer *equalizer, int32_t priority, int32_t session);
 
 /**
  * @brief Set AudioEqualizer enable or disable.
  * @param equalizer is the pointer of struct AudioEqualizer.
  * @param enabled is the state of struct AudioEqualizer, true means enable, false means disable.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | the operation is invalid.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | the operation is invalid.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioEqualizer_SetEnabled(struct AudioEqualizer *equalizer, bool enabled);
+int AudioEqualizer_SetEnabled(struct AudioEqualizer *equalizer, bool enabled);
 
 /**
  * @brief Get number of bands AudioEqualizer supports.
  * @param equalizer is the pointer of struct AudioEqualizer.
  * @param bands is the total bands.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | the operation is invalid.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | the operation is invalid.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioEqualizer_SetNumberOfBands(struct AudioEqualizer *equalizer, uint32_t bands);
+int AudioEqualizer_SetNumberOfBands(struct AudioEqualizer *equalizer, uint32_t bands);
 
 /**
  * @brief Get number of bands AudioEqualizer supports.
@@ -152,15 +152,15 @@ int16_t *AudioEqualizer_GetBandLevelRange(struct AudioEqualizer *equalizer);
  * @param filter_type is the filter type of band to set, such as: AUDIO_EQUALIZER_TYPE_LOWPASS and so on,
  * which are defined in audio_type.h
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | the operation is invalid.
- * AUDIO_ERR_INVALID_PARAM | the params are invalid.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | the operation is invalid.
+ * AMEDIA_ERR_INVALID_PARAM | the params are invalid.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioEqualizer_SetBandFilterType(struct AudioEqualizer *equalizer, uint32_t band, uint32_t filter_type);
+int AudioEqualizer_SetBandFilterType(struct AudioEqualizer *equalizer, uint32_t band, uint32_t filter_type);
 
 /**
  * @brief Get AudioEqualizer band filter type.
@@ -182,15 +182,15 @@ int16_t AudioEqualizer_GetBandFilterType(struct AudioEqualizer *equalizer, uint3
  * @param level is the level of band to set. The level value should be delta decibel * 100, and in the range framework
  * supports.See the {@link AudioEqualizer_GetBandLevelRange} for information
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | the operation is invalid.
- * AUDIO_ERR_INVALID_PARAM | the params are invalid.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | the operation is invalid.
+ * AMEDIA_ERR_INVALID_PARAM | the params are invalid.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioEqualizer_SetBandLevel(struct AudioEqualizer *equalizer, uint32_t band, uint32_t level);
+int AudioEqualizer_SetBandLevel(struct AudioEqualizer *equalizer, uint32_t band, uint32_t level);
 
 /**
  * @brief Get AudioEqualizer band level.
@@ -210,15 +210,15 @@ int16_t AudioEqualizer_GetBandLevel(struct AudioEqualizer *equalizer, uint32_t b
  * @param band is the band number.
  * @param freq is the new center frequency set to band in hz.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | the operation is invalid.
- * AUDIO_ERR_INVALID_PARAM | the params are invalid.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | the operation is invalid.
+ * AMEDIA_ERR_INVALID_PARAM | the params are invalid.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioEqualizer_SetCenterFreq(struct AudioEqualizer *equalizer, uint32_t band, uint32_t freq);
+int AudioEqualizer_SetCenterFreq(struct AudioEqualizer *equalizer, uint32_t band, uint32_t freq);
 
 /**
  * @brief Get AudioEqualizer center frequency.
@@ -247,15 +247,15 @@ int16_t AudioEqualizer_GetBand(struct AudioEqualizer *equalizer, uint32_t freque
  * @param band is the band number.
  * @param qfactor is the qfactor set to band, which equals to real qfactor * 100.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | the operation is invalid.
- * AUDIO_ERR_INVALID_PARAM | the params are invalid.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | the operation is invalid.
+ * AMEDIA_ERR_INVALID_PARAM | the params are invalid.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioEqualizer_SetQfactor(struct AudioEqualizer *equalizer, uint32_t band, uint32_t qfactor);
+int AudioEqualizer_SetQfactor(struct AudioEqualizer *equalizer, uint32_t band, uint32_t qfactor);
 
 /**
  * @brief Get AudioEqualizer Q factor.

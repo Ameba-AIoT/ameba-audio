@@ -30,7 +30,6 @@
 #include "audio/audio_track.h"
 #include "audio/audio_service.h"
 #include "audio/audio_equalizer.h"
-#include "common/audio_errnos.h"
 
 #include "audio_cmd_common.h"
 
@@ -497,7 +496,7 @@ static void play_sample(aplay_params_t *param, aplay_file_context_t *file_ctx)
     speed.speed = 2.0;
     speed.pitch = 1.0;
 
-    if (AudioTrack_Start(aplay) != AUDIO_OK) {
+    if (AudioTrack_Start(aplay) != AMEDIA_OK) {
         RTK_LOGS(TAG, RTK_LOG_ALWAYS, "error: aplay start fail \n");
         return;
     }
@@ -521,7 +520,7 @@ static void play_sample(aplay_params_t *param, aplay_file_context_t *file_ctx)
         AudioTrack_Write(aplay, (u8 *)sine_buf, size, true);
 
         now_us = rtos_time_get_current_system_time_ms() * 1000;
-        if (AudioTrack_GetTimestamp(aplay, &tstamp) == AUDIO_OK) {
+        if (AudioTrack_GetTimestamp(aplay, &tstamp) == AMEDIA_OK) {
             if (param->verbose) {
                 RTK_LOGA(TAG, "timestamp position:%lld, sec:%lld, nsec:%ld \n",
                            tstamp.position, tstamp.time.tv_sec, tstamp.time.tv_nsec);

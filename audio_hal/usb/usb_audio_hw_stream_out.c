@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -20,7 +20,7 @@
 #include "usbh.h"
 
 #include "audio_hw_compat.h"
-#include "audio_hw_osal_errnos.h"
+#include "audio_hw_errnos.h"
 #include "audio_hw_debug.h"
 #include "audio_hw_params_handle.h"
 
@@ -79,11 +79,11 @@ static uint32_t UsbGetStreamOutSampleRate(const struct AudioHwStream *stream)
     return out->sample_rate;
 }
 
-static int32_t UsbSetStreamOutSampleRate(struct AudioHwStream *stream, uint32_t rate)
+static int UsbSetStreamOutSampleRate(struct AudioHwStream *stream, uint32_t rate)
 {
     struct UsbAudioHwStreamOut *out = (struct UsbAudioHwStreamOut *)stream;
     out->sample_rate = rate;
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
 static size_t UsbGetStreamOutBufferSize(const struct AudioHwStream *stream)
@@ -105,12 +105,12 @@ static uint32_t UsbGetStreamOutChannels(const struct AudioHwStream *stream)
     return out->channel_count;
 }
 
-static int32_t UsbSetStreamOutChannels(const struct AudioHwStream *stream, uint32_t channel)
+static int UsbSetStreamOutChannels(const struct AudioHwStream *stream, uint32_t channel)
 {
     struct UsbAudioHwStreamOut *out = (struct UsbAudioHwStreamOut *)stream;
 
     out->channel_count = channel;
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
 static enum AudioHwFormat UsbGetStreamOutFormat(const struct AudioHwStream *stream)
@@ -120,26 +120,26 @@ static enum AudioHwFormat UsbGetStreamOutFormat(const struct AudioHwStream *stre
     return out->format;
 }
 
-static int32_t UsbSetStreamOutFormat(struct AudioHwStream *stream, enum AudioHwFormat format)
+static int UsbSetStreamOutFormat(struct AudioHwStream *stream, enum AudioHwFormat format)
 {
     (void) stream;
     (void) format;
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
 /* must be called with hw device and output stream mutexes locked */
-static int32_t DoStandbyOutput(struct UsbAudioHwStreamOut *out)
+static int DoStandbyOutput(struct UsbAudioHwStreamOut *out)
 {
     if (!out->standby) {
         out->standby = 1;
     }
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
-static int32_t UsbStandbyStreamOut(struct AudioHwStream *stream)
+static int UsbStandbyStreamOut(struct AudioHwStream *stream)
 {
     struct UsbAudioHwStreamOut *out = (struct UsbAudioHwStreamOut *)stream;
-    int32_t status;
+    int status;
 
     //rtos_mutex_take(out->pri_card->lock, MUTEX_WAIT_TIMEOUT);
     rtos_mutex_take(out->lock, MUTEX_WAIT_TIMEOUT);
@@ -150,26 +150,26 @@ static int32_t UsbStandbyStreamOut(struct AudioHwStream *stream)
     return status;
 }
 
-static int32_t UsbDumpStreamOut(const struct AudioHwStream *stream, int32_t fd)
+static int UsbDumpStreamOut(const struct AudioHwStream *stream, int32_t fd)
 {
     (void) stream;
     (void) fd;
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
-static int32_t UsbGetStreamOutBufferStatus(struct AudioHwStream *stream)
+static ssize_t UsbGetStreamOutBufferStatus(struct AudioHwStream *stream)
 {
     struct UsbAudioHwStreamOut *out = (struct UsbAudioHwStreamOut *)stream;
     if (!out) {
         HAL_AUDIO_ERROR("UsbGetStreamOutBufferStatus stream_out is not initialized");
-        return HAL_OSAL_ERR_NO_INIT;
+        return AUDIO_HW_ERR_NO_INIT;
     }
 
     //todo
     return 0;
 }
 
-static int32_t UsbSetStreamOutParameters(struct AudioHwStream *stream, const char *str_pairs)
+static int UsbSetStreamOutParameters(struct AudioHwStream *stream, const char *str_pairs)
 {
     HAL_AUDIO_INFO("%s, keys = %s", __FUNCTION__, str_pairs);
     struct UsbAudioHwStreamOut *out = (struct UsbAudioHwStreamOut *)stream;
@@ -183,7 +183,7 @@ static int32_t UsbSetStreamOutParameters(struct AudioHwStream *stream, const cha
     }
 
     string_cells_destroy(cells);
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
 static char *UsbGetStreamOutParameters(const struct AudioHwStream *stream, const char *keys)
@@ -200,13 +200,13 @@ static uint32_t UsbGetStreamOutLatency(const struct AudioHwStreamOut *stream)
     return 0;
 }
 
-static int32_t UsbGetPresentationPosition(const struct AudioHwStreamOut *stream, uint64_t *frames, struct timespec *timestamp)
+static int UsbGetPresentationPosition(const struct AudioHwStreamOut *stream, uint64_t *frames, struct timespec *timestamp)
 {
     (void) frames;
     (void) timestamp;
 
     struct UsbAudioHwStreamOut *out = (struct UsbAudioHwStreamOut *)stream;
-    int32_t ret = -1;
+    int ret = -1;
 
     rtos_mutex_take(out->lock, MUTEX_WAIT_TIMEOUT);
     //todo
@@ -215,10 +215,10 @@ static int32_t UsbGetPresentationPosition(const struct AudioHwStreamOut *stream,
     return ret;
 }
 
-static int32_t UsbGetPresentTime(const struct AudioHwStreamOut *stream, int64_t *now_ns, int64_t *audio_ns)
+static int UsbGetPresentTime(const struct AudioHwStreamOut *stream, int64_t *now_ns, int64_t *audio_ns)
 {
     struct UsbAudioHwStreamOut *out = (struct UsbAudioHwStreamOut *)stream;
-    int32_t ret = -1;
+    int ret = -1;
     (void) now_ns;
     (void) audio_ns;
 
@@ -236,15 +236,15 @@ static int64_t UsbGetTriggerTime(const struct AudioHwStreamOut *stream)
     return 0;
 }
 
-static int32_t UsbSetStreamOutVolume(struct AudioHwStreamOut *stream, float left,
-                                     float right)
+static int UsbSetStreamOutVolume(struct AudioHwStreamOut *stream, float left,
+                                 float right)
 {
     HAL_AUDIO_VERBOSE("UsbSetStreamOutVolume enter, left: %f, right: %f", left, right);
     (void) stream;
     (void) left;
     (void) right;
     //todo set usb volume.
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
 static ssize_t UsbStreamOutWrite(struct AudioHwStreamOut *stream, const void *buffer,
@@ -252,14 +252,14 @@ static ssize_t UsbStreamOutWrite(struct AudioHwStreamOut *stream, const void *bu
 {
     HAL_AUDIO_VERBOSE("write: %u %d", bytes, block);
     (void) block;
-    int32_t ret = 0;
+    ssize_t ret = 0;
     int32_t timeout_ms = 1000 * 10;
     struct UsbAudioHwStreamOut *out = (struct UsbAudioHwStreamOut *)stream;
     size_t frame_size = UsbAudioHwStreamOutFrameSize((const struct AudioHwStreamOut *)stream);
 
     ret = usbh_uac_playback_queue((const uint8_t *)buffer, bytes, timeout_ms);
-    if (ret != (int32_t)bytes) {
-        HAL_AUDIO_INFO("bytes: %d, written: %ld", bytes, ret);
+    if (ret != (ssize_t)bytes) {
+        HAL_AUDIO_INFO("bytes: %d, written: %d", bytes, ret);
     }
 
     //count only what usbh_uac_playback_queue() queued; a negative value is the stream or device error

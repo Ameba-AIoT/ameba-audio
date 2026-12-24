@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -65,7 +65,7 @@ struct AudioHwStreamIn {
 	 * @return Returns 0 if stream in frames and timestamp get successfully;
 	 * returns < 0 if error happens.
 	 */
-	int32_t (*GetCapturePosition)(const struct AudioHwStreamIn *stream, uint64_t *frames, struct timespec *timestamp);
+	int (*GetCapturePosition)(const struct AudioHwStreamIn *stream, uint64_t *frames, struct timespec *timestamp);
 
 	/**
 	 * @brief Get current stream in frames and timestamp of the current AudioHwStreamIn.
@@ -76,7 +76,7 @@ struct AudioHwStreamIn {
 	 * @return Returns 0 if stream in frames and timestamp get successfully;
 	 * returns < 0 if error happens.
 	 */
-	int32_t (*GetPresentTime)(const struct AudioHwStreamIn *stream, int64_t *now_ns, int64_t *audio_ns);
+	int (*GetPresentTime)(const struct AudioHwStreamIn *stream, int64_t *now_ns, int64_t *audio_ns);
 
 	/**
 	 * @brief Get current stream in frames and timestamp of the current AudioHwStreamIn.

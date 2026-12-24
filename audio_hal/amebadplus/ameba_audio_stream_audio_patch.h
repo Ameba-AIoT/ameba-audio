@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -24,9 +24,9 @@
 extern "C" {
 #endif
 
-int32_t ameba_audio_stream_create_audio_patch(int32_t num_sources, struct AmebaAudioPatchConfig *sources,
-                                              int32_t num_sinks, struct AmebaAudioPatchConfig *sinks);
-int32_t ameba_audio_stream_release_audio_patch(int32_t patch_index);
+int ameba_audio_stream_create_audio_patch(int32_t num_sources, struct AmebaAudioPatchConfig *sources,
+                                          int32_t num_sinks, struct AmebaAudioPatchConfig *sinks);
+int ameba_audio_stream_release_audio_patch(int32_t patch_index);
 
 #ifdef __cplusplus
 }

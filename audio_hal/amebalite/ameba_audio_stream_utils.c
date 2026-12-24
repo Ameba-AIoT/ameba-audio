@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -20,7 +20,7 @@
 #include "ameba_audio_types.h"
 
 #include "audio_hw_debug.h"
-#include "audio_hw_osal_errnos.h"
+#include "audio_hw_errnos.h"
 
 #include "ameba_audio_stream_utils.h"
 #include "ameba_audio_stream_render.h"
@@ -28,9 +28,9 @@
 
 AUD_TypeDef *g_audio_analog = AUD_SYS_BASE;
 
-int32_t ameba_audio_get_channel(uint32_t channel_count)
+int ameba_audio_get_channel(uint32_t channel_count)
 {
-	int32_t tmp = HAL_OSAL_ERR_INVALID_PARAM;
+	int tmp = AUDIO_HW_ERR_INVALID_PARAM;
 	switch (channel_count) {
 	case 1:
 		tmp = SP_CH_MONO;
@@ -48,9 +48,9 @@ int32_t ameba_audio_get_channel(uint32_t channel_count)
 	return tmp;
 }
 
-int32_t ameba_audio_get_sp_tdm(uint32_t channel_count)
+int ameba_audio_get_sp_tdm(uint32_t channel_count)
 {
-	int32_t tmp = HAL_OSAL_ERR_INVALID_PARAM;
+	int tmp = AUDIO_HW_ERR_INVALID_PARAM;
 	switch (channel_count) {
 	case 1:
 	case 2:
@@ -72,9 +72,9 @@ int32_t ameba_audio_get_sp_tdm(uint32_t channel_count)
 	return tmp;
 }
 
-int32_t ameba_audio_get_codec_tdm(uint32_t channel_count)
+int ameba_audio_get_codec_tdm(uint32_t channel_count)
 {
-	int32_t tmp = HAL_OSAL_ERR_INVALID_PARAM;
+	int tmp = AUDIO_HW_ERR_INVALID_PARAM;
 	switch (channel_count) {
 	case 1:
 	case 2:
@@ -90,9 +90,9 @@ int32_t ameba_audio_get_codec_tdm(uint32_t channel_count)
 	return tmp;
 }
 
-int32_t ameba_audio_get_fifo_num(uint32_t channel_count)
+int ameba_audio_get_fifo_num(uint32_t channel_count)
 {
-	int32_t tmp = HAL_OSAL_ERR_INVALID_PARAM;
+	int tmp = AUDIO_HW_ERR_INVALID_PARAM;
 	switch (channel_count) {
 	case 1:
 	case 2:
@@ -114,9 +114,9 @@ int32_t ameba_audio_get_fifo_num(uint32_t channel_count)
 	return tmp;
 }
 
-int32_t ameba_audio_get_sp_format(enum AudioHwFormat format, uint32_t direction)
+int ameba_audio_get_sp_format(enum AudioHwFormat format, uint32_t direction)
 {
-	int32_t tmp = HAL_OSAL_ERR_INVALID_PARAM;
+	int tmp = AUDIO_HW_ERR_INVALID_PARAM;
 	switch (format) {
 	case AUDIO_HW_FORMAT_PCM_32_BIT:
 		if (direction == STREAM_OUT) {
@@ -146,9 +146,9 @@ int32_t ameba_audio_get_sp_format(enum AudioHwFormat format, uint32_t direction)
 	return tmp;
 }
 
-int32_t ameba_audio_get_sp_rate(uint32_t rate)
+int ameba_audio_get_sp_rate(uint32_t rate)
 {
-	int32_t tmp = HAL_OSAL_ERR_INVALID_PARAM;
+	int tmp = AUDIO_HW_ERR_INVALID_PARAM;
 	switch (rate) {
 	case 8000:
 		tmp = SP_8K;
@@ -193,9 +193,9 @@ int32_t ameba_audio_get_sp_rate(uint32_t rate)
 	return tmp;
 }
 
-int32_t ameba_audio_get_codec_format(enum AudioHwFormat format, uint32_t direction)
+int ameba_audio_get_codec_format(enum AudioHwFormat format, uint32_t direction)
 {
-	int32_t tmp = HAL_OSAL_ERR_INVALID_PARAM;
+	int tmp = AUDIO_HW_ERR_INVALID_PARAM;
 	(void)direction;
 	switch (format) {
 	case AUDIO_HW_FORMAT_PCM_8_24_BIT:
@@ -214,9 +214,9 @@ int32_t ameba_audio_get_codec_format(enum AudioHwFormat format, uint32_t directi
 	return tmp;
 }
 
-int32_t ameba_audio_get_codec_rate(uint32_t rate)
+int ameba_audio_get_codec_rate(uint32_t rate)
 {
-	int32_t tmp = HAL_OSAL_ERR_INVALID_PARAM;
+	int tmp = AUDIO_HW_ERR_INVALID_PARAM;
 	switch (rate) {
 	case 8000:
 		tmp = SR_8K;
@@ -258,9 +258,9 @@ int32_t ameba_audio_get_codec_rate(uint32_t rate)
 	return tmp;
 }
 
-int32_t ameba_audio_stream_get_mic_idx(uint32_t mic_category)
+int ameba_audio_stream_get_mic_idx(uint32_t mic_category)
 {
-	int32_t mic_num = 0;
+	int mic_num = 0;
 	switch (mic_category) {
 	case AMEBA_AUDIO_AMIC1:
 		mic_num = AMIC1;
@@ -285,15 +285,15 @@ int32_t ameba_audio_stream_get_mic_idx(uint32_t mic_category)
 		break;
 	default:
 		HAL_AUDIO_ERROR("[AmebaAudioUtils] mic category %ld not supported", mic_category);
-		return HAL_OSAL_ERR_INVALID_PARAM;
+		return AUDIO_HW_ERR_INVALID_PARAM;
 	}
 
 	return mic_num;
 }
 
-int32_t ameba_audio_stream_get_adc_chn_idx(uint32_t index)
+int ameba_audio_stream_get_adc_chn_idx(uint32_t index)
 {
-	int32_t adc_chn = 0;
+	int adc_chn = 0;
 	switch (index) {
 	case 1:
 		adc_chn = ADCHN1;
@@ -309,16 +309,16 @@ int32_t ameba_audio_stream_get_adc_chn_idx(uint32_t index)
 		break;
 	default:
 		HAL_AUDIO_ERROR("[AmebaAudioUtils] adc channel index: %ld not supported", index);
-		adc_chn = HAL_OSAL_ERR_INVALID_PARAM;
+		adc_chn = AUDIO_HW_ERR_INVALID_PARAM;
 		break;
 	}
 
 	return adc_chn;
 }
 
-int32_t ameba_audio_stream_get_adc_idx(uint32_t index)
+int ameba_audio_stream_get_adc_idx(uint32_t index)
 {
-	int32_t adc_num = 0;
+	int adc_num = 0;
 	switch (index) {
 	case 1:
 		adc_num = ADC1;
@@ -334,7 +334,7 @@ int32_t ameba_audio_stream_get_adc_idx(uint32_t index)
 		break;
 	default:
 		HAL_AUDIO_ERROR("[AmebaAudioUtils] adc index: %ld not supported", index);
-		adc_num = HAL_OSAL_ERR_INVALID_PARAM;
+		adc_num = AUDIO_HW_ERR_INVALID_PARAM;
 		break;
 	}
 
@@ -519,9 +519,9 @@ AUDIO_SPORT_TypeDef *ameba_audio_get_sport_addr(uint32_t index)
 	return addr;
 }
 
-int32_t ameba_audio_get_sport_irq(uint32_t index)
+int ameba_audio_get_sport_irq(uint32_t index)
 {
-	int32_t irq = 0;
+	int irq = 0;
 	switch (index) {
 	case 0:
 		irq = SPORT0_IRQ;
@@ -531,7 +531,7 @@ int32_t ameba_audio_get_sport_irq(uint32_t index)
 		break;
 	default:
 		HAL_AUDIO_ERROR("unsupported sport:%lu", index);
-		irq = HAL_OSAL_ERR_INVALID_PARAM;
+		irq = AUDIO_HW_ERR_INVALID_PARAM;
 		break;
 	}
 	return irq;
@@ -638,9 +638,9 @@ bool ameba_audio_sport_started(uint32_t index)
 		&& ((SPORTx->SP_CTRL0 & SP_BIT_START_TX) != 0)) ? true : false;
 }
 
-int32_t ameba_audio_stream_get_direct_out_channel_idx(uint32_t channel)
+int ameba_audio_stream_get_direct_out_channel_idx(uint32_t channel)
 {
-	uint32_t direct_out_channel = HAL_OSAL_ERR_INVALID_PARAM;
+	int direct_out_channel = AUDIO_HW_ERR_INVALID_PARAM;
 	switch (channel)
 	{
 	case 0:
@@ -675,9 +675,9 @@ int32_t ameba_audio_stream_get_direct_out_channel_idx(uint32_t channel)
 	return direct_out_channel;
 }
 
-int32_t ameba_audio_stream_get_direct_in_channel_idx(uint32_t channel)
+int ameba_audio_stream_get_direct_in_channel_idx(uint32_t channel)
 {
-	uint32_t direct_in_channel = HAL_OSAL_ERR_INVALID_PARAM;
+	int direct_in_channel = AUDIO_HW_ERR_INVALID_PARAM;
 	switch (channel)
 	{
 	case 0:
@@ -712,9 +712,9 @@ int32_t ameba_audio_stream_get_direct_in_channel_idx(uint32_t channel)
 	return direct_in_channel;
 }
 
-int32_t ameba_audio_stream_get_direct_reg_idx(uint32_t channel)
+int ameba_audio_stream_get_direct_reg_idx(uint32_t channel)
 {
-	uint32_t direct_reg = HAL_OSAL_ERR_INVALID_PARAM;
+	int direct_reg = AUDIO_HW_ERR_INVALID_PARAM;
 	switch (channel)
 	{
 	case 0:
@@ -749,9 +749,9 @@ int32_t ameba_audio_stream_get_direct_reg_idx(uint32_t channel)
 	return direct_reg;
 }
 
-int32_t ameba_audio_stream_get_sp_tx_channel_idx(uint32_t channel)
+int ameba_audio_stream_get_sp_tx_channel_idx(uint32_t channel)
 {
-	uint32_t sp_tx_channel = HAL_OSAL_ERR_INVALID_PARAM;
+	int sp_tx_channel = AUDIO_HW_ERR_INVALID_PARAM;
 	switch (channel)
 	{
 	case 0:

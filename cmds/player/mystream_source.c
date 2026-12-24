@@ -22,7 +22,7 @@
 #include "os_wrapper.h"
 #include "ameba_soc.h"
 
-#include "common/audio_errnos.h"
+#include "media/media_errnos.h"
 
 #include "mystream_source.h"
 
@@ -120,28 +120,28 @@ void MyStreamSource_Destroy(MyStreamSource *source)
     source = NULL;
 }
 
-int32_t MyStreamSource_CheckPrepared(const StreamSource *source)
+int MyStreamSource_CheckPrepared(const StreamSource *source)
 {
     if (!source) {
-        return AUDIO_ERR_NO_INIT;
+        return AMEDIA_ERR_NO_INIT;
     }
 
 #ifdef MDS_PREPARE_DELAY_TEST
     if (!g_prepared) {
-        return AUDIO_ERR_NO_INIT;
+        return AMEDIA_ERR_NO_INIT;
     }
 #endif
 
     MyStreamSource *data_source = (MyStreamSource *)source;
 
-    return data_source->data ? AUDIO_OK : AUDIO_ERR_NO_INIT;
+    return data_source->data ? AMEDIA_OK : AMEDIA_ERR_NO_INIT;
 }
 
 ssize_t MyStreamSource_ReadAt(const StreamSource *source, int64_t offset, void *data, size_t size)
 {
     if (!source || !data || !size) {
         RTK_LOGE(TAG, "ReadAt invalid param, source: %p, data: %p, size: %d", source, data, size);
-        return (ssize_t)AUDIO_ERR_INVALID_OPERATION;
+        return (ssize_t)AMEDIA_ERR_INVALID_OPERATION;
     }
 
     //RTK_LOGD(TAG, "MyStreamSource_ReadAt offset: %d, size: %d", offset, size);
@@ -187,7 +187,7 @@ ssize_t MyStreamSource_ReadAt(const StreamSource *source, int64_t offset, void *
     return size;
 }
 
-int32_t MyStreamSource_GetLength(const StreamSource *source, int64_t *size)
+int MyStreamSource_GetLength(const StreamSource *source, int64_t *size)
 {
     if (!source) {
         return STREAM_SOURCE_FAIL;
