@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -74,7 +74,7 @@ struct AudioHwStreamOut {
 	 * @return Returns 0 if stream out frames and timestamp get successfully;
 	 * returns < 0 if error happens.
 	 */
-	int32_t (*GetPresentationPosition)(const struct AudioHwStreamOut *stream, uint64_t *frames, struct timespec *timestamp);
+	int (*GetPresentationPosition)(const struct AudioHwStreamOut *stream, uint64_t *frames, struct timespec *timestamp);
 
 	/**
 	 * @brief Get current stream out time of the current AudioHwStreamOut.
@@ -85,7 +85,7 @@ struct AudioHwStreamOut {
 	 * @return Returns 0 if stream out frames and timestamp get successfully;
 	 * returns < 0 if error happens.
 	 */
-	int32_t (*GetPresentTime)(const struct AudioHwStreamOut *stream, int64_t *now_ns, int64_t *audio_ns);
+	int (*GetPresentTime)(const struct AudioHwStreamOut *stream, int64_t *now_ns, int64_t *audio_ns);
 
 	/**
 	 * @brief Get trigger time of the current AudioHwStreamOut.
@@ -116,7 +116,7 @@ struct AudioHwStreamOut {
 	 * @return Returns 0 if volume is set successfully;
 	 * returns < 0 otherwise.
 	 */
-	int32_t (*SetVolume)(struct AudioHwStreamOut *stream, float left, float right);
+	int (*SetVolume)(struct AudioHwStreamOut *stream, float left, float right);
 
 	/**
 	 * @brief Pause current audio stream out.
@@ -125,7 +125,7 @@ struct AudioHwStreamOut {
 	 * @return Returns 0 if paused successfully;
 	 * returns < 0 otherwise.
 	 */
-	int32_t (*Pause)(struct AudioHwStreamOut *stream);
+	int (*Pause)(struct AudioHwStreamOut *stream);
 
 	/**
 	 * @brief Resume current audio stream out.
@@ -134,7 +134,7 @@ struct AudioHwStreamOut {
 	 * @return Returns 0 if resumed successfully;
 	 * returns < 0 otherwise.
 	 */
-	int32_t (*Resume)(struct AudioHwStreamOut *stream);
+	int (*Resume)(struct AudioHwStreamOut *stream);
 
 	/**
 	 * @brief Flush current audio stream out.
@@ -143,7 +143,7 @@ struct AudioHwStreamOut {
 	 * @return Returns 0 if flushed successfully;
 	 * returns < 0 otherwise.
 	 */
-	int32_t (*Flush)(struct AudioHwStreamOut *stream);
+	int (*Flush)(struct AudioHwStreamOut *stream);
 };
 
 #ifdef __cplusplus

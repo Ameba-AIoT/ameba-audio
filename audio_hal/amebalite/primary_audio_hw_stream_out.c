@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -22,7 +22,7 @@
 #include "ameba_audio_stream_control.h"
 #include "ameba_audio_stream_render.h"
 
-#include "audio_hw_osal_errnos.h"
+#include "audio_hw_errnos.h"
 #include "audio_hw_debug.h"
 #include "audio_hw_mix.h"
 #include "audio_hw_params_handle.h"
@@ -105,11 +105,11 @@ static uint32_t PrimaryGetStreamOutSampleRate(const struct AudioHwStream *stream
 	return out->sample_rate;
 }
 
-static int32_t PrimarySetStreamOutSampleRate(struct AudioHwStream *stream, uint32_t rate)
+static int PrimarySetStreamOutSampleRate(struct AudioHwStream *stream, uint32_t rate)
 {
 	struct PrimaryAudioHwStreamOut *out = (struct PrimaryAudioHwStreamOut *)stream;
 	out->sample_rate = rate;
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
 static size_t PrimaryGetStreamOutBufferSize(const struct AudioHwStream *stream)
@@ -129,12 +129,12 @@ static uint32_t PrimaryGetStreamOutChannels(const struct AudioHwStream *stream)
 	return out->channel_count;
 }
 
-static int32_t PrimarySetStreamOutChannels(const struct AudioHwStream *stream, uint32_t channel)
+static int PrimarySetStreamOutChannels(const struct AudioHwStream *stream, uint32_t channel)
 {
 	struct PrimaryAudioHwStreamOut *out = (struct PrimaryAudioHwStreamOut *)stream;
 
 	out->channel_count = channel;
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
 static enum AudioHwFormat PrimaryGetStreamOutFormat(const struct AudioHwStream *stream)
@@ -144,15 +144,15 @@ static enum AudioHwFormat PrimaryGetStreamOutFormat(const struct AudioHwStream *
 	return out->format;
 }
 
-static int32_t PrimarySetStreamOutFormat(struct AudioHwStream *stream, enum AudioHwFormat format)
+static int PrimarySetStreamOutFormat(struct AudioHwStream *stream, enum AudioHwFormat format)
 {
 	(void) stream;
 	(void) format;
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
 /* must be called with hw device and output stream mutexes locked */
-static int32_t DoStandbyOutput(struct PrimaryAudioHwStreamOut *out)
+static int DoStandbyOutput(struct PrimaryAudioHwStreamOut *out)
 {
 	if (!out->standby) {
 		out->standby = 1;
@@ -170,13 +170,13 @@ static int32_t DoStandbyOutput(struct PrimaryAudioHwStreamOut *out)
 		}
 #endif
 	}
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
-static int32_t PrimaryStandbyStreamOut(struct AudioHwStream *stream)
+static int PrimaryStandbyStreamOut(struct AudioHwStream *stream)
 {
 	struct PrimaryAudioHwStreamOut *out = (struct PrimaryAudioHwStreamOut *)stream;
-	int32_t status;
+	int status;
 
 	//rtos_mutex_take(out->pri_card->lock, MUTEX_WAIT_TIMEOUT);
 	rtos_mutex_take(out->lock, MUTEX_WAIT_TIMEOUT);
@@ -187,25 +187,25 @@ static int32_t PrimaryStandbyStreamOut(struct AudioHwStream *stream)
 	return status;
 }
 
-static int32_t PrimaryDumpStreamOut(const struct AudioHwStream *stream, int32_t fd)
+static int PrimaryDumpStreamOut(const struct AudioHwStream *stream, int32_t fd)
 {
 	(void) stream;
 	(void) fd;
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
-static int32_t PrimaryGetStreamOutBufferStatus(struct AudioHwStream *stream)
+static ssize_t PrimaryGetStreamOutBufferStatus(struct AudioHwStream *stream)
 {
 	struct PrimaryAudioHwStreamOut *out = (struct PrimaryAudioHwStreamOut *)stream;
 	if (!out) {
 		HAL_AUDIO_ERROR("PrimaryGetStreamOutBufferStatus stream_out is not initialized");
-		return HAL_OSAL_ERR_NO_INIT;
+		return AUDIO_HW_ERR_NO_INIT;
 	}
 
 	return ameba_audio_stream_tx_get_buffer_status(out->out_pcm);
 }
 
-static int32_t PrimarySetStreamOutParameters(struct AudioHwStream *stream, const char *str_pairs)
+static int PrimarySetStreamOutParameters(struct AudioHwStream *stream, const char *str_pairs)
 {
 	HAL_AUDIO_INFO("%s, keys = %s", __FUNCTION__, str_pairs);
 	struct PrimaryAudioHwStreamOut *out = (struct PrimaryAudioHwStreamOut *)stream;
@@ -226,7 +226,7 @@ static int32_t PrimarySetStreamOutParameters(struct AudioHwStream *stream, const
 	}
 
 	string_cells_destroy(cells);
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
 static char *PrimaryGetStreamOutParameters(const struct AudioHwStream *stream, const char *keys)
@@ -252,12 +252,12 @@ static uint32_t PrimaryGetStreamOutLatency(const struct AudioHwStreamOut *stream
 	}
 }
 
-static int32_t PrimaryGetPresentationPosition(const struct AudioHwStreamOut *stream, uint64_t *frames, struct timespec *timestamp)
+static int PrimaryGetPresentationPosition(const struct AudioHwStreamOut *stream, uint64_t *frames, struct timespec *timestamp)
 {
 	HAL_AUDIO_VERBOSE("primaryGetPresentationPosition latency:%lu", PrimaryGetStreamOutLatency(stream));
 
 	struct PrimaryAudioHwStreamOut *out = (struct PrimaryAudioHwStreamOut *)stream;
-	int32_t ret = -1;
+	int ret = -1;
 
 	rtos_mutex_take(out->lock, MUTEX_WAIT_TIMEOUT);
 
@@ -286,12 +286,12 @@ static int32_t PrimaryGetPresentationPosition(const struct AudioHwStreamOut *str
 	return ret;
 }
 
-static int32_t PrimaryGetPresentTime(const struct AudioHwStreamOut *stream, int64_t *now_ns, int64_t *audio_ns)
+static int PrimaryGetPresentTime(const struct AudioHwStreamOut *stream, int64_t *now_ns, int64_t *audio_ns)
 {
 	HAL_AUDIO_VERBOSE("primaryGetPresentationPosition latency:%lu", PrimaryGetStreamOutLatency(stream));
 
 	struct PrimaryAudioHwStreamOut *out = (struct PrimaryAudioHwStreamOut *)stream;
-	int32_t ret = -1;
+	int ret = -1;
 	int64_t tmp_now_ns = 0;
 	int64_t tmp_audio_ns = 0;
 
@@ -329,7 +329,7 @@ static int64_t PrimaryGetTriggerTime(const struct AudioHwStreamOut *stream)
 	return ret;
 }
 
-static int32_t PrimarySetStreamOutVolume(struct AudioHwStreamOut *stream, float left,
+static int PrimarySetStreamOutVolume(struct AudioHwStreamOut *stream, float left,
 									 float right)
 {
 	HAL_AUDIO_VERBOSE("PrimarySetStreamOutVolume enter, left: %f, right: %f", left, right);
@@ -339,7 +339,7 @@ static int32_t PrimarySetStreamOutVolume(struct AudioHwStreamOut *stream, float 
 }
 
 /* must be called with hw device and output stream mutexes locked */
-static int32_t StartAudioHwStreamOut(struct PrimaryAudioHwStreamOut *out)
+static int StartAudioHwStreamOut(struct PrimaryAudioHwStreamOut *out)
 {
 	HAL_AUDIO_VERBOSE("start output stream enter");
 	(void) out;
@@ -352,7 +352,7 @@ static int32_t StartAudioHwStreamOut(struct PrimaryAudioHwStreamOut *out)
 	s_lfs_fd = (int32_t)fopen(s_lfs_name, "w+");
 #endif
 
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
 static ssize_t PrimaryStreamOutWrite(struct AudioHwStreamOut *stream, const void *buffer,
@@ -360,7 +360,7 @@ static ssize_t PrimaryStreamOutWrite(struct AudioHwStreamOut *stream, const void
 {
 	HAL_AUDIO_PVERBOSE("primaryStreamOutWrite: bytes: %u", bytes);
 
-	int32_t ret = 0;
+	int ret = 0;
 	struct PrimaryAudioHwStreamOut *out = (struct PrimaryAudioHwStreamOut *)stream;
 	//struct PrimaryAudioHwCard *pri_card = out->pri_card;
 

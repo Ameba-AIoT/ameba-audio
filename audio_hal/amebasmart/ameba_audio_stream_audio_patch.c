@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -23,7 +23,7 @@
 #include "ameba_audio_stream_utils.h"
 #include "ameba_audio_stream_control.h"
 
-#include "audio_hw_osal_errnos.h"
+#include "audio_hw_errnos.h"
 
 #include "ameba_audio_stream_audio_patch.h"
 
@@ -206,21 +206,21 @@ static void ameba_audio_stream_audio_patch_codec_init(struct AmebaAudioPatchConf
     AUDIO_CODEC_SetADCVolume(ADC2, 0x00);
 }
 
-int32_t ameba_audio_stream_create_audio_patch(int32_t num_sources, struct AmebaAudioPatchConfig *sources,
-                                              int32_t num_sinks, struct AmebaAudioPatchConfig *sinks)
+int ameba_audio_stream_create_audio_patch(int32_t num_sources, struct AmebaAudioPatchConfig *sources,
+                                          int32_t num_sinks, struct AmebaAudioPatchConfig *sinks)
 {
     /*FIXME: suport more indexs*/
     int patch_index = 0;
 
     if (num_sources > 1) {
         HAL_AUDIO_ERROR("only support one source for patch.");
-        return HAL_OSAL_ERR_INVALID_PARAM;
+        return AUDIO_HW_ERR_INVALID_PARAM;
     }
 
     /*FIXME: to support more sinks.*/
     if (num_sinks > 1) {
         HAL_AUDIO_ERROR("only support one sink for patch.");
-        return HAL_OSAL_ERR_INVALID_PARAM;
+        return AUDIO_HW_ERR_INVALID_PARAM;
     }
 
     HAL_AUDIO_INFO("source:%lx, sink:%lx", sources[0].device, sinks[0].device);
@@ -352,7 +352,7 @@ int32_t ameba_audio_stream_create_audio_patch(int32_t num_sources, struct AmebaA
 
 }
 
-int32_t ameba_audio_stream_release_audio_patch(int32_t patch_index)
+int ameba_audio_stream_release_audio_patch(int32_t patch_index)
 {
     (void) patch_index;
     AUDIO_SP_TXStart(AUDIO_I2S_OUT_SPORT_INDEX, DISABLE);
@@ -368,5 +368,5 @@ int32_t ameba_audio_stream_release_audio_patch(int32_t patch_index)
 
     ameba_audio_set_audio_ip_use_status(STREAM_OUT, CODEC, false);
 
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }

@@ -5,7 +5,7 @@
 
 #include "../speech_log.h"
 #include "../speech_utils.h"
-#include "common/audio_errnos.h"
+#include "media/media_errnos.h"
 #include "osal_c/osal_mem.h"
 #include "osal_c/osal_time.h"
 
@@ -260,7 +260,7 @@ int AIVoiceManager_Feed(AIVoiceManager *manager, const void* data, int len)
 {
     if (!manager) {
         SM_LOGE("manager is NULL");
-        return AUDIO_ERR_INVALID_PARAM;
+        return AMEDIA_ERR_INVALID_PARAM;
     }
 
     int res = manager->mic_ring_buffer->write(manager->mic_ring_buffer, data, len);
@@ -270,7 +270,7 @@ int AIVoiceManager_Feed(AIVoiceManager *manager, const void* data, int len)
 int AIVoiceManager_Destroy(AIVoiceManager *manager)
 {
     if (!manager) {
-        return AUDIO_ERR_INVALID_PARAM;
+        return AMEDIA_ERR_INVALID_PARAM;
     }
 
     CLNT_STRUCT clnt = RPC_PrepareCLNT(VOICE_RPC_MODE, VOICE_SYSTEM, 0);
@@ -289,17 +289,17 @@ int AIVoiceManager_Destroy(AIVoiceManager *manager)
     ring_buffer_destroy(manager->mic_ring_buffer);
     osal_free(manager);
 
-    return AUDIO_OK;
+    return AMEDIA_OK;
 }
 
 int AIVoiceManager_SetCallback(AIVoiceManager *manager, AIVoiceManagerCallback callback, void* usr_data)
 {
     if (!manager) {
-        return AUDIO_ERR_INVALID_PARAM;
+        return AMEDIA_ERR_INVALID_PARAM;
     }
 
     manager->callback = callback;
     manager->usr_data = usr_data;
 
-    return AUDIO_OK;
+    return AMEDIA_OK;
 }

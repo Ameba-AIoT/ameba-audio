@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -24,7 +24,7 @@
 
 #include "audio_hw_compat.h"
 #include "audio_hw_debug.h"
-#include "audio_hw_osal_errnos.h"
+#include "audio_hw_errnos.h"
 #include "audio_hw_params_handle.h"
 
 #include "hardware/audio/audio_hw_types.h"
@@ -132,16 +132,16 @@ static uint32_t PrimaryGetStreamInSampleRate(const struct AudioHwStream *stream)
 	return cap->config.rate;
 }
 
-static int32_t PrimarySetStreamInSampleRate(struct AudioHwStream *stream, uint32_t rate)
+static int PrimarySetStreamInSampleRate(struct AudioHwStream *stream, uint32_t rate)
 {
 	struct PrimaryAudioHwStreamIn *cap = (struct PrimaryAudioHwStreamIn *)stream;
 
 	if (rate < 4000 || rate > 192000) {
-		return HAL_OSAL_ERR_INVALID_PARAM;
+		return AUDIO_HW_ERR_INVALID_PARAM;
 	}
 
 	cap->config.rate = rate;
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
 static size_t PrimaryGetStreamInBufferSize(const struct AudioHwStream *stream)
@@ -158,12 +158,12 @@ static uint32_t PrimaryGetStreamInChannels(const struct AudioHwStream *stream)
 	return (uint32_t)cap->requested_channels;
 }
 
-static int32_t PrimarySetStreamInChannels(const struct AudioHwStream *stream, uint32_t channel)
+static int PrimarySetStreamInChannels(const struct AudioHwStream *stream, uint32_t channel)
 {
 	struct PrimaryAudioHwStreamIn *cap = (struct PrimaryAudioHwStreamIn *)stream;
 
 	cap->requested_channels = channel;
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
 static enum AudioHwFormat PrimaryGetStreamInFormat(const struct AudioHwStream *stream)
@@ -172,14 +172,14 @@ static enum AudioHwFormat PrimaryGetStreamInFormat(const struct AudioHwStream *s
 	return cap->config.format;
 }
 
-static int32_t PrimarySetStreamInFormat(struct AudioHwStream *stream, enum AudioHwFormat format)
+static int PrimarySetStreamInFormat(struct AudioHwStream *stream, enum AudioHwFormat format)
 {
 	struct PrimaryAudioHwStreamIn *cap = (struct PrimaryAudioHwStreamIn *)stream;
 	cap->config.format = format;
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
-static int32_t DoInputStandby(struct PrimaryAudioHwStreamIn *cap)
+static int DoInputStandby(struct PrimaryAudioHwStreamIn *cap)
 {
 	if (!cap->standby) {
 		ameba_audio_stream_rx_stop(cap->in_pcm);
@@ -210,13 +210,13 @@ static int32_t DoInputStandby(struct PrimaryAudioHwStreamIn *cap)
 	}
 #endif
 
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
-static int32_t PrimaryStandbyStreamIn(struct AudioHwStream *stream)
+static int PrimaryStandbyStreamIn(struct AudioHwStream *stream)
 {
 	struct PrimaryAudioHwStreamIn *cap = (struct PrimaryAudioHwStreamIn *)stream;
-	int32_t status;
+	int status;
 
 	rtos_mutex_take(cap->lock, MUTEX_WAIT_TIMEOUT);
 	status = DoInputStandby(cap);
@@ -225,14 +225,14 @@ static int32_t PrimaryStandbyStreamIn(struct AudioHwStream *stream)
 	return status;
 }
 
-static int32_t PrimaryDumpStreamIn(const struct AudioHwStream *stream, int32_t fd)
+static int PrimaryDumpStreamIn(const struct AudioHwStream *stream, int32_t fd)
 {
 	(void) stream;
 	(void) fd;
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
-static int32_t PrimarySetStreamInParameters(struct AudioHwStream *stream, const char *str_pairs)
+static int PrimarySetStreamInParameters(struct AudioHwStream *stream, const char *str_pairs)
 {
 	HAL_AUDIO_VERBOSE("%s, keys = %s", __FUNCTION__, str_pairs);
 	struct PrimaryAudioHwStreamIn *cap = (struct PrimaryAudioHwStreamIn *)stream;
@@ -271,7 +271,7 @@ static int32_t PrimarySetStreamInParameters(struct AudioHwStream *stream, const 
 	}
 
 	string_cells_destroy(cells);
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
 static char *PrimaryGetStreamInParameters(const struct AudioHwStream *stream,
@@ -288,10 +288,10 @@ static uint32_t PrimaryGetStreamInLatency(const struct AudioHwStreamIn *stream)
 	return 15;
 }
 
-static int32_t PrimaryGetStreamInPosition(const struct AudioHwStreamIn *stream, uint64_t *frames, struct timespec *timestamp)
+static int PrimaryGetStreamInPosition(const struct AudioHwStreamIn *stream, uint64_t *frames, struct timespec *timestamp)
 {
 	struct PrimaryAudioHwStreamIn *cap = (struct PrimaryAudioHwStreamIn *)stream;
-	int32_t ret = HAL_OSAL_ERR_UNKNOWN_ERROR;
+	int ret = AUDIO_HW_ERR_UNKNOWN_ERROR;
 
 	//Better not add mutex, because if only do record, will always lock in read api.So this api will not work.
 	//rtos_mutex_take(cap->lock, MUTEX_WAIT_TIMEOUT);
@@ -301,7 +301,7 @@ static int32_t PrimaryGetStreamInPosition(const struct AudioHwStreamIn *stream, 
 		if (ameba_audio_stream_rx_get_position(cap->in_pcm, &captured_frames, timestamp) == 0) {
 			*frames = captured_frames;
 			HAL_AUDIO_VERBOSE("frames:%llu", *frames);
-			return HAL_OSAL_OK;
+			return AUDIO_HW_OK;
 		} else {
 			HAL_AUDIO_ERROR("get ts fail");
 		}
@@ -315,18 +315,18 @@ static int32_t PrimaryGetStreamInPosition(const struct AudioHwStreamIn *stream, 
 static int64_t PrimaryGetTriggerTime(const struct AudioHwStreamIn *stream)
 {
 	struct PrimaryAudioHwStreamIn *cap = (struct PrimaryAudioHwStreamIn *)stream;
-	int64_t ret = HAL_OSAL_ERR_UNKNOWN_ERROR;
+	int64_t ret = AUDIO_HW_ERR_UNKNOWN_ERROR;
 	if (cap->in_pcm) {
 		ret = ameba_audio_stream_rx_get_trigger_time(cap->in_pcm);
 	}
 	return ret;
 }
 
-static int32_t PrimaryGetPresentTime(const struct AudioHwStreamIn *stream, int64_t *now_ns, int64_t *audio_ns)
+static int PrimaryGetPresentTime(const struct AudioHwStreamIn *stream, int64_t *now_ns, int64_t *audio_ns)
 {
 
 	struct PrimaryAudioHwStreamIn *cap = (struct PrimaryAudioHwStreamIn *)stream;
-	int32_t ret = HAL_OSAL_ERR_UNKNOWN_ERROR;
+	int ret = AUDIO_HW_ERR_UNKNOWN_ERROR;
 
 	//Better not add mutex, because if only do record, will always lock in read api.So this api will not work.
 	//rtos_mutex_take(cap->lock, MUTEX_WAIT_TIMEOUT);
@@ -344,7 +344,7 @@ static int32_t PrimaryGetPresentTime(const struct AudioHwStreamIn *stream, int64
 	return ret;
 }
 
-static int32_t ConfigurePureData(struct PrimaryAudioHwStreamIn *cap)
+static int ConfigurePureData(struct PrimaryAudioHwStreamIn *cap)
 {
 	if (cap->requested_channels == 3) {
 		cap->config.channels = 4;
@@ -370,14 +370,14 @@ static int32_t ConfigurePureData(struct PrimaryAudioHwStreamIn *cap)
 		cap->stream_buf = (char *) rtos_mem_zmalloc(driver_bytes);
 		if (cap->stream_buf == NULL) {
 			HAL_AUDIO_ERROR("stream_buf malloc fail");
-			return HAL_OSAL_ERR_NO_MEMORY;
+			return AUDIO_HW_ERR_NO_MEMORY;
 		}
 		cap->cap_stream_buf_bytes = driver_bytes;
 	} else if (cap->requested_channels >= 10) {
 		cap->stream_buf = (char *) rtos_mem_zmalloc(driver_bytes);
 		if (cap->stream_buf == NULL) {
 			HAL_AUDIO_ERROR("stream_buf malloc fail");
-			return HAL_OSAL_ERR_NO_MEMORY;
+			return AUDIO_HW_ERR_NO_MEMORY;
 		}
 		cap->cap_stream_buf_bytes = driver_bytes;
 
@@ -387,7 +387,7 @@ static int32_t ConfigurePureData(struct PrimaryAudioHwStreamIn *cap)
 		cap->stream_buf_extra = (char *) rtos_mem_zmalloc(driver_bytes_extra);
 		if (cap->stream_buf_extra == NULL) {
 			HAL_AUDIO_ERROR("stream_buf_extra malloc fail");
-			return HAL_OSAL_ERR_NO_MEMORY;
+			return AUDIO_HW_ERR_NO_MEMORY;
 		}
 		cap->cap_stream_buf_bytes_extra = driver_bytes_extra;
 		HAL_AUDIO_INFO("alloc stream_buf:%ld, stream_buf_extra:%ld", driver_bytes, driver_bytes_extra);
@@ -399,12 +399,12 @@ static int32_t ConfigurePureData(struct PrimaryAudioHwStreamIn *cap)
 	HAL_AUDIO_INFO("cap, cap->out_buf:%p", cap->out_buf);
 #endif
 
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
-static int32_t StartAudioHwStreamIn(struct PrimaryAudioHwStreamIn *cap)
+static int StartAudioHwStreamIn(struct PrimaryAudioHwStreamIn *cap)
 {
-	int32_t ret = HAL_OSAL_OK;
+	int ret = AUDIO_HW_OK;
 
 	switch (cap->mode) {
 	case CAPTURE_PURE_DATA:
@@ -415,7 +415,7 @@ static int32_t StartAudioHwStreamIn(struct PrimaryAudioHwStreamIn *cap)
 		break;
 	}
 
-	if (ret != HAL_OSAL_OK) {
+	if (ret != AUDIO_HW_OK) {
 		return ret;
 	}
 
@@ -445,7 +445,7 @@ static int32_t StartAudioHwStreamIn(struct PrimaryAudioHwStreamIn *cap)
 		ameba_audio_stream_rx_sync_start(cap->in_pcm, cap->config.sport_index, cap->config_extra.sport_index);
 	}
 
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
 static ssize_t PureDataRead(struct AudioHwStreamIn *stream, void *buffer, size_t bytes, uint32_t time_out_ms)
@@ -465,10 +465,10 @@ static ssize_t PureDataRead(struct AudioHwStreamIn *stream, void *buffer, size_t
 		uint32_t driver_bytes = bytes * cap->config.channels / cap->requested_channels;   // *4chan/3chan
 		if (driver_bytes > cap->cap_stream_buf_bytes)  {
 			HAL_AUDIO_ERROR("read bytes once is too large.");
-			return HAL_OSAL_ERR_INVALID_PARAM;
+			return AUDIO_HW_ERR_INVALID_PARAM;
 		}
 		HAL_AUDIO_VERBOSE("read bytes:%u, driver_bytes:%lu", bytes, driver_bytes);
-		int32_t ret = ameba_audio_stream_rx_read(cap->in_pcm, cap->stream_buf, driver_bytes, time_out_ms);
+		ssize_t ret = ameba_audio_stream_rx_read(cap->in_pcm, cap->stream_buf, driver_bytes, time_out_ms);
 		if (ret > 0) {
 			for (i = 0; i < driver_bytes / driver_frame_size; i++) {
 				if (cap->config.format == AUDIO_HW_FORMAT_PCM_16_BIT) {
@@ -490,16 +490,16 @@ static ssize_t PureDataRead(struct AudioHwStreamIn *stream, void *buffer, size_t
 
 		if (driver_bytes > cap->cap_stream_buf_bytes)  {
 			HAL_AUDIO_ERROR("read bytes once is too large.");
-			return HAL_OSAL_ERR_INVALID_PARAM;
+			return AUDIO_HW_ERR_INVALID_PARAM;
 		}
 
 		if (driver_bytes_extra > cap->cap_stream_buf_bytes_extra)  {
 			HAL_AUDIO_ERROR("read extra bytes once is too large.");
-			return HAL_OSAL_ERR_INVALID_PARAM;
+			return AUDIO_HW_ERR_INVALID_PARAM;
 		}
 
-		int32_t ret = ameba_audio_stream_rx_read(cap->in_pcm, cap->stream_buf, driver_bytes, time_out_ms);
-		int32_t ret_extra = ameba_audio_stream_rx_read(cap->in_pcm_extra, cap->stream_buf_extra, driver_bytes_extra, time_out_ms);
+		ssize_t ret = ameba_audio_stream_rx_read(cap->in_pcm, cap->stream_buf, driver_bytes, time_out_ms);
+		ssize_t ret_extra = ameba_audio_stream_rx_read(cap->in_pcm_extra, cap->stream_buf_extra, driver_bytes_extra, time_out_ms);
 
 		if (ret > 0) {
 			for (i = 0; i < frames; i++) {
@@ -518,7 +518,7 @@ static ssize_t PureDataRead(struct AudioHwStreamIn *stream, void *buffer, size_t
 		}
 
 	} else {
-		int32_t ret = ameba_audio_stream_rx_read(cap->in_pcm, buffer, bytes, time_out_ms);
+		ssize_t ret = ameba_audio_stream_rx_read(cap->in_pcm, buffer, bytes, time_out_ms);
 		if (ret <= 0) {
 			return ret;
 		}
@@ -536,7 +536,7 @@ static ssize_t PureDataRead(struct AudioHwStreamIn *stream, void *buffer, size_t
 
 static ssize_t PrimaryStreamInRead(struct AudioHwStreamIn *stream, void *buffer, size_t bytes)
 {
-	int32_t ret = 0;
+	int ret = 0;
 
 	struct PrimaryAudioHwStreamIn *cap = (struct PrimaryAudioHwStreamIn *)stream;
 
@@ -572,7 +572,7 @@ exit:
 
 static ssize_t PrimaryStreamInReadTimeout(struct AudioHwStreamIn *stream, void *buffer, size_t bytes, uint32_t time_out_ms)
 {
-	int32_t ret = 0;
+	int ret = 0;
 
 	struct PrimaryAudioHwStreamIn *cap = (struct PrimaryAudioHwStreamIn *)stream;
 
@@ -606,7 +606,7 @@ exit:
 	return ret;
 }
 
-static int32_t CheckInputParameters(uint32_t sample_rate, enum AudioHwFormat format, uint32_t channel_count)
+static int CheckInputParameters(uint32_t sample_rate, enum AudioHwFormat format, uint32_t channel_count)
 {
 	switch (format) {
 	case AUDIO_HW_FORMAT_PCM_16_BIT:
@@ -614,7 +614,7 @@ static int32_t CheckInputParameters(uint32_t sample_rate, enum AudioHwFormat for
 	case AUDIO_HW_FORMAT_PCM_8_24_BIT:
 		break;
 	default:
-		return HAL_OSAL_ERR_INVALID_PARAM;
+		return AUDIO_HW_ERR_INVALID_PARAM;
 	}
 
 	#if AUDIO_I2S_CHANNELS_BISECT
@@ -629,7 +629,7 @@ static int32_t CheckInputParameters(uint32_t sample_rate, enum AudioHwFormat for
 		case 16:
 			break;
 		default:
-			return HAL_OSAL_ERR_INVALID_PARAM;
+			return AUDIO_HW_ERR_INVALID_PARAM;
 		}
 	#else
 		switch (channel_count) {
@@ -645,7 +645,7 @@ static int32_t CheckInputParameters(uint32_t sample_rate, enum AudioHwFormat for
 		case 16:
 			break;
 		default:
-			return HAL_OSAL_ERR_INVALID_PARAM;
+			return AUDIO_HW_ERR_INVALID_PARAM;
 		}
 	#endif
 
@@ -664,10 +664,10 @@ static int32_t CheckInputParameters(uint32_t sample_rate, enum AudioHwFormat for
 	case 192000:
 		break;
 	default:
-		return HAL_OSAL_ERR_INVALID_PARAM;
+		return AUDIO_HW_ERR_INVALID_PARAM;
 	}
 
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
 size_t GetHwInputBufferSize(uint32_t sample_rate, enum AudioHwFormat format, uint32_t channel_count)

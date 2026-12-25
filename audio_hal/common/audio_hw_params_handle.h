@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -15,6 +15,9 @@
 #ifndef AMEBA_AUDIO_AUDIO_HAL_COMMON_AUDIO_HW_PARAMS_HANDLE_H
 #define AMEBA_AUDIO_AUDIO_HAL_COMMON_AUDIO_HW_PARAMS_HANDLE_H
 
+#include <stdbool.h>
+#include <sys/types.h>
+
 #include "platform_stdlib.h"
 #include "basic_types.h"
 
@@ -27,8 +30,8 @@ struct string_cell {
 struct string_cell *string_cells_create_from_str(const char *_string);
 void string_cells_destroy(struct string_cell *cell_head);
 
-int32_t string_cells_has_key(struct string_cell *cell_head, const char *key);
-int32_t string_cells_get_str(struct string_cell *cell_head, const char *key, char *out_val, int32_t len);
-int32_t string_cells_get_int(struct string_cell *cell_head, const char *key, int32_t *out_val);
+bool string_cells_has_key(struct string_cell *cell_head, const char *key);
+ssize_t string_cells_get_str(struct string_cell *cell_head, const char *key, char *out_val, int32_t len);
+int string_cells_get_int(struct string_cell *cell_head, const char *key, int32_t *out_val);
 
 #endif

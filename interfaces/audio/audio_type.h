@@ -40,6 +40,8 @@
 #include <stdint.h>
 #include <sys/types.h>
 
+#include "media/media_errnos.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

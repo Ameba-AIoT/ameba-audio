@@ -125,19 +125,19 @@ typedef void (*AudioVadCallback)(AudioVadEvent event, void *user);
  *        AMIC bias / VAD ADC routing online, but does NOT enable the VAD
  *        detector yet — call AudioVad_Start() for that. The HW VAD is a
  *        singleton resource, so a second Init() call before Deinit() returns
- *        AUDIO_ERR_INVALID_OPERATION.
+ *        AMEDIA_ERR_INVALID_OPERATION.
  *
  * @param config is the pointer of AudioVadConfig used to configure HW VAD.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_PARAM | config is NULL.
- * AUDIO_ERR_INVALID_OPERATION | the HW VAD is already initialised.
- * AUDIO_ERR_NOT_SUPPORT | the HW VAD is unavailable on this platform.
- * AUDIO_ERR_NO_MEMORY | memory allocation failed.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_PARAM | config is NULL.
+ * AMEDIA_ERR_INVALID_OPERATION | the HW VAD is already initialised.
+ * AMEDIA_ERR_NOT_SUPPORT | the HW VAD is unavailable on this platform.
+ * AMEDIA_ERR_NO_MEMORY | memory allocation failed.
  */
-int32_t AudioVad_Init(const AudioVadConfig *config);
+int AudioVad_Init(const AudioVadConfig *config);
 
 /**
  * @brief Tear down the singleton AudioVad. Implicitly stops the VAD HW if it
@@ -150,17 +150,17 @@ void AudioVad_Deinit(void);
  *        VADMEM clock to the VAD source so the SRAM ring keeps running across
  *        sleep.
  *
- * @return AUDIO_OK on success.
+ * @return AMEDIA_OK on success.
  */
-int32_t AudioVad_Start(void);
+int AudioVad_Start(void);
 
 /**
  * @brief Disarm HW VAD. Disables the VAD interrupt and stops the detector. Does
  *        NOT power down the codec / AMIC; that happens at AudioVad_Deinit.
  *
- * @return AUDIO_OK on success.
+ * @return AMEDIA_OK on success.
  */
-int32_t AudioVad_Stop(void);
+int AudioVad_Stop(void);
 
 /**
  * @brief Register a wake-up callback. The callback fires from the framework's
@@ -168,18 +168,18 @@ int32_t AudioVad_Stop(void);
  *
  * @param callback wake-up callback, may be NULL to clear a previous registration.
  * @param user opaque user pointer passed to the callback.
- * @return AUDIO_OK on success.
+ * @return AMEDIA_OK on success.
  */
-int32_t AudioVad_RegisterCallback(AudioVadCallback callback, void *user);
+int AudioVad_RegisterCallback(AudioVadCallback callback, void *user);
 
 /**
  * @brief Block until the next VAD wake-up. Returns immediately if a wake-up has
  *        already been pending since the last AudioVad_Rearm().
  *
  * @param timeout_ms 0xFFFFFFFF for forever, otherwise milliseconds.
- * @return AUDIO_OK on wake-up, AUDIO_ERR_INVALID_OPERATION on timeout.
+ * @return AMEDIA_OK on wake-up, AMEDIA_ERR_INVALID_OPERATION on timeout.
  */
-int32_t AudioVad_WaitWakeup(uint32_t timeout_ms);
+int AudioVad_WaitWakeup(uint32_t timeout_ms);
 
 /**
  * @brief Pull PCM out of the VAD SRAM ring for Stage 1 (KWS). Delegates to the
@@ -212,9 +212,9 @@ int32_t AudioVad_ReadLookback(void *buffer, size_t buffer_bytes);
  *        codec path so AudioRecord can be brought up. Call between Stage 1
  *        (KWS hit) and AudioRecord_Start().
  *
- * @return AUDIO_OK on success.
+ * @return AMEDIA_OK on success.
  */
-int32_t AudioVad_PrepareForRecord(void);
+int AudioVad_PrepareForRecord(void);
 
 /**
  * @brief Re-arm HW VAD after one wake-up cycle. Restores codec LDO / AMIC bias /
@@ -226,9 +226,9 @@ int32_t AudioVad_PrepareForRecord(void);
  *        Safe to call whether or not AudioRecord ran — the false-wake path uses
  *        the same recovery sequence.
  *
- * @return AUDIO_OK on success.
+ * @return AMEDIA_OK on success.
  */
-int32_t AudioVad_Rearm(void);
+int AudioVad_Rearm(void);
 
 /**
  * @brief Set tuning parameters at runtime. Format follows the AudioRecord
@@ -238,9 +238,9 @@ int32_t AudioVad_Rearm(void);
  *          det_od_threshold=N
  *
  * @param strs parameter string.
- * @return AUDIO_OK on success.
+ * @return AMEDIA_OK on success.
  */
-int32_t AudioVad_SetParameters(const char *strs);
+int AudioVad_SetParameters(const char *strs);
 
 /**
  * @brief Returns the address inside the SRAM ring at which the most recent

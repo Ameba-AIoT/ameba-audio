@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -21,7 +21,7 @@
 #include "os_wrapper.h"
 
 #include "audio_hw_debug.h"
-#include "audio_hw_osal_errnos.h"
+#include "audio_hw_errnos.h"
 
 #include "a2dp_audio_hw_card.h"
 
@@ -34,11 +34,11 @@ extern struct AudioHwStreamIn *CreateAudioHwStreamIn(struct AudioHwCard *card, c
         const struct AudioHwConfig *config);
 extern void DestroyAudioHwStreamIn(struct AudioHwStreamIn *stream_in);
 
-static int32_t A2dpSetCardParameters(struct AudioHwCard *card, const char *strs)
+static int A2dpSetCardParameters(struct AudioHwCard *card, const char *strs)
 {
     (void) card;
     (void) strs;
-    return HAL_OSAL_ERR_INVALID_OPERATION;
+    return AUDIO_HW_ERR_INVALID_OPERATION;
 }
 
 static char *A2dpGetCardParameters(const struct AudioHwCard *card,
@@ -49,56 +49,56 @@ static char *A2dpGetCardParameters(const struct AudioHwCard *card,
     return (char *)xstrdup("");
 }
 
-static int32_t A2dpSetCaptureVolume(const struct AudioHwCard *card, float volume)
+static int A2dpSetCaptureVolume(const struct AudioHwCard *card, float volume)
 {
     (void) card;
     (void) volume;
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
-static int32_t A2dpGetCaptureVolume(const struct AudioHwCard *card, float *volume)
-{
-    (void) card;
-    (void) volume;
-    return 0;
-}
-
-static int32_t A2dpSetRenderVolume(const struct AudioHwCard *card, float volume)
-{
-    (void) card;
-    (void) volume;
-    return HAL_OSAL_OK;
-}
-
-static int32_t A2dpGetRenderVolume(const struct AudioHwCard *card, float *volume)
+static int A2dpGetCaptureVolume(const struct AudioHwCard *card, float *volume)
 {
     (void) card;
     (void) volume;
     return 0;
 }
 
-static int32_t A2dpSetRenderMute(const struct AudioHwCard *card, bool muted)
+static int A2dpSetRenderVolume(const struct AudioHwCard *card, float volume)
+{
+    (void) card;
+    (void) volume;
+    return AUDIO_HW_OK;
+}
+
+static int A2dpGetRenderVolume(const struct AudioHwCard *card, float *volume)
+{
+    (void) card;
+    (void) volume;
+    return 0;
+}
+
+static int A2dpSetRenderMute(const struct AudioHwCard *card, bool muted)
 {
     (void) card;
     (void) muted;
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
-static int32_t A2dpGetRenderMute(const struct AudioHwCard *card, bool *muted)
+static int A2dpGetRenderMute(const struct AudioHwCard *card, bool *muted)
 {
     (void) card;
     (void) muted;
     return 0;
 }
 
-static int32_t A2dpSetCaptureMute(const struct AudioHwCard *card, bool muted)
+static int A2dpSetCaptureMute(const struct AudioHwCard *card, bool muted)
 {
     (void) card;
     (void) muted;
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
-static int32_t A2dpGetCaptureMute(const struct AudioHwCard *card, bool *muted)
+static int A2dpGetCaptureMute(const struct AudioHwCard *card, bool *muted)
 {
     (void) card;
     (void) muted;
@@ -110,7 +110,7 @@ static size_t A2dpGetCardInputBufferSize(const struct AudioHwCard *card, const s
     (void) card;
     if (config == NULL) {
         HAL_AUDIO_ERROR("primaryGetCardInputBufferSize AudioHwConfig is null");
-        return HAL_OSAL_ERR_INVALID_PARAM;
+        return AUDIO_HW_ERR_INVALID_PARAM;
     }
 
     return GetHwInputBufferSize(config->sample_rate, config->format, config->channel_count);

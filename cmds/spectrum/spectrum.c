@@ -42,7 +42,6 @@
 
 #include "audio/audio_service.h"
 #include "audio/audio_spectrum.h"
-#include "common/audio_errnos.h"
 
 #include "audio_cmd_common.h"
 
@@ -163,7 +162,7 @@ static void SpectrumTask(void *param)
         goto exit;
     }
 
-    if (AudioSpectrum_Init(spectrum, 0, AUDIO_SPECTRUM_SESSION_OUTPUT_PRIMARY) != AUDIO_OK) {
+    if (AudioSpectrum_Init(spectrum, 0, AUDIO_SPECTRUM_SESSION_OUTPUT_PRIMARY) != AMEDIA_OK) {
         RTK_LOGS(LOG_TAG, RTK_LOG_ALWAYS, "AudioSpectrum_Init failed, is aplay running?\n");
         goto exit;
     }
@@ -221,7 +220,7 @@ static void SpectrumTask(void *param)
     for (int f = 0; f < frames; ++f) {
         rtos_time_delay_ms(p->interval_ms);
 
-        if (AudioSpectrum_GetFft(spectrum, fft, float_count) != AUDIO_OK) {
+        if (AudioSpectrum_GetFft(spectrum, fft, float_count) != AMEDIA_OK) {
             RTK_LOGS(LOG_TAG, RTK_LOG_ALWAYS, "GetFft failed at frame %d\n", f);
             continue;
         }

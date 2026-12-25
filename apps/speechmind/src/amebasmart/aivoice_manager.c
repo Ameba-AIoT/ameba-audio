@@ -5,7 +5,7 @@
 
 #include "../speech_log.h"
 #include "../speech_utils.h"
-#include "common/audio_errnos.h"
+#include "media/media_errnos.h"
 #include "osal_c/osal_mem.h"
 #include "osal_c/osal_time.h"
 #include "osal_c/osal_thread.h"
@@ -110,20 +110,20 @@ int AIVoiceManager_Feed(AIVoiceManager *manager, const void* data, int len)
 int AIVoiceManager_Destroy(AIVoiceManager *manager)
 {
     if (!manager) {
-        return AUDIO_ERR_INVALID_PARAM;
+        return AMEDIA_ERR_INVALID_PARAM;
     }
 
-    return AUDIO_OK;
+    return AMEDIA_OK;
 }
 
 int AIVoiceManager_SetCallback(AIVoiceManager *manager, AIVoiceManagerCallback callback, void* usr_data)
 {
     if (!manager) {
-        return AUDIO_ERR_INVALID_PARAM;
+        return AMEDIA_ERR_INVALID_PARAM;
     }
 
     manager->callback = callback;
     manager->usr_data = usr_data;
 
-    return AUDIO_OK;
+    return AMEDIA_OK;
 }

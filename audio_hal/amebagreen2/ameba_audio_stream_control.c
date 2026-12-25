@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -28,7 +28,7 @@
 
 #include "audio_hw_compat.h"
 #include "audio_hw_debug.h"
-#include "audio_hw_osal_errnos.h"
+#include "audio_hw_errnos.h"
 
 #include "ameba_audio_stream_control.h"
 
@@ -38,7 +38,7 @@
 static StreamControl *g_control_instance = NULL;
 volatile uint32_t g_control_create = 0;
 
-int32_t ameba_audio_ctl_set_mic_category_for_adc(StreamControl *control, uint32_t adc_num, uint32_t mic_category);
+int ameba_audio_ctl_set_mic_category_for_adc(StreamControl *control, uint32_t adc_num, uint32_t mic_category);
 
 StreamControl *ameba_audio_get_ctl(void)
 {
@@ -112,11 +112,11 @@ void ameba_audio_destroy_ctl()
 	}
 }
 
-int32_t ameba_audio_ctl_set_tx_volume(StreamControl *control, float left, float right)
+int ameba_audio_ctl_set_tx_volume(StreamControl *control, float left, float right)
 {
 	if (control == NULL) {
 		HAL_AUDIO_ERROR("ops, %s fail, control null", __func__);
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 
 	control->volume_for_dacl = left;
@@ -125,27 +125,27 @@ int32_t ameba_audio_ctl_set_tx_volume(StreamControl *control, float left, float 
 	control->volume_for_dacr = right;
 	control->amplifier->SetVolume(control->amplifier, AMP_CHANNEL_INDEX_1, control->volume_for_dacr);
 
-	return HAL_OSAL_ERR_NOT_SUPPORT;
+	return AUDIO_HW_ERR_NOT_SUPPORT;
 }
 
-int32_t ameba_audio_ctl_get_tx_volume(StreamControl *control, float *left, float *right)
+int ameba_audio_ctl_get_tx_volume(StreamControl *control, float *left, float *right)
 {
 	if (control == NULL) {
 		HAL_AUDIO_ERROR("ops, %s fail, control null", __func__);
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 
 	*left = control->volume_for_dacl;
 	*right = control->volume_for_dacr;
 
-	return HAL_OSAL_ERR_NOT_SUPPORT;
+	return AUDIO_HW_ERR_NOT_SUPPORT;
 }
 
-int32_t ameba_audio_ctl_set_tx_mute(StreamControl *control, bool muted, bool should_zdet, bool user_set)
+int ameba_audio_ctl_set_tx_mute(StreamControl *control, bool muted, bool should_zdet, bool user_set)
 {
 	if (control == NULL) {
 		HAL_AUDIO_ERROR("ops, %s fail, control null", __func__);
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 
 	(void) should_zdet;
@@ -160,7 +160,7 @@ int32_t ameba_audio_ctl_set_tx_mute(StreamControl *control, bool muted, bool sho
 		control->tx_state = muted;
 	}
 
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
 bool ameba_audio_ctl_get_tx_mute(StreamControl *control)
@@ -173,11 +173,11 @@ bool ameba_audio_ctl_get_tx_mute(StreamControl *control)
 	return control->tx_state;
 }
 
-int32_t ameba_audio_ctl_set_amp_pin(StreamControl *control, uint32_t pin)
+int ameba_audio_ctl_set_amp_pin(StreamControl *control, uint32_t pin)
 {
 	if (control == NULL) {
 		HAL_AUDIO_ERROR("ops, %s fail, control null", __func__);
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 
 	if (control->board_amp_pin != (int32_t)pin) {
@@ -190,27 +190,27 @@ int32_t ameba_audio_ctl_set_amp_pin(StreamControl *control, uint32_t pin)
 		control->amplifier->SetSDPinmux(control->amplifier, &amp_info);
 	}
 
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
-int32_t ameba_audio_ctl_get_amp_pin(StreamControl *control)
+int ameba_audio_ctl_get_amp_pin(StreamControl *control)
 {
 	if (control == NULL) {
 		HAL_AUDIO_ERROR("ops, %s fail, control null", __func__);
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 	return control->board_amp_pin;
 }
 
-int32_t ameba_audio_ctl_set_amp_state(StreamControl *control, bool state, bool user_set)
+int ameba_audio_ctl_set_amp_state(StreamControl *control, bool state, bool user_set)
 {
 	if (control == NULL) {
 		HAL_AUDIO_ERROR("ops, %s fail, control null", __func__);
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 
 	if (control->board_amp_pin < 0) {
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 
 	Pinmux_Swdoff();
@@ -229,43 +229,43 @@ int32_t ameba_audio_ctl_set_amp_state(StreamControl *control, bool state, bool u
 		control->amp_state = state;
 	}
 
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
 bool ameba_audio_ctl_get_amp_state(StreamControl *control)
 {
 	if (control == NULL) {
 		HAL_AUDIO_ERROR("ops, %s fail, control null", __func__);
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 
 	return control->amp_state;
 }
 
-int32_t ameba_audio_ctl_set_device_category(StreamControl *control, uint32_t device_category)
+int ameba_audio_ctl_set_device_category(StreamControl *control, uint32_t device_category)
 {
 	if (control == NULL) {
 		HAL_AUDIO_ERROR("ops, %s fail, control null", __func__);
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 	control->playback_device = device_category;
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
-int32_t ameba_audio_ctl_get_device_category(StreamControl *control)
+int ameba_audio_ctl_get_device_category(StreamControl *control)
 {
 	if (control == NULL) {
 		HAL_AUDIO_ERROR("ops, %s fail, control null", __func__);
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 	return control->playback_device;
 }
 
-int32_t ameba_audio_ctl_set_mic_usage(StreamControl *control, uint32_t mic_usage)
+int ameba_audio_ctl_set_mic_usage(StreamControl *control, uint32_t mic_usage)
 {
 	if (control == NULL) {
 		HAL_AUDIO_ERROR("ops, %s fail, control null", __func__);
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 
 	control->capture_usage = mic_usage;
@@ -281,51 +281,51 @@ int32_t ameba_audio_ctl_set_mic_usage(StreamControl *control, uint32_t mic_usage
 
 	control->adc_use_status = 0;
 
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
-int32_t ameba_audio_ctl_get_mic_usage(StreamControl *control)
+int ameba_audio_ctl_get_mic_usage(StreamControl *control)
 {
 	if (control == NULL) {
 		HAL_AUDIO_ERROR("ops, %s fail, control null", __func__);
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 	return control->capture_usage;
 }
 
-int32_t ameba_audio_ctl_set_mic_category_for_adc(StreamControl *control, uint32_t adc_num, uint32_t mic_category)
+int ameba_audio_ctl_set_mic_category_for_adc(StreamControl *control, uint32_t adc_num, uint32_t mic_category)
 {
 	if (control == NULL) {
 		HAL_AUDIO_ERROR("ops, %s fail, control null", __func__);
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 
 	(void)adc_num;
 	(void)mic_category;
 
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
-int32_t ameba_audio_ctl_get_mic_category_for_adc(StreamControl *control, uint32_t adc_num)
+int ameba_audio_ctl_get_mic_category_for_adc(StreamControl *control, uint32_t adc_num)
 {
 	if (control == NULL) {
 		HAL_AUDIO_ERROR("ops, %s fail, control null", __func__);
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 
 	return control->mic_category_for_adc[adc_num];
 }
 
-int32_t ameba_audio_ctl_set_adc_volume(StreamControl *control, uint32_t adc_num, uint32_t volume)
+int ameba_audio_ctl_set_adc_volume(StreamControl *control, uint32_t adc_num, uint32_t volume)
 {
 	if (control == NULL) {
 		HAL_AUDIO_ERROR("ops, %s fail, control null", __func__);
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 
 	if (adc_num >= MAX_AD_NUM) {
 		HAL_AUDIO_ERROR("ops, adc_num(%lu) out of range", adc_num);
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 
 	control->volume_for_adc[adc_num] = volume;
@@ -334,29 +334,29 @@ int32_t ameba_audio_ctl_set_adc_volume(StreamControl *control, uint32_t adc_num,
 		AUDIO_CODEC_SetADCVolume(adc_num, volume);
 	}
 
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
-int32_t ameba_audio_ctl_get_adc_volume(StreamControl *control, uint32_t adc_num)
+int ameba_audio_ctl_get_adc_volume(StreamControl *control, uint32_t adc_num)
 {
 	if (control == NULL) {
 		HAL_AUDIO_ERROR("ops, %s fail, control null", __func__);
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 
 	return control->volume_for_adc[adc_num];
 }
 
-int32_t ameba_audio_ctl_set_tdm_adc_volume(StreamControl *control, uint32_t channels, uint32_t volume)
+int ameba_audio_ctl_set_tdm_adc_volume(StreamControl *control, uint32_t channels, uint32_t volume)
 {
 	if (control == NULL) {
 		HAL_AUDIO_ERROR("ops, %s fail, control null", __func__);
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 
 	if (channels > MAX_AD_NUM) {
 		HAL_AUDIO_ERROR("ops, channels(%lu) out of range", channels);
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 
 	uint32_t i = 0;
@@ -367,33 +367,33 @@ int32_t ameba_audio_ctl_set_tdm_adc_volume(StreamControl *control, uint32_t chan
 		}
 	}
 
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
-int32_t ameba_audio_ctl_set_mic_bst_gain(StreamControl *control, uint32_t mic_category, uint32_t gain)
+int ameba_audio_ctl_set_mic_bst_gain(StreamControl *control, uint32_t mic_category, uint32_t gain)
 {
 	if (control == NULL) {
 		HAL_AUDIO_ERROR("ops, %s fail, control null", __func__);
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 
 	(void)mic_category;
 	(void)gain;
 
-	return HAL_OSAL_ERR_NOT_SUPPORT;
+	return AUDIO_HW_ERR_NOT_SUPPORT;
 
 }
 
-int32_t ameba_audio_ctl_get_mic_bst_gain(StreamControl *control, uint32_t mic_category)
+int ameba_audio_ctl_get_mic_bst_gain(StreamControl *control, uint32_t mic_category)
 {
 	if (control == NULL) {
 		HAL_AUDIO_ERROR("ops, %s fail, control null", __func__);
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 
 	(void)mic_category;
 
-	return HAL_OSAL_ERR_NOT_SUPPORT;
+	return AUDIO_HW_ERR_NOT_SUPPORT;
 }
 
 float ameba_audio_ctl_pll_clock_tune(StreamControl *control, uint32_t rate, float ppm, uint32_t action)
@@ -416,13 +416,13 @@ float ameba_audio_ctl_pll_clock_tune(StreamControl *control, uint32_t rate, floa
 	return real_ppm;
 }
 
-int32_t ameba_audio_ctl_set_adc_mute(StreamControl *control, uint32_t adc_num, bool muted)
+int ameba_audio_ctl_set_adc_mute(StreamControl *control, uint32_t adc_num, bool muted)
 {
 	uint32_t adc_state = UNMUTE;
 
 	if (control == NULL) {
 		HAL_AUDIO_ERROR("ops, %s fail, control null", __func__);
-		return HAL_OSAL_ERR_INVALID_OPERATION;
+		return AUDIO_HW_ERR_INVALID_OPERATION;
 	}
 
 	control->mute_for_adc[adc_num] = muted;
@@ -432,7 +432,7 @@ int32_t ameba_audio_ctl_set_adc_mute(StreamControl *control, uint32_t adc_num, b
 		AUDIO_CODEC_SetADCMute(adc_num, adc_state);
 	}
 
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
 bool ameba_audio_ctl_get_adc_mute(StreamControl *control, uint32_t adc_num)

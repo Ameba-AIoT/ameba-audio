@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -27,7 +27,7 @@
 
 #include "audio_hw_compat.h"
 #include "audio_hw_debug.h"
-#include "audio_hw_osal_errnos.h"
+#include "audio_hw_errnos.h"
 
 #include "ameba_audio_stream_render.h"
 
@@ -43,12 +43,12 @@ static uint64_t s_dma_frames = 0;
 
 #define FIFO_BYTES 32*4
 
-int32_t ameba_audio_stream_tx_set_amp_state(bool state)
+int ameba_audio_stream_tx_set_amp_state(bool state)
 {
 	StreamControl *control = ameba_audio_get_ctl();
 	if (control == NULL) {
 		HAL_AUDIO_ERROR("Audio driver control is null initialized\n");
-		return HAL_OSAL_ERR_NO_INIT;
+		return AUDIO_HW_ERR_NO_INIT;
 	}
 
 	if (AUDIO_HW_AMPLIFIER_CONTROL_ENABLE) {
@@ -97,7 +97,7 @@ int64_t ameba_audio_stream_tx_sport_rendered_frames(Stream *stream)
 
 	RenderStream *rstream = (RenderStream *)stream;
 	if (!rstream) {
-		return HAL_OSAL_ERR_NO_INIT;
+		return AUDIO_HW_ERR_NO_INIT;
 	}
 
 	AUDIO_SP_SetPhaseLatch(rstream->stream.sport_dev_num);
@@ -116,7 +116,7 @@ static int64_t ameba_audio_stream_tx_get_counter_ntime(RenderStream *rstream)
 	uint32_t delta_counter = 0;
 
 	if (!rstream) {
-		return HAL_OSAL_ERR_NO_INIT;
+		return AUDIO_HW_ERR_NO_INIT;
 	}
 
 	AUDIO_SP_SetPhaseLatch(rstream->stream.sport_dev_num);
@@ -130,13 +130,13 @@ static int64_t ameba_audio_stream_tx_get_counter_ntime(RenderStream *rstream)
 	return usec;
 }
 
-int32_t ameba_audio_stream_tx_get_htimestamp(Stream *stream, uint32_t *avail, struct timespec *tstamp)
+int ameba_audio_stream_tx_get_htimestamp(Stream *stream, uint32_t *avail, struct timespec *tstamp)
 {
 	uint64_t usec;
 
 	RenderStream *rstream = (RenderStream *)stream;
 	if (!rstream) {
-		return HAL_OSAL_ERR_NO_INIT;
+		return AUDIO_HW_ERR_NO_INIT;
 	}
 
 	//tstamp get is us
@@ -158,7 +158,7 @@ int32_t ameba_audio_stream_tx_get_htimestamp(Stream *stream, uint32_t *avail, st
 	return 0;
 }
 
-int32_t ameba_audio_stream_tx_get_position(Stream *stream, uint64_t *rendered_frames, struct timespec *tstamp)
+int ameba_audio_stream_tx_get_position(Stream *stream, uint64_t *rendered_frames, struct timespec *tstamp)
 {
 	//now nsec;
 	uint64_t nsec;
@@ -169,7 +169,7 @@ int32_t ameba_audio_stream_tx_get_position(Stream *stream, uint64_t *rendered_fr
 
 	RenderStream *rstream = (RenderStream *)stream;
 	if (!rstream) {
-		return HAL_OSAL_ERR_NO_INIT;
+		return AUDIO_HW_ERR_NO_INIT;
 	}
 
 	AUDIO_SP_SetPhaseLatch(rstream->stream.sport_dev_num);
@@ -189,7 +189,7 @@ int32_t ameba_audio_stream_tx_get_position(Stream *stream, uint64_t *rendered_fr
 	return 0;
 }
 
-HAL_AUDIO_WEAK int32_t ameba_audio_stream_tx_get_time(Stream *stream, int64_t *now_ns, int64_t *audio_ns)
+HAL_AUDIO_WEAK int ameba_audio_stream_tx_get_time(Stream *stream, int64_t *now_ns, int64_t *audio_ns)
 {
 	//now nsec;
 	uint64_t nsec;
@@ -202,7 +202,7 @@ HAL_AUDIO_WEAK int32_t ameba_audio_stream_tx_get_time(Stream *stream, int64_t *n
 
 	RenderStream *rstream = (RenderStream *)stream;
 	if (!rstream) {
-		return HAL_OSAL_ERR_NO_INIT;
+		return AUDIO_HW_ERR_NO_INIT;
 	}
 
 	AUDIO_SP_SetPhaseLatch(rstream->stream.sport_dev_num);
@@ -513,7 +513,7 @@ static void ameba_audio_stream_tx_codec_init(RenderStream **stream, StreamConfig
 		ameba_audo_stream_tx_codec_configure(I2S0, APP_HPO_OUT, config.channels, &rstream->stream.i2s_initstruct);
 		break;
 	default:
-		HAL_AUDIO_ERROR("unsupported device:%ld", ameba_audio_ctl_get_device_category(ameba_audio_get_ctl()));
+		HAL_AUDIO_ERROR("unsupported device:%d", ameba_audio_ctl_get_device_category(ameba_audio_get_ctl()));
 		break;
 	}
 }
@@ -769,14 +769,14 @@ static void ameba_audio_stream_tx_unmask_gdma_irq(Stream *stream)
 	rstream->stream.dma_irq_masked = false;
 }
 
-int32_t ameba_audio_stream_tx_get_buffer_status(Stream *stream)
+ssize_t ameba_audio_stream_tx_get_buffer_status(Stream *stream)
 {
 	RenderStream *rstream = (RenderStream *)stream;
 	PGDMA_InitTypeDef txgdma_initstruct = &(stream->gdma_struct->u.SpTxGdmaInitStruct);
 
 	if (!rstream || !rstream->stream.rbuffer || !rstream->stream.gdma_struct) {
 		HAL_AUDIO_ERROR("stream is not initialized\n");
-		return HAL_OSAL_ERR_NO_INIT;
+		return AUDIO_HW_ERR_NO_INIT;
 	}
 
 	uint32_t remain = 0;
@@ -909,7 +909,7 @@ void ameba_audio_stream_tx_standby(Stream *stream)
 			AUDIO_SP_TXStart(rstream->stream.sport_dev_num, ENABLE);
 		}
 
-		int32_t sem_ret = rtos_sema_take(rstream->stream.sem_gdma_end, sem_timeout);
+		int sem_ret = rtos_sema_take(rstream->stream.sem_gdma_end, sem_timeout);
 		if (sem_ret < 0) {
 			// should never come here, fix this issue.
 			// GMA hardware can't be correctly aborted during transfer.
@@ -930,7 +930,7 @@ void ameba_audio_stream_tx_standby(Stream *stream)
 			AUDIO_SP_TXStart(rstream->stream.sport_dev_num, ENABLE);
 		}
 
-		int32_t sem_ret = rtos_sema_take(rstream->stream.extra_sem_gdma_end, sem_timeout);
+		int sem_ret = rtos_sema_take(rstream->stream.extra_sem_gdma_end, sem_timeout);
 		if (sem_ret < 0) {
 			// should never come here, fix this issue.
 			// GMA hardware can't be correctly aborted during transfer.
@@ -1019,7 +1019,7 @@ uint32_t ameba_audio_stream_tx_complete(void *data)
 	return 0;
 }
 
-static int32_t ameba_audio_stream_tx_write_in_noirq_mode(Stream *stream, const void *data, uint32_t bytes, bool block)
+static ssize_t ameba_audio_stream_tx_write_in_noirq_mode(Stream *stream, const void *data, uint32_t bytes, bool block)
 {
 	uint32_t bytes_left_to_write = bytes;
 	uint32_t bytes_written = 0;
@@ -1070,7 +1070,7 @@ static int32_t ameba_audio_stream_tx_write_in_noirq_mode(Stream *stream, const v
 	return bytes;
 }
 
-static int32_t ameba_audio_stream_tx_write_in_irq_mode(Stream *stream, const void *data, uint32_t bytes, bool block)
+static ssize_t ameba_audio_stream_tx_write_in_irq_mode(Stream *stream, const void *data, uint32_t bytes, bool block)
 {
 	RenderStream *rstream = (RenderStream *)stream;
 
@@ -1105,7 +1105,7 @@ static int32_t ameba_audio_stream_tx_write_in_irq_mode(Stream *stream, const voi
 		if (rstream->stream.dma_irq_masked) {
 			ameba_audio_stream_tx_unmask_gdma_irq(stream);
 		}
-		return HAL_OSAL_ERR_DEAD_OBJECT;
+		return AUDIO_HW_ERR_DEAD_OBJECT;
 	}
 
 	if (AUDIO_OUT_DEBUG_BUFFER_LEVEL == 1) {
@@ -1206,7 +1206,7 @@ static int32_t ameba_audio_stream_tx_write_in_irq_mode(Stream *stream, const voi
 				ameba_audio_stream_tx_unmask_gdma_irq(stream);
 			}
 
-			int32_t sem_ret = rtos_sema_take(rstream->stream.sem, sem_timeout);
+			int sem_ret = rtos_sema_take(rstream->stream.sem, sem_timeout);
 			if (sem_ret < 0) {
 				break;
 			}
@@ -1222,7 +1222,7 @@ static int32_t ameba_audio_stream_tx_write_in_irq_mode(Stream *stream, const voi
 					ameba_audio_stream_tx_unmask_gdma_irq(stream);
 				}
 
-				int32_t sem_ret = rtos_sema_take(rstream->stream.extra_sem, sem_timeout);
+				int sem_ret = rtos_sema_take(rstream->stream.extra_sem, sem_timeout);
 				if (sem_ret < 0) {
 					break;
 				}
@@ -1258,7 +1258,7 @@ int64_t ameba_audio_stream_tx_get_frames_written(Stream *stream)
 	return rstream->total_written_from_tx_start;
 }
 
-int32_t ameba_audio_stream_tx_write(Stream *stream, const void *data, uint32_t bytes, bool block)
+ssize_t ameba_audio_stream_tx_write(Stream *stream, const void *data, uint32_t bytes, bool block)
 {
 	if (stream) {
 		if (stream->stream_mode) {

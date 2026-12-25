@@ -39,9 +39,9 @@ struct MyStreamSource {
 StreamSource *MyStreamSource_Create(char *source, int length);
 void MyStreamSource_Destroy(MyStreamSource *source);
 
-int32_t MyStreamSource_CheckPrepared(const StreamSource *source);
+int MyStreamSource_CheckPrepared(const StreamSource *source);
 ssize_t MyStreamSource_ReadAt(const StreamSource *source, int64_t offset, void *data, size_t size);
-int32_t MyStreamSource_GetLength(const StreamSource *source, int64_t *size);
+int MyStreamSource_GetLength(const StreamSource *source, int64_t *size);
 
 #ifdef __cplusplus
 }

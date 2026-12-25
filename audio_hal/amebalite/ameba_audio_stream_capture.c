@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -27,7 +27,7 @@
 #include "ameba_audio_types.h"
 
 #include "audio_hw_debug.h"
-#include "audio_hw_osal_errnos.h"
+#include "audio_hw_errnos.h"
 
 #include "ameba_audio_stream_capture.h"
 
@@ -292,7 +292,7 @@ uint32_t ameba_audio_stream_rx_sport_interrupt(void *data)
 	return 0;
 }
 
-int32_t  ameba_audio_stream_rx_get_position(Stream *stream, uint64_t *captured_frames, struct timespec *tstamp)
+int ameba_audio_stream_rx_get_position(Stream *stream, uint64_t *captured_frames, struct timespec *tstamp)
 {
 	//now nsec;
 	uint64_t nsec;
@@ -303,7 +303,7 @@ int32_t  ameba_audio_stream_rx_get_position(Stream *stream, uint64_t *captured_f
 
 	CaptureStream *cstream = (CaptureStream *)stream;
 	if (!cstream) {
-		return HAL_OSAL_ERR_NO_INIT;
+		return AUDIO_HW_ERR_NO_INIT;
 	}
 
 	AUDIO_SP_SetPhaseLatch(cstream->stream.sport_dev_num);
@@ -324,7 +324,7 @@ int32_t  ameba_audio_stream_rx_get_position(Stream *stream, uint64_t *captured_f
 	return 0;
 }
 
-HAL_AUDIO_WEAK int32_t ameba_audio_stream_rx_get_time(Stream *stream, int64_t *now_ns, int64_t *audio_ns)
+HAL_AUDIO_WEAK int ameba_audio_stream_rx_get_time(Stream *stream, int64_t *now_ns, int64_t *audio_ns)
 {
 	//now nsec;
 	uint64_t nsec;
@@ -337,7 +337,7 @@ HAL_AUDIO_WEAK int32_t ameba_audio_stream_rx_get_time(Stream *stream, int64_t *n
 
 	CaptureStream *cstream = (CaptureStream *)stream;
 	if (!cstream) {
-		return HAL_OSAL_ERR_NO_INIT;
+		return AUDIO_HW_ERR_NO_INIT;
 	}
 
 	AUDIO_SP_SetPhaseLatch(cstream->stream.sport_dev_num);
@@ -751,7 +751,7 @@ static void ameba_audio_stream_rx_check_and_start_gdma(CaptureStream *cstream)
 	}
 }
 
-static int32_t ameba_audio_stream_rx_read_in_noirq_mode(Stream *stream, void *data, uint32_t bytes)
+static ssize_t ameba_audio_stream_rx_read_in_noirq_mode(Stream *stream, void *data, uint32_t bytes)
 {
 	HAL_AUDIO_CVERBOSE("bytes:%ld", __func__, bytes);
 
@@ -781,7 +781,7 @@ static int32_t ameba_audio_stream_rx_read_in_noirq_mode(Stream *stream, void *da
 	return bytes;
 }
 
-static int32_t ameba_audio_stream_rx_read_in_irq_mode(Stream *stream, void *data, uint32_t bytes)
+static ssize_t ameba_audio_stream_rx_read_in_irq_mode(Stream *stream, void *data, uint32_t bytes)
 {
 	CaptureStream *cstream = (CaptureStream *)stream;
 
@@ -855,7 +855,7 @@ static int32_t ameba_audio_stream_rx_read_in_irq_mode(Stream *stream, void *data
 	return bytes;
 }
 
-int32_t ameba_audio_stream_rx_read(Stream *stream, void *data, uint32_t bytes)
+ssize_t ameba_audio_stream_rx_read(Stream *stream, void *data, uint32_t bytes)
 {
 	CaptureStream *cstream = (CaptureStream *)stream;
 
@@ -901,7 +901,7 @@ HAL_AUDIO_WEAK void ameba_audio_stream_rx_stop(Stream *stream)
 			AUDIO_SP_RXStart(cstream->stream.sport_dev_num, ENABLE);
 		}
 
-		int32_t sem_ret = rtos_sema_take(cstream->stream.sem_gdma_end,
+		int sem_ret = rtos_sema_take(cstream->stream.sem_gdma_end,
 						  cstream->stream.config.period_count * cstream->stream.config.period_size * 1000 / cstream->stream.config.rate);
 		if (sem_ret < 0) {
 			//if capture is slave, and master stops lrclk, dma callback can't be waited.
@@ -923,7 +923,7 @@ HAL_AUDIO_WEAK void ameba_audio_stream_rx_stop(Stream *stream)
 			AUDIO_SP_RXStart(cstream->stream.sport_dev_num, ENABLE);
 		}
 
-		int32_t sem_ret = rtos_sema_take(cstream->stream.extra_sem_gdma_end,
+		int sem_ret = rtos_sema_take(cstream->stream.extra_sem_gdma_end,
 						  cstream->stream.config.period_count * cstream->stream.config.period_size * 1000 / cstream->stream.config.rate);
 		if (sem_ret < 0) {
 			//if capture is slave, and master stops lrclk, dma callback can't be waited.

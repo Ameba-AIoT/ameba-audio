@@ -4,7 +4,6 @@
 #include <string.h>
 #include <stdbool.h>
 
-#include "common/audio_errnos.h"
 
 #include "audio/audio_service.h"
 #include "audio/audio_control.h"
@@ -143,10 +142,10 @@ int SpeechMind_Init(void) {
 
     if (g_speech.state != SPEECH_IDLE) {
         SM_LOGE("Already inited");
-        return AUDIO_ERR_INVALID_OPERATION;
+        return AMEDIA_ERR_INVALID_OPERATION;
     }
 
-    int err = AUDIO_OK;
+    int err = AMEDIA_OK;
 
     AudioService_Init();
     AudioControl_SetHardwareVolume(AMPLIFIER_VOLUME, AMPLIFIER_VOLUME);
@@ -156,7 +155,7 @@ int SpeechMind_Init(void) {
     g_speech.parser = PlaylistParser_Create();
     if (!g_speech.parser) {
         SM_LOGE("Create playlist parser failed");
-        err = AUDIO_ERR_NO_MEMORY;
+        err = AMEDIA_ERR_NO_MEMORY;
         goto cleanup;
     }
 
@@ -164,7 +163,7 @@ int SpeechMind_Init(void) {
     g_speech.audio_capture = AudioCapture_Create();
     if (!g_speech.audio_capture) {
         SM_LOGE("Create audio capture failed");
-        err = AUDIO_ERR_NO_MEMORY;
+        err = AMEDIA_ERR_NO_MEMORY;
         goto cleanup;
     }
     AudioCapture_SetCallback(g_speech.audio_capture, OnAudioCaptureData, NULL);
@@ -197,13 +196,13 @@ int SpeechMind_Init(void) {
     g_speech.aivoice = AIVoiceManager_Create(FULL_FLOW_V1, &config);
     if (!g_speech.aivoice) {
         SM_LOGE("Create aivoice failed");
-        err = AUDIO_ERR_NO_MEMORY;
+        err = AMEDIA_ERR_NO_MEMORY;
         goto cleanup;
     }
     AIVoiceManager_SetCallback(g_speech.aivoice, OnAIVoiceEvent, &g_speech);
 
     g_speech.state = SPEECH_READY;
-    return AUDIO_OK;
+    return AMEDIA_OK;
 
 cleanup:
     if (g_speech.aivoice) {
@@ -225,11 +224,11 @@ cleanup:
 int SpeechMind_SetCallback(SpeechMindCallback *callback) {
     if (g_speech.state == SPEECH_IDLE) {
         SM_LOGE("Not inited");
-        return AUDIO_ERR_INVALID_OPERATION;
+        return AMEDIA_ERR_INVALID_OPERATION;
     }
 
     g_speech.callback = callback;
-    return AUDIO_OK;
+    return AMEDIA_OK;
 }
 
 int SpeechMind_Start(void) {
@@ -237,7 +236,7 @@ int SpeechMind_Start(void) {
 
     if (g_speech.state != SPEECH_READY) {
         SM_LOGE("Not ready, state %d", g_speech.state);
-        return AUDIO_ERR_INVALID_OPERATION;
+        return AMEDIA_ERR_INVALID_OPERATION;
     }
 
     int err = AudioCapture_Start(g_speech.audio_capture, SAMPLE_RATE, IN_CHANNEL);
@@ -247,7 +246,7 @@ int SpeechMind_Start(void) {
     }
 
     g_speech.state = SPEECH_RUNNING;
-    return AUDIO_OK;
+    return AMEDIA_OK;
 }
 
 int SpeechMind_Stop(void) {
@@ -255,7 +254,7 @@ int SpeechMind_Stop(void) {
 
     if (g_speech.state != SPEECH_RUNNING) {
         SM_LOGE("Not started");
-        return AUDIO_ERR_INVALID_OPERATION;
+        return AMEDIA_ERR_INVALID_OPERATION;
     }
 
     /* Stops the capture thread, so no more frames are fed to aivoice.
@@ -264,7 +263,7 @@ int SpeechMind_Stop(void) {
     AudioCapture_Stop(g_speech.audio_capture);
 
     g_speech.state = SPEECH_READY;
-    return AUDIO_OK;
+    return AMEDIA_OK;
 }
 
 void SpeechMind_Deinit(void) {

@@ -111,6 +111,18 @@ enum MediaPlayerConfigKey {
     MEDIA_PLAYER_CONFIG_BUFFERING_RESUME_MS = 2,
     /** Max buffered audio duration of streaming, in ms; must be larger than the two above. */
     MEDIA_PLAYER_CONFIG_MAX_BUFFER_DURATION_MS = 3,
+    /** HTTP download buffer size in bytes, halved until it can be allocated. */
+    MEDIA_PLAYER_CONFIG_HTTP_BUFFER_SIZE = 4,
+    /** HTTP prepare timeout (connect and get the response header), in ms; prepare fails after it. */
+    MEDIA_PLAYER_CONFIG_HTTP_PREPARE_TIMEOUT_MS = 5,
+    /** HTTP socket connect timeout, in ms. */
+    MEDIA_PLAYER_CONFIG_HTTP_CONNECT_TIMEOUT_MS = 6,
+    /** HTTP socket send timeout, in ms; do not set it too small. */
+    MEDIA_PLAYER_CONFIG_HTTP_SEND_TIMEOUT_MS = 7,
+    /** HTTP socket receive timeout, in ms; do not set it too small. */
+    MEDIA_PLAYER_CONFIG_HTTP_RECV_TIMEOUT_MS = 8,
+    /** How long a read waits for HTTP data before failing, in ms. */
+    MEDIA_PLAYER_CONFIG_HTTP_READ_RETRY_MS = 9,
 
     MEDIA_PLAYER_CONFIG_MAX,
 };

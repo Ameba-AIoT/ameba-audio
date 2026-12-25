@@ -18,6 +18,8 @@
 
 #include <stdint.h>
 
+#include "media/media_errnos.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -76,14 +78,14 @@ void UsbAudioManager_RegisterEventCallback(UsbAudioManager *manager, UsbAudioEve
 /**
  * @brief Start usb audio manager.
  * @param manager The UsbAudioManager object pointer.
- * @return Returns OSAL_OK if the operation is successful.
+ * @return Returns AMEDIA_OK if the operation is successful.
  */
 int UsbAudioManager_Start(UsbAudioManager *manager);
 
 /**
  * @brief Stop usb audio manager.
  * @param manager The UsbAudioManager object pointer.
- * @return Returns OSAL_OK if the operation is successful.
+ * @return Returns AMEDIA_OK if the operation is successful.
  */
 int UsbAudioManager_Stop(UsbAudioManager *manager);
 
