@@ -1,5 +1,5 @@
 /*
-* Copyright (c) 2025 Realtek Corp.
+* Copyright (c) 2026 Realtek Semiconductor Corp.
 * All rights reserved.
 *
 * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -18,6 +18,7 @@
 
 #if !defined(__linux__)
 
+#include <limits.h>
 #include <stdint.h>
 
 #ifndef __ICCARM__
@@ -47,21 +48,8 @@ typedef int64_t off64_t;
 #define htons(x)  __htons(x)
 #endif
 
-#define bswap_16(x) __builtin_bswap16(x)
-
 #define typeof(x) __typeof(x)
 
-#endif
-
-/*
- * Needed for cases where something should be constexpr if possible, but not
- * being constexpr is fine if in pre-C++11 code (such as a const static float
- * member variable).
- */
-#if defined(__cplusplus) && __cplusplus >= 201103L
-#define CONSTEXPR constexpr
-#else
-#define CONSTEXPR
 #endif
 
 #endif // AMEBA_BASE_OSAL_OSAL_C_INCLUDE_OSAL_C_OSAL_COMPAT_H

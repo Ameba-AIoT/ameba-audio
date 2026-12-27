@@ -2,7 +2,6 @@
 
 #include "platform_autoconf.h"
 
-#include "common/audio_errnos.h"
 
 #include "osal_c/osal_mem.h"
 #include "osal_c/osal_time.h"
@@ -86,18 +85,18 @@ void AudioCapture_SetCallback(AudioCapture *ac, AudioCaptureCallback callback, v
 
 int AudioCapture_Start(AudioCapture *ac, uint32_t rate, uint32_t channels) {
     if (!ac || !rate || !channels) {
-        return AUDIO_ERR_INVALID_PARAM;
+        return AMEDIA_ERR_INVALID_PARAM;
     }
 
     if (ac->thread) {
         SM_LOGE("already started");
-        return AUDIO_ERR_INVALID_OPERATION;
+        return AMEDIA_ERR_INVALID_OPERATION;
     }
 
     ac->record = AudioRecord_Create();
     if (!ac->record) {
         SM_LOGE("record create failed");
-        return AUDIO_ERR_NO_MEMORY;
+        return AMEDIA_ERR_NO_MEMORY;
     }
 
     AudioRecordConfig cfg;
@@ -147,15 +146,15 @@ int AudioCapture_Start(AudioCapture *ac, uint32_t rate, uint32_t channels) {
         SM_LOGE("Create audio record task fail");
         ac->running = false;
         AudioCapture_Stop(ac);
-        return AUDIO_ERR_NO_MEMORY;
+        return AMEDIA_ERR_NO_MEMORY;
     }
 
-    return AUDIO_OK;
+    return AMEDIA_OK;
 }
 
 int AudioCapture_Stop(AudioCapture *ac) {
     if (!ac) {
-        return AUDIO_ERR_INVALID_PARAM;
+        return AMEDIA_ERR_INVALID_PARAM;
     }
 
     if (ac->thread) {
@@ -170,5 +169,5 @@ int AudioCapture_Stop(AudioCapture *ac) {
         ac->record = NULL;
     }
 
-    return AUDIO_OK;
+    return AMEDIA_OK;
 }

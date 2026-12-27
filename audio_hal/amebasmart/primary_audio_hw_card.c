@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -21,7 +21,7 @@
 #include "os_wrapper.h"
 
 #include "audio_hw_debug.h"
-#include "audio_hw_osal_errnos.h"
+#include "audio_hw_errnos.h"
 #include "ameba_audio_stream_audio_patch.h"
 
 #include "primary_audio_hw_card.h"
@@ -35,11 +35,11 @@ extern struct AudioHwStreamIn *CreateAudioHwStreamIn(struct AudioHwCard *card, c
 		const struct AudioHwConfig *config);
 extern void DestroyAudioHwStreamIn(struct AudioHwStreamIn *stream_in);
 
-static int32_t PrimarySetCardParameters(struct AudioHwCard *card, const char *strs)
+static int PrimarySetCardParameters(struct AudioHwCard *card, const char *strs)
 {
 	(void) card;
 	(void) strs;
-	return HAL_OSAL_ERR_INVALID_OPERATION;
+	return AUDIO_HW_ERR_INVALID_OPERATION;
 }
 
 static char *PrimaryGetCardParameters(const struct AudioHwCard *card,
@@ -50,56 +50,56 @@ static char *PrimaryGetCardParameters(const struct AudioHwCard *card,
 	return (char *)xstrdup("");
 }
 
-static int32_t PrimarySetCaptureVolume(const struct AudioHwCard *card, float volume)
+static int PrimarySetCaptureVolume(const struct AudioHwCard *card, float volume)
 {
 	(void) card;
 	(void) volume;
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
-static int32_t PrimaryGetCaptureVolume(const struct AudioHwCard *card, float *volume)
-{
-	(void) card;
-	(void) volume;
-	return 0;
-}
-
-static int32_t PrimarySetRenderVolume(const struct AudioHwCard *card, float volume)
-{
-	(void) card;
-	(void) volume;
-	return HAL_OSAL_OK;
-}
-
-static int32_t PrimaryGetRenderVolume(const struct AudioHwCard *card, float *volume)
+static int PrimaryGetCaptureVolume(const struct AudioHwCard *card, float *volume)
 {
 	(void) card;
 	(void) volume;
 	return 0;
 }
 
-static int32_t PrimarySetRenderMute(const struct AudioHwCard *card, bool muted)
+static int PrimarySetRenderVolume(const struct AudioHwCard *card, float volume)
+{
+	(void) card;
+	(void) volume;
+	return AUDIO_HW_OK;
+}
+
+static int PrimaryGetRenderVolume(const struct AudioHwCard *card, float *volume)
+{
+	(void) card;
+	(void) volume;
+	return 0;
+}
+
+static int PrimarySetRenderMute(const struct AudioHwCard *card, bool muted)
 {
 	(void) card;
 	(void) muted;
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
-static int32_t PrimaryGetRenderMute(const struct AudioHwCard *card, bool *muted)
+static int PrimaryGetRenderMute(const struct AudioHwCard *card, bool *muted)
 {
 	(void) card;
 	(void) muted;
 	return 0;
 }
 
-static int32_t PrimarySetCaptureMute(const struct AudioHwCard *card, bool muted)
+static int PrimarySetCaptureMute(const struct AudioHwCard *card, bool muted)
 {
 	(void) card;
 	(void) muted;
-	return HAL_OSAL_OK;
+	return AUDIO_HW_OK;
 }
 
-static int32_t PrimaryGetCaptureMute(const struct AudioHwCard *card, bool *muted)
+static int PrimaryGetCaptureMute(const struct AudioHwCard *card, bool *muted)
 {
 	(void) card;
 	(void) muted;
@@ -111,15 +111,15 @@ static size_t PrimaryGetCardInputBufferSize(const struct AudioHwCard *card, cons
 	(void) card;
 	if (config == NULL) {
 		HAL_AUDIO_ERROR("primaryGetCardInputBufferSize AudioHwConfig is null");
-		return HAL_OSAL_ERR_INVALID_PARAM;
+		return AUDIO_HW_ERR_INVALID_PARAM;
 	}
 
 	return GetHwInputBufferSize(config->sample_rate, config->format, config->channel_count);
 }
 
-static int32_t PrimaryCreateAudioPatch(struct AudioHwCard *card,
-											int32_t num_sources, struct AudioHwPatchConfig *sources,
-											int32_t num_sinks, struct AudioHwPatchConfig *sinks)
+static int PrimaryCreateAudioPatch(struct AudioHwCard *card,
+								   int32_t num_sources, struct AudioHwPatchConfig *sources,
+								   int32_t num_sinks, struct AudioHwPatchConfig *sinks)
 {
 	(void) card;
 	struct AmebaAudioPatchConfig ameba_sources[num_sources];
@@ -131,7 +131,7 @@ static int32_t PrimaryCreateAudioPatch(struct AudioHwCard *card,
 		ameba_sources[i].device = sources[i].node.device;
 		if (sources[i].type != AUDIO_HW_PATCH_NODE_DEVICE) {
 			HAL_AUDIO_ERROR("direct patch only support device patch now.");
-			return HAL_OSAL_ERR_INVALID_PARAM;
+			return AUDIO_HW_ERR_INVALID_PARAM;
 		}
 	}
 	for (int32_t i = 0; i < num_sinks; i++) {
@@ -141,14 +141,14 @@ static int32_t PrimaryCreateAudioPatch(struct AudioHwCard *card,
 		ameba_sinks[i].device = sinks[i].node.device;
 		if (sinks[i].type != AUDIO_HW_PATCH_NODE_DEVICE) {
 			HAL_AUDIO_ERROR("direct patch only support device patch now.");
-			return HAL_OSAL_ERR_INVALID_PARAM;
+			return AUDIO_HW_ERR_INVALID_PARAM;
 		}
 	}
 
 	return ameba_audio_stream_create_audio_patch(num_sources, ameba_sources, num_sinks, ameba_sinks);
 }
 
-static int32_t PrimaryReleaseAudioPatch(struct AudioHwCard *card, int32_t patch_index)
+static int PrimaryReleaseAudioPatch(struct AudioHwCard *card, int32_t patch_index)
 {
 	(void) card;
 	return ameba_audio_stream_release_audio_patch(patch_index);

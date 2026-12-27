@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -19,7 +19,7 @@
 #include "os_wrapper.h"
 
 #include "audio_hw_debug.h"
-#include "audio_hw_osal_errnos.h"
+#include "audio_hw_errnos.h"
 
 #include "hardware/audio/audio_hw_manager.h"
 
@@ -76,7 +76,7 @@ static struct AudioHwCardDescriptor gAudioHwCardDescs[] = {
 static const int32_t CARD_DESCRIPTER_COUNT =
 	(sizeof(gAudioHwCardDescs) / sizeof(gAudioHwCardDescs[0]));
 
-static int32_t AmebaGetCardsCount(struct AudioHwManager *manager)
+static int AmebaGetCardsCount(struct AudioHwManager *manager)
 {
 	(void) manager;
 	return CARD_DESCRIPTER_COUNT;

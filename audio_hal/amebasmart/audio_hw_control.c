@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -16,44 +16,44 @@
 #include "ameba_audio_stream_control.h"
 
 #include "audio_hw_debug.h"
-#include "audio_hw_osal_errnos.h"
+#include "audio_hw_errnos.h"
 
 #include "hardware/audio/audio_hw_control.h"
 
 static struct AudioHwControl *s_hw_ctl_instance = NULL;
 volatile uint32_t g_hw_ctl_create = 0;
 
-static int32_t AmebaSetHardwareVolume(struct AudioHwControl *control, float left_volume, float right_volume)
+static int AmebaSetHardwareVolume(struct AudioHwControl *control, float left_volume, float right_volume)
 {
 	(void) control;
 	return ameba_audio_ctl_set_tx_volume(ameba_audio_get_ctl(), left_volume, right_volume);
 }
 
-static int32_t AmebaGetHardwareVolume(struct AudioHwControl *control, float *left_volume, float *right_volume)
+static int AmebaGetHardwareVolume(struct AudioHwControl *control, float *left_volume, float *right_volume)
 {
 	(void) control;
 	return ameba_audio_ctl_get_tx_volume(ameba_audio_get_ctl(), left_volume, right_volume);
 }
 
-static int32_t AmebaSetMaxHardwareVolume(struct AudioHwControl *control, float volume_db)
+static int AmebaSetMaxHardwareVolume(struct AudioHwControl *control, float volume_db)
 {
 	(void) control;
 	return ameba_audio_ctl_set_max_volume(ameba_audio_get_ctl(), volume_db);
 }
 
-static int32_t AmebaSetAmplifierEnPin(struct AudioHwControl *control, uint32_t amp_pin)
+static int AmebaSetAmplifierEnPin(struct AudioHwControl *control, uint32_t amp_pin)
 {
 	(void) control;
 	return ameba_audio_ctl_set_amp_pin(ameba_audio_get_ctl(), amp_pin);
 }
 
-static int32_t AmebaGetAmplifierEnPin(struct AudioHwControl *control)
+static int AmebaGetAmplifierEnPin(struct AudioHwControl *control)
 {
 	(void) control;
 	return ameba_audio_ctl_get_amp_pin(ameba_audio_get_ctl());
 }
 
-static int32_t AmebaSetAmplifierMute(struct AudioHwControl *control, bool mute)
+static int AmebaSetAmplifierMute(struct AudioHwControl *control, bool mute)
 {
 	(void) control;
 	return ameba_audio_ctl_set_amp_state(ameba_audio_get_ctl(), !mute);
@@ -65,7 +65,7 @@ static bool AmebaGetAmplifierMute(struct AudioHwControl *control)
 	return !ameba_audio_ctl_get_amp_state(ameba_audio_get_ctl());
 }
 
-static int32_t AmebaSetPlaybackMute(struct AudioHwControl *control, bool mute)
+static int AmebaSetPlaybackMute(struct AudioHwControl *control, bool mute)
 {
 	(void) control;
 	return ameba_audio_ctl_set_tx_mute(ameba_audio_get_ctl(), mute, true, true);
@@ -77,85 +77,85 @@ static bool AmebaGetPlaybackMute(struct AudioHwControl *control)
 	return ameba_audio_ctl_get_tx_mute(ameba_audio_get_ctl());
 }
 
-static int32_t AmebaSetPlaybackDevice(struct AudioHwControl *control, uint32_t device_category)
+static int AmebaSetPlaybackDevice(struct AudioHwControl *control, uint32_t device_category)
 {
 	(void) control;
 	return ameba_audio_ctl_set_device_category(ameba_audio_get_ctl(), device_category);
 }
 
-static int32_t AmebaGetPlaybackDevice(struct AudioHwControl *control)
+static int AmebaGetPlaybackDevice(struct AudioHwControl *control)
 {
 	(void) control;
 	return ameba_audio_ctl_get_device_category(ameba_audio_get_ctl());
 }
 
-static int32_t AmebaSetChannelMicCategory(struct AudioHwControl *control, uint32_t channel_num, uint32_t mic_category)
+static int AmebaSetChannelMicCategory(struct AudioHwControl *control, uint32_t channel_num, uint32_t mic_category)
 {
 	(void) control;
 	return ameba_audio_ctl_set_mic_category_for_adc(ameba_audio_get_ctl(), channel_num, mic_category);
 }
 
-static int32_t AmebaGetChannelMicCategory(struct AudioHwControl *control, uint32_t channel_num)
+static int AmebaGetChannelMicCategory(struct AudioHwControl *control, uint32_t channel_num)
 {
 	(void) control;
 	return ameba_audio_ctl_get_mic_category_for_adc(ameba_audio_get_ctl(), channel_num);
 }
 
-static int32_t AmebaSetCaptureChannelVolume(struct AudioHwControl *control, uint32_t channel_num, uint32_t volume)
+static int AmebaSetCaptureChannelVolume(struct AudioHwControl *control, uint32_t channel_num, uint32_t volume)
 {
 	(void) control;
 	return ameba_audio_ctl_set_adc_volume(ameba_audio_get_ctl(), channel_num, volume);
 }
 
-static int32_t AmebaGetCaptureChannelVolume(struct AudioHwControl *control, uint32_t channel_num)
+static int AmebaGetCaptureChannelVolume(struct AudioHwControl *control, uint32_t channel_num)
 {
 	(void) control;
 	return ameba_audio_ctl_get_adc_volume(ameba_audio_get_ctl(), channel_num);
 }
 
-static int32_t AmebaSetCaptureVolume(struct AudioHwControl *control, uint32_t channels, uint32_t volume)
+static int AmebaSetCaptureVolume(struct AudioHwControl *control, uint32_t channels, uint32_t volume)
 {
 	(void) control;
 	return ameba_audio_ctl_set_tdm_adc_volume(ameba_audio_get_ctl(), channels, volume);
 }
 
-static int32_t AmebaSetMicBstGain(struct AudioHwControl *control, uint32_t mic_category, uint32_t gain)
+static int AmebaSetMicBstGain(struct AudioHwControl *control, uint32_t mic_category, uint32_t gain)
 {
 	(void) control;
 	return ameba_audio_ctl_set_mic_bst_gain(ameba_audio_get_ctl(), mic_category, gain);
 }
 
-static int32_t AmebaGetMicBstGain(struct AudioHwControl *control, uint32_t mic_category)
+static int AmebaGetMicBstGain(struct AudioHwControl *control, uint32_t mic_category)
 {
 	(void) control;
 	return ameba_audio_ctl_get_mic_bst_gain(ameba_audio_get_ctl(), mic_category);
 }
 
-static int32_t AmebaSetMicUsage(struct AudioHwControl *control, uint32_t mic_usage)
+static int AmebaSetMicUsage(struct AudioHwControl *control, uint32_t mic_usage)
 {
 	(void) control;
 	return ameba_audio_ctl_set_mic_usage(ameba_audio_get_ctl(), mic_usage);
 }
 
-static int32_t AmebaSetCaptureHpfFc(struct AudioHwControl *control, uint32_t channel_num, uint32_t fc)
+static int AmebaSetCaptureHpfFc(struct AudioHwControl *control, uint32_t channel_num, uint32_t fc)
 {
 	(void) control;
 	return ameba_audio_ctl_set_capture_hfp_fc(ameba_audio_get_ctl(), channel_num, fc);
 }
 
-static int32_t AmebaGetCaptureHpfFc(struct AudioHwControl *control, uint32_t channel_num)
+static int AmebaGetCaptureHpfFc(struct AudioHwControl *control, uint32_t channel_num)
 {
 	(void) control;
 	return ameba_audio_ctl_get_capture_hfp_fc(ameba_audio_get_ctl(), channel_num);
 }
 
-static int32_t AmebaSetCaptureEqEnable(struct AudioHwControl *control, uint32_t channel_num, bool state)
+static int AmebaSetCaptureEqEnable(struct AudioHwControl *control, uint32_t channel_num, bool state)
 {
 	(void) control;
 	return ameba_audio_ctl_set_adc_eq_clk(ameba_audio_get_ctl(), channel_num, state);
 }
 
-static int32_t AmebaSetCaptureEqFilter(struct AudioHwControl *control, uint32_t channel_num, uint32_t band_sel, struct AudioHwEqFilterCoef *eq_filter_coef)
+static int AmebaSetCaptureEqFilter(struct AudioHwControl *control, uint32_t channel_num, uint32_t band_sel, struct AudioHwEqFilterCoef *eq_filter_coef)
 {
 	(void) control;
 	struct AmebaAudioEqFilterCoef ameba_coef;
@@ -167,13 +167,13 @@ static int32_t AmebaSetCaptureEqFilter(struct AudioHwControl *control, uint32_t 
 	return ameba_audio_ctl_set_adc_eq_filter(ameba_audio_get_ctl(), channel_num, band_sel, &ameba_coef);
 }
 
-static int32_t AmebaSetCaptureEqBand(struct AudioHwControl *control, uint32_t channel_num, uint32_t band_sel, bool state)
+static int AmebaSetCaptureEqBand(struct AudioHwControl *control, uint32_t channel_num, uint32_t band_sel, bool state)
 {
 	(void) control;
 	return ameba_audio_ctl_set_adc_eq_band(ameba_audio_get_ctl(), channel_num, band_sel, state);
 }
 
-static int32_t AmebaGetMicUsage(struct AudioHwControl *control)
+static int AmebaGetMicUsage(struct AudioHwControl *control)
 {
 	(void) control;
 	return ameba_audio_ctl_get_mic_usage(ameba_audio_get_ctl());
@@ -185,7 +185,7 @@ static float AmebaAdjustPLLClock(struct AudioHwControl *control, uint32_t rate, 
 	return ameba_audio_ctl_pll_clock_tune(ameba_audio_get_ctl(), rate, ppm, action);
 }
 
-static int32_t AmebaSetRecordMute(struct AudioHwControl *control, uint32_t channel, bool mute)
+static int AmebaSetRecordMute(struct AudioHwControl *control, uint32_t channel, bool mute)
 {
 	(void) control;
 	return ameba_audio_ctl_set_adc_mute(ameba_audio_get_ctl(), channel, mute);

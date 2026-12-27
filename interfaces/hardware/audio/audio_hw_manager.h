@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -56,7 +56,7 @@ struct AudioHwManager {
 	 * @param manager is the pointer of the audio manager.
 	 * @return Returns all cards count.
 	 */
-	int32_t (*GetCardsCount)(struct AudioHwManager *manager);
+	int (*GetCardsCount)(struct AudioHwManager *manager);
 
 	/**
 	 * @brief Get all the audio cards supported.

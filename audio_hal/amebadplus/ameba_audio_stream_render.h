@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -14,6 +14,8 @@
  */
 #ifndef AMEBA_AUDIO_AUDIO_HAL_AMEBADPLUS_AMEBA_AUDIO_STREAM_RENDER_H
 #define AMEBA_AUDIO_AUDIO_HAL_AMEBADPLUS_AMEBA_AUDIO_STREAM_RENDER_H
+
+#include <sys/types.h>
 
 #include "time.h"
 
@@ -34,15 +36,15 @@ typedef struct _RenderStream {
 Stream *ameba_audio_stream_tx_init(uint32_t device, StreamConfig config);
 void ameba_audio_stream_tx_start(Stream *stream, int32_t state);
 void ameba_audio_stream_tx_stop(Stream *stream, int32_t state);
-int32_t ameba_audio_stream_tx_get_buffer_status(Stream *stream);
-int32_t  ameba_audio_stream_tx_write(Stream *stream, const void *data, uint32_t bytes, bool block);
+ssize_t ameba_audio_stream_tx_get_buffer_status(Stream *stream);
+ssize_t ameba_audio_stream_tx_write(Stream *stream, const void *data, uint32_t bytes, bool block);
 void ameba_audio_stream_tx_buffer_flush(Stream *stream);
 void ameba_audio_stream_tx_standby(Stream *stream);
 void ameba_audio_stream_tx_close(Stream *stream);
-int32_t  ameba_audio_stream_tx_set_amp_state(bool state);
-int32_t  ameba_audio_stream_tx_get_htimestamp(Stream *stream, uint32_t *avail, struct timespec *tstamp);
-int32_t  ameba_audio_stream_tx_get_position(Stream *stream, uint64_t *rendered_frames, struct timespec *tstamp);
-int32_t  ameba_audio_stream_tx_get_time(Stream *stream, int64_t *now_ns, int64_t *audio_ns);
+int ameba_audio_stream_tx_set_amp_state(bool state);
+int ameba_audio_stream_tx_get_htimestamp(Stream *stream, uint32_t *avail, struct timespec *tstamp);
+int ameba_audio_stream_tx_get_position(Stream *stream, uint64_t *rendered_frames, struct timespec *tstamp);
+int ameba_audio_stream_tx_get_time(Stream *stream, int64_t *now_ns, int64_t *audio_ns);
 int64_t ameba_audio_stream_tx_sport_rendered_frames(Stream *stream);
 int64_t ameba_audio_stream_tx_get_frames_written(Stream *stream);
 void ameba_audio_stream_tx_set_delay_start(Stream *stream, bool should_delay);

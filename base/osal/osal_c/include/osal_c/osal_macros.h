@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -21,6 +21,17 @@
  */
 #ifndef OSAL_STATIC_INLINE
 #define OSAL_STATIC_INLINE static inline
+#endif
+
+/**
+ * constexpr in C++, nothing in C: lets C++ evaluate inline helpers at compile time
+ */
+#ifndef OSAL_CONSTEXPR
+#ifdef __cplusplus
+#define OSAL_CONSTEXPR constexpr
+#else
+#define OSAL_CONSTEXPR
+#endif
 #endif
 
 #define OSAL_UNUSED(x) ((void)(x))

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -18,8 +18,6 @@
 
 #include <stddef.h>
 #include <stdbool.h>
-
-#include "osal_c/osal_errnos.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -52,10 +50,33 @@ typedef struct osal_thread_param {
 typedef void *osal_thread_t;
 typedef void *(*osal_thread_entry_t)(void *);
 
+/**
+ * @brief Create and start a thread.
+ *
+ * @param[out] thread        Handle of the new thread.
+ * @param[in]  start_routine Function run by the thread.
+ * @param[in]  arg           Argument passed to @p start_routine.
+ * @param[in]  param         Name, priority, stack size and joinable flag; must not be NULL on FreeRTOS.
+ * @return 0 on success;
+ *         @c -EINVAL if a required argument is NULL;
+ *         @c -ENOMEM if the thread could not be allocated (FreeRTOS);
+ *         another negative errno from pthread (Linux, Zephyr), e.g. @c -EAGAIN.
+ */
 int osal_thread_create(osal_thread_t *thread,
                        osal_thread_entry_t start_routine, void *arg,
                        osal_thread_param *param);
 
+/**
+ * @brief Wait for a joinable thread to finish and release it.
+ *
+ * @param[in]  thread Thread to join.
+ * @param[out] retval Return value of the thread; may be NULL.
+ * @return 0 on success;
+ *         @c -EINVAL if @p thread is NULL (FreeRTOS) or not joinable;
+ *         @c -EDEADLK if a thread joins itself;
+ *         @c -EBUSY if another thread is already joining it (FreeRTOS);
+ *         another negative errno from pthread (Linux, Zephyr).
+ */
 int osal_thread_join(osal_thread_t thread, void **retval);
 
 osal_thread_t osal_thread_self(void);

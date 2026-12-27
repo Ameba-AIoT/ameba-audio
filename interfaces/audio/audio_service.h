@@ -51,7 +51,7 @@
 
 #include <stdint.h>
 
-#include "audio_type.h"
+#include "audio/audio_type.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -137,16 +137,16 @@ void AudioService_Init(void);
  * @param[in] config       Optional PCM configuration to advertise for the
  *                         device; may be NULL if the default capability is
  *                         acceptable.
- * @return 0 on success; negative OSAL error code on failure.
- * @retval OSAL_OK                     State updated.
- * @retval OSAL_ERR_INVALID_OPERATION  Device already in the requested state,
- *                                     or no hardware card backs @p device.
- * @retval OSAL_ERR_NO_MEMORY          Failed to register the device.
+ * @return 0 on success; negative AMEDIA_ERR_* code on failure.
+ * @retval AMEDIA_OK                     State updated.
+ * @retval AMEDIA_ERR_INVALID_OPERATION  Device already in the requested state,
+ *                                       or no hardware card backs @p device.
+ * @retval AMEDIA_ERR_NO_MEMORY          Failed to register the device.
  * @note   Passthrough builds ignore the call and return 0.
  * @note   AudioService_Init() must have been called first.
  * @see    AudioService_GetDeviceState
  */
-int32_t AudioService_SetDeviceState(int32_t device, AudioDeviceState state, const char *device_name, AudioDeviceConfig *config);
+int AudioService_SetDeviceState(int32_t device, AudioDeviceState state, const char *device_name, AudioDeviceConfig *config);
 
 /**
  * @brief Query the current connection state of a device.

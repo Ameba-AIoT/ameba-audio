@@ -62,8 +62,8 @@ extern "C" {
  *
  * @section error_codes Error codes
  *
- * Negative return values are the @c AUDIO_ERR_* codes defined
- * in <tt>interfaces/common/audio_errnos.h</tt>.
+ * Negative return values are the @c AMEDIA_ERR_* codes defined
+ * in <tt>interfaces/media/media_errnos.h</tt>.
  */
 
 struct AudioTrack;
@@ -96,7 +96,7 @@ typedef struct {
  * @brief Playback rate parameters for AudioTrack_SetPlaybackRate().
  *
  * Only available in the mixer build; the passthrough build returns
- * @c AUDIO_ERR_INVALID_OPERATION.
+ * @c AMEDIA_ERR_INVALID_OPERATION.
  *
  * @since 1.0
  * @version 1.0
@@ -150,16 +150,16 @@ void AudioTrack_Destroy(struct AudioTrack *track);
  * @param config a {@link AudioTrackConfig} instance used to configure track information.
  * @param flags is the output flags for current audio track.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_NO_INIT | the init is not done.
- * AUDIO_ERR_INVALID_OPERATION | the config value is not proper.
- * AUDIO_ERR_NO_MEMORY | the memory alloc for track is fail.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_NO_INIT | the init is not done.
+ * AMEDIA_ERR_INVALID_OPERATION | the config value is not proper.
+ * AMEDIA_ERR_NO_MEMORY | the memory alloc for track is fail.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioTrack_Init(struct AudioTrack *track, const AudioTrackConfig *config, uint32_t flags);
+int AudioTrack_Init(struct AudioTrack *track, const AudioTrackConfig *config, uint32_t flags);
 
 /**
  * @brief Set the start-playing water level (in bytes).
@@ -193,19 +193,19 @@ int32_t AudioTrack_GetStartThresholdBytes(struct AudioTrack *track);
  *        AudioTrack_Write() and rendering it to the output device.
  *
  * Legal initial states: STOPPED and FLUSHED.
- * Calling Start while already ACTIVE returns @c AUDIO_ERR_INVALID_OPERATION.
+ * Calling Start while already ACTIVE returns @c AMEDIA_ERR_INVALID_OPERATION.
  *
  * @param[in] track AudioTrack handle, already Init-ed.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | should not start now.
- * AUDIO_ERR_DEAD_OBJECT | the ipc is dead.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | should not start now.
+ * AMEDIA_ERR_DEAD_OBJECT | the ipc is dead.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioTrack_Start(struct AudioTrack *track);
+int AudioTrack_Start(struct AudioTrack *track);
 
 /**
  * @brief Stop streaming on this track.
@@ -235,7 +235,7 @@ void AudioTrack_Stop(struct AudioTrack *track);
  *   currently available.
  *
  * Calling Write before AudioTrack_Start() (passthrough) returns
- * @c AUDIO_ERR_INVALID_OPERATION; in mixer build, data may queue but is not
+ * @c AMEDIA_ERR_INVALID_OPERATION; in mixer build, data may queue but is not
  * rendered until Start.
  *
  * @param[in] track        AudioTrack handle, Init-ed.
@@ -244,7 +244,7 @@ void AudioTrack_Stop(struct AudioTrack *track);
  * @param[in] should_block True to block until done (recommended), false for
  *                         non-blocking semantics.
  * @return Bytes actually written on success (0 ≤ ret ≤ @p size); a negative
- *         @c AUDIO_ERR_* on failure.
+ *         @c AMEDIA_ERR_* on failure.
  * @since 1.0
  * @version 1.0
  */
@@ -283,14 +283,14 @@ size_t AudioTrack_GetMinBufferBytes(struct AudioTrack *track, uint32_t category_
  * @param track is the pointer of struct AudioTrack.
  * @param sample_rate the samplerate of track.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioTrack_SetSampleRate(struct AudioTrack *track, uint32_t sample_rate);
+int AudioTrack_SetSampleRate(struct AudioTrack *track, uint32_t sample_rate);
 
 /**
  * @brief Get samplerate of audio track.
@@ -315,14 +315,14 @@ uint32_t AudioTrack_GetSampleRate(struct AudioTrack *track);
  * AUDIO_FORMAT_PCM_FLOAT | float data format.
  * AUDIO_FORMAT_PCM_24_BIT | 24bit data format.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioTrack_SetFormat(struct AudioTrack *track, uint32_t format);
+int AudioTrack_SetFormat(struct AudioTrack *track, uint32_t format);
 
 /**
  * @brief Get format of audio track.
@@ -348,14 +348,14 @@ uint32_t AudioTrack_GetFormat(struct AudioTrack *track);
  * @param track is the pointer of struct AudioTrack.
  * @param channel the channel count of track.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioTrack_SetChannelCount(struct AudioTrack *track, uint32_t channel);
+int AudioTrack_SetChannelCount(struct AudioTrack *track, uint32_t channel);
 
 /**
  * @brief Get channel count of audio track.
@@ -403,14 +403,14 @@ void AudioTrack_Flush(struct AudioTrack *track);
  * @param left the left channel volume of track, the value ranges from 0.0 to 1.0.
  * @param right the right channel volume of track, the value ranges from 0.0 to 1.0.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioTrack_SetVolume(struct AudioTrack *track, float left, float right);
+int AudioTrack_SetVolume(struct AudioTrack *track, float left, float right);
 
 /**
  * @brief Set speed of track.
@@ -418,15 +418,15 @@ int32_t AudioTrack_SetVolume(struct AudioTrack *track, float left, float right);
  * @param track is the pointer of struct AudioTrack.
  * @param rate See the {@link AudioPlaybackRate} for information.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_PARAM | the speed value is not supported.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_PARAM | the speed value is not supported.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioTrack_SetPlaybackRate(struct AudioTrack *track, AudioPlaybackRate rate);
+int AudioTrack_SetPlaybackRate(struct AudioTrack *track, AudioPlaybackRate rate);
 
 /**
  * @brief Get speed of track.
@@ -434,41 +434,41 @@ int32_t AudioTrack_SetPlaybackRate(struct AudioTrack *track, AudioPlaybackRate r
  * @param track is the pointer of struct AudioTrack.
  * @param rate See the {@link AudioPlaybackRate} for information.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioTrack_GetPlaybackRate(struct AudioTrack *track, AudioPlaybackRate *rate);
+int AudioTrack_GetPlaybackRate(struct AudioTrack *track, AudioPlaybackRate *rate);
 
 /**
  * @brief Read the current playback timestamp.
  *
  * Use for audio sync and latency calculation. Only valid while the track is
  * actively rendering — in mixer build, calling in STOPPED / FLUSHED returns
- * @c AUDIO_ERR_WOULD_BLOCK.
+ * @c AMEDIA_ERR_WOULD_BLOCK.
  *
  * @param[in]  track  AudioTrack handle.
  * @param[out] tstamp Out parameter; on success holds presented frame count
  *                    and the time at which it was reached.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_WOULD_BLOCK | track is not active (mixer build).
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_WOULD_BLOCK | track is not active (mixer build).
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioTrack_GetTimestamp(struct AudioTrack *track, AudioTimestamp *tstamp);
+int AudioTrack_GetTimestamp(struct AudioTrack *track, AudioTimestamp *tstamp);
 
 /**
  * @brief Read the system time and the audio presentation time as a pair.
  *
  * Returns a pair (system clock now, audio PTS now).
- * Passthrough build only — mixer build returns @c AUDIO_ERR_INVALID_OPERATION.
+ * Passthrough build only — mixer build returns @c AMEDIA_ERR_INVALID_OPERATION.
  * Must be called after AudioTrack_Start().
  *
  * @param[in]  track    AudioTrack handle.
@@ -476,38 +476,38 @@ int32_t AudioTrack_GetTimestamp(struct AudioTrack *track, AudioTimestamp *tstamp
  * @param[out] audio_ns Audio presentation time in nanoseconds at the same
  *                      instant as @p now_ns.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | not supported in this build / state.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | not supported in this build / state.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioTrack_GetPresentTime(struct AudioTrack *track, int64_t *now_ns, int64_t *audio_ns);
+int AudioTrack_GetPresentTime(struct AudioTrack *track, int64_t *now_ns, int64_t *audio_ns);
 
 /**
  * @brief Read the system time at which the most recent Start/Stop took
  *        effect on the rendering hardware.
  *
- * Passthrough build only — mixer build returns @c AUDIO_ERR_INVALID_OPERATION.
+ * Passthrough build only — mixer build returns @c AMEDIA_ERR_INVALID_OPERATION.
  *
  * @param[in]  audio_track AudioTrack handle.
  * @param[out] trigger_ns  Trigger time in nanoseconds.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | not supported in this build / state.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | not supported in this build / state.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioTrack_GetTriggerTimestamp(struct AudioTrack *audio_track, int64_t *trigger_ns);
+int AudioTrack_GetTriggerTimestamp(struct AudioTrack *audio_track, int64_t *trigger_ns);
 
 /**
  * @brief Set per-track private parameters via a "key=value;..." string.
  *
  * Passthrough build only — the mixer build returns
- * @c AUDIO_ERR_INVALID_OPERATION. Must be called after AudioTrack_Start()
+ * @c AMEDIA_ERR_INVALID_OPERATION. Must be called after AudioTrack_Start()
  * (the underlying HAL stream has to exist).
  *
  * Recognised keys include:
@@ -518,14 +518,14 @@ int32_t AudioTrack_GetTriggerTimestamp(struct AudioTrack *audio_track, int64_t *
  * @param[in] track AudioTrack handle.
  * @param[in] strs  Semicolon-separated key=value parameters; must not be NULL.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported, or wrong build / state.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported, or wrong build / state.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioTrack_SetParameters(struct AudioTrack *track, const char *strs);
+int AudioTrack_SetParameters(struct AudioTrack *track, const char *strs);
 
 /**
  * @brief Query free space in the underlying DMA / streaming buffer.
@@ -561,14 +561,14 @@ uint32_t AudioTrack_GetBufferSize(struct AudioTrack *track);
  * @param track is the pointer of struct AudioTrack.
  * @param latency is the pointer of the latency user wants.
  * @return  Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_NO_INIT | track error.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_NO_INIT | track error.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioTrack_GetLatency(struct AudioTrack *track, uint32_t *latency);
+int AudioTrack_GetLatency(struct AudioTrack *track, uint32_t *latency);
 
 /**
  * @brief Read the cumulative number of frames played since the last Start.
@@ -580,14 +580,14 @@ int32_t AudioTrack_GetLatency(struct AudioTrack *track, uint32_t *latency);
  * @param[in]  track    AudioTrack handle.
  * @param[out] position Out parameter; total frames presented to the device.
  * @return  Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_NO_INIT | track not initialised / underlying stream not open.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_NO_INIT | track not initialised / underlying stream not open.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioTrack_GetPosition(struct AudioTrack *track, uint64_t *position);
+int AudioTrack_GetPosition(struct AudioTrack *track, uint64_t *position);
 
 /** @} End of AudioTrack_Functions group */
 

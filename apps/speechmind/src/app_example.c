@@ -2,7 +2,7 @@
 #include <stdio.h>
 
 #include "speech_log.h"
-#include "common/audio_errnos.h"
+#include "media/media_errnos.h"
 #include "os_wrapper.h"
 
 #include "speech_mind.h"

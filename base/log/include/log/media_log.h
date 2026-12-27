@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Realtek Corp.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -18,11 +18,7 @@
 
 #include <stdint.h>
 
-#ifdef __linux__
-#include "log_posix.h"
-#else
-#include "log.h"
-#endif
+#include "log/log_impl.h"
 
 #ifdef __cplusplus
 extern "C" {

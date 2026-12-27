@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -81,19 +81,19 @@ struct AudioHwVad {
      * @brief Initialise hardware: codec LDO, AMIC bias, VAD ADC routing,
      *        IRQ registration, AP wake source. Does not enable detection.
      */
-    int32_t (*Init)(struct AudioHwVad *vad, const struct AudioHwVadConfig *cfg);
+    int (*Init)(struct AudioHwVad *vad, const struct AudioHwVadConfig *cfg);
 
     /**
      * @brief Enable the VAD detector. After this call the AP can sleep and the
      *        next utterance will fire VADBT_OR_VADPC IRQ.
      */
-    int32_t (*Start)(struct AudioHwVad *vad);
+    int (*Start)(struct AudioHwVad *vad);
 
     /**
      * @brief Disable the VAD detector. Symmetric to Start. Does not power off
      *        the codec or AMIC bias — that happens at Deinit.
      */
-    int32_t (*Stop)(struct AudioHwVad *vad);
+    int (*Stop)(struct AudioHwVad *vad);
 
     /**
      * @brief Block until the next VAD wake-up.
@@ -101,7 +101,7 @@ struct AudioHwVad {
      * @param timeout_ms 0xFFFFFFFF for forever.
      * @return 0 on wake-up, < 0 on timeout.
      */
-    int32_t (*WaitWakeup)(struct AudioHwVad *vad, uint32_t timeout_ms);
+    int (*WaitWakeup)(struct AudioHwVad *vad, uint32_t timeout_ms);
 
     /**
      * @brief Pull PCM from the SRAM ring via the platform driver's get_vad_data
@@ -109,20 +109,20 @@ struct AudioHwVad {
      *        from `hit_addr`; subsequent calls walk forward (and may busy-wait
      *        for live data), so callers should request small per-frame buffers.
      */
-    int32_t (*ReadLookback)(struct AudioHwVad *vad, void *buffer, size_t buffer_bytes);
+    ssize_t (*ReadLookback)(struct AudioHwVad *vad, void *buffer, size_t buffer_bytes);
 
     /**
      * @brief Switch ADC clock from the VAD codec path to the audio codec path
      *        so an AudioRecord stream can be opened.
      */
-    int32_t (*PrepareForRecord)(struct AudioHwVad *vad);
+    int (*PrepareForRecord)(struct AudioHwVad *vad);
 
     /**
      * @brief Restore codec LDO / AMIC bias / clocks / VAD ADC routing / VAD IRQ
      *        / VADMEM clock, clear pitch-detect latch and release the wakelock.
      *        Idempotent and safe whether or not AudioRecord actually ran.
      */
-    int32_t (*Rearm)(struct AudioHwVad *vad);
+    int (*Rearm)(struct AudioHwVad *vad);
 
     /**
      * @brief Free resources. Disables IRQ, powers down codec / AMIC.
@@ -132,13 +132,13 @@ struct AudioHwVad {
     /**
      * @brief Register a worker-context wake callback. May be NULL.
      */
-    int32_t (*RegisterCallback)(struct AudioHwVad *vad, AudioHwVadWakeCallback cb, void *user);
+    int (*RegisterCallback)(struct AudioHwVad *vad, AudioHwVadWakeCallback cb, void *user);
 
     /**
      * @brief Set runtime tuning parameters. See audio_vad.h for the recognised
      *        key=val syntax.
      */
-    int32_t (*SetParameters)(struct AudioHwVad *vad, const char *strs);
+    int (*SetParameters)(struct AudioHwVad *vad, const char *strs);
 
     /**
      * @brief Address inside the SRAM ring where the latest wake-up triggered.

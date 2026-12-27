@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -34,7 +34,7 @@
 #include "os_wrapper.h"
 
 #include "audio_hw_debug.h"
-#include "audio_hw_osal_errnos.h"
+#include "audio_hw_errnos.h"
 
 #include "ameba_audio_vad.h"
 
@@ -263,13 +263,13 @@ void ameba_audio_vad_close(struct AmebaAudioVad *self)
     free(self);
 }
 
-int32_t ameba_audio_vad_arm(struct AmebaAudioVad *self)
+int ameba_audio_vad_arm(struct AmebaAudioVad *self)
 {
     if (!self) {
-        return HAL_OSAL_ERR_NO_INIT;
+        return AUDIO_HW_ERR_NO_INIT;
     }
     if (self->running) {
-        return HAL_OSAL_OK;
+        return AUDIO_HW_OK;
     }
 
     InterruptEn(VADBT_OR_VADPC_IRQ, 4);
@@ -278,38 +278,38 @@ int32_t ameba_audio_vad_arm(struct AmebaAudioVad *self)
     RCC_PeriphClockSource_VADMEM(CKSL_VADM_VAD);
 
     self->running = true;
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
-int32_t ameba_audio_vad_disarm(struct AmebaAudioVad *self)
+int ameba_audio_vad_disarm(struct AmebaAudioVad *self)
 {
     if (!self) {
-        return HAL_OSAL_ERR_NO_INIT;
+        return AUDIO_HW_ERR_NO_INIT;
     }
     if (!self->running) {
-        return HAL_OSAL_OK;
+        return AUDIO_HW_OK;
     }
 
     InterruptDis(VADBT_OR_VADPC_IRQ);
     SOCPS_SetAPWakeEvent(WAKE_SRC_VADBT_OR_VADPC, DISABLE);
     self->running = false;
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
-int32_t ameba_audio_vad_wait_wakeup(struct AmebaAudioVad *self, uint32_t timeout_ms)
+int ameba_audio_vad_wait_wakeup(struct AmebaAudioVad *self, uint32_t timeout_ms)
 {
     if (!self || !self->wake_sema) {
-        return HAL_OSAL_ERR_NO_INIT;
+        return AUDIO_HW_ERR_NO_INIT;
     }
 
     if (rtos_sema_take(self->wake_sema, timeout_ms) != RTK_SUCCESS) {
-        return HAL_OSAL_ERR_TIMED_OUT;
+        return AUDIO_HW_ERR_TIMED_OUT;
     }
 
     if (self->wake_cb) {
         self->wake_cb(self->wake_cb_user);
     }
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
 void ameba_audio_vad_set_wake_cb(struct AmebaAudioVad *self, AmebaAudioVadWakeCb cb, void *user)
@@ -321,10 +321,10 @@ void ameba_audio_vad_set_wake_cb(struct AmebaAudioVad *self, AmebaAudioVadWakeCb
     self->wake_cb_user = user;
 }
 
-int32_t ameba_audio_vad_read_lookback(struct AmebaAudioVad *self, void *buffer, size_t buffer_bytes)
+ssize_t ameba_audio_vad_read_lookback(struct AmebaAudioVad *self, void *buffer, size_t buffer_bytes)
 {
     if (!self || !buffer) {
-        return HAL_OSAL_ERR_NO_INIT;
+        return AUDIO_HW_ERR_NO_INIT;
     }
 
     RCC_PeriphClockSource_VADMEM(CKSL_VADM_HS_PLFM);
@@ -338,13 +338,13 @@ int32_t ameba_audio_vad_read_lookback(struct AmebaAudioVad *self, void *buffer, 
     DCache_Invalidate(VAD_SRAM_LOW, VAD_SRAM_BUF_BYTES);
 
     get_vad_data(time_period_ms, (u8 *)buffer);
-    return (int32_t)(time_period_ms * VAD_BYTES_PER_MS * n);
+    return (ssize_t)(time_period_ms * VAD_BYTES_PER_MS * n);
 }
 
-int32_t ameba_audio_vad_switch_to_record(struct AmebaAudioVad *self)
+int ameba_audio_vad_switch_to_record(struct AmebaAudioVad *self)
 {
     if (!self) {
-        return HAL_OSAL_ERR_NO_INIT;
+        return AUDIO_HW_ERR_NO_INIT;
     }
     if (self->cfg.is_dmic) {
         VAD_TypeDef *vad_dev = (TrustZone_IsSecure())
@@ -359,13 +359,13 @@ int32_t ameba_audio_vad_switch_to_record(struct AmebaAudioVad *self)
     } else {
         VAD_ADC_Clock_Enable(CLK_FOR_AUDIO_CODEC);
     }
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
-int32_t ameba_audio_vad_rearm_full(struct AmebaAudioVad *self)
+int ameba_audio_vad_rearm_full(struct AmebaAudioVad *self)
 {
     if (!self) {
-        return HAL_OSAL_ERR_NO_INIT;
+        return AUDIO_HW_ERR_NO_INIT;
     }
 
     RCC_PeriphClockCmd(APBPeriph_AC,    APBPeriph_AC_CLOCK,   ENABLE);
@@ -393,19 +393,19 @@ int32_t ameba_audio_vad_rearm_full(struct AmebaAudioVad *self)
     pmu_release_wakelock(PMU_VAD_DEVICE);
 
     self->running = true;
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
-int32_t ameba_audio_vad_set_thresholds(struct AmebaAudioVad *self, const struct AmebaAudioVadConfig *cfg)
+int ameba_audio_vad_set_thresholds(struct AmebaAudioVad *self, const struct AmebaAudioVadConfig *cfg)
 {
     if (!self || !cfg) {
-        return HAL_OSAL_ERR_NO_INIT;
+        return AUDIO_HW_ERR_NO_INIT;
     }
     if (cfg->det_mv_threshold)      self->cfg.det_mv_threshold      = cfg->det_mv_threshold;
     if (cfg->det_od_threshold)      self->cfg.det_od_threshold      = cfg->det_od_threshold;
 
     ameba_audio_vad_apply_thresholds(&self->cfg);
-    return HAL_OSAL_OK;
+    return AUDIO_HW_OK;
 }
 
 uint32_t ameba_audio_vad_get_hit_address(struct AmebaAudioVad *self)

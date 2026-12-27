@@ -19,7 +19,6 @@
 #include "audio/audio_record.h"
 #include "audio/audio_service.h"
 #include "audio/audio_track.h"
-#include "common/audio_errnos.h"
 #include "os_wrapper.h"
 #include "platform_stdlib.h"
 #include "basic_types.h"
@@ -256,8 +255,8 @@ static unsigned int record_sample()
     AudioControl_SetCaptureVolume(4, 0x2f);
     AudioControl_SetMicBstGain(AUDIO_AMIC2, MICBST_GAIN_30DB);
     AudioControl_SetCaptureHpfFc(0, g_hpf_fc);
-    int32_t ch0_hpf_fc = AudioControl_GetCaptureHpfFc(0);
-    RTK_LOGI(TAG, "hpf fc for channel 0 is:%ld \n", ch0_hpf_fc);
+    int ch0_hpf_fc = AudioControl_GetCaptureHpfFc(0);
+    RTK_LOGI(TAG, "hpf fc for channel 0 is:%d \n", ch0_hpf_fc);
 
     if (g_eq_filter_type) {
         AudioControl_SetCaptureEqEnable(0, true);
@@ -413,13 +412,13 @@ static void example_audio_counter_time(void *param)
             rtos_time_delay_ms(10 * RTOS_TICK_RATE_HZ);
         }
 
-        if (AudioRecord_GetTimestamp(g_arecord, &tstamp) == AUDIO_OK) {
+        if (AudioRecord_GetTimestamp(g_arecord, &tstamp) == AMEDIA_OK) {
             frames_captured = tstamp.position;
             frames_captured_at_ns = tstamp.time.tv_sec * 1000000000LL + tstamp.time.tv_nsec;
             frames_captured_ns = (int64_t)((double)frames_captured / (double)g_record_rate * (double)1000000000);
         }
 
-        if (AudioRecord_GetPresentTime(g_arecord, &phase_captured_at_ns, &phase_captured_ns) != AUDIO_OK) {
+        if (AudioRecord_GetPresentTime(g_arecord, &phase_captured_at_ns, &phase_captured_ns) != AMEDIA_OK) {
             RTK_LOGE(TAG, "get present time fail");
         }
 

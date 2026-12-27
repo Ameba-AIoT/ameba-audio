@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -123,7 +123,7 @@ struct AudioHwControl {
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*SetHardwareVolume)(struct AudioHwControl *control, float left_volume, float right_volume);
+	int (*SetHardwareVolume)(struct AudioHwControl *control, float left_volume, float right_volume);
 
 	/**
 	 * @brief set audio dac volume.
@@ -135,7 +135,7 @@ struct AudioHwControl {
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*GetHardwareVolume)(struct AudioHwControl *control, float *left_volume, float *right_volume);
+	int (*GetHardwareVolume)(struct AudioHwControl *control, float *left_volume, float *right_volume);
 
 	/**
 	 * @brief set max audio dac hardware volume.
@@ -147,7 +147,7 @@ struct AudioHwControl {
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*SetMaxHardwareVolume)(struct AudioHwControl *control, float volume_db);
+	int (*SetMaxHardwareVolume)(struct AudioHwControl *control, float volume_db);
 
 	/**
 	 * @brief set audio amplifier pin.
@@ -159,7 +159,7 @@ struct AudioHwControl {
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*SetAmplifierEnPin)(struct AudioHwControl *control, uint32_t amp_pin);
+	int (*SetAmplifierEnPin)(struct AudioHwControl *control, uint32_t amp_pin);
 
 	/**
 	 * @brief get audio amplifier pin.
@@ -169,7 +169,7 @@ struct AudioHwControl {
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*GetAmplifierEnPin)(struct AudioHwControl *control);
+	int (*GetAmplifierEnPin)(struct AudioHwControl *control);
 
 	/**
 	 * @brief Set Amplifier Mute.
@@ -181,7 +181,7 @@ struct AudioHwControl {
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*SetAmplifierMute)(struct AudioHwControl *control, bool mute);
+	int (*SetAmplifierMute)(struct AudioHwControl *control, bool mute);
 
 	/**
 	 * @brief Get Amplifier Mute State.
@@ -203,7 +203,7 @@ struct AudioHwControl {
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*SetPlaybackMute)(struct AudioHwControl *control, bool mute);
+	int (*SetPlaybackMute)(struct AudioHwControl *control, bool mute);
 
 	/**
 	 * @brief Get Audio Codec Mute State.
@@ -225,7 +225,7 @@ struct AudioHwControl {
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*SetPlaybackDevice)(struct AudioHwControl *control, uint32_t device_category);
+	int (*SetPlaybackDevice)(struct AudioHwControl *control, uint32_t device_category);
 
 	/**
 	 * @brief get audio playback device type.
@@ -235,7 +235,7 @@ struct AudioHwControl {
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*GetPlaybackDevice)(struct AudioHwControl *control);
+	int (*GetPlaybackDevice)(struct AudioHwControl *control);
 
 	/**
 	 * @brief set mic category of audio channel.
@@ -248,7 +248,7 @@ struct AudioHwControl {
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*SetChannelMicCategory)(struct AudioHwControl *control, uint32_t channel_num, uint32_t mic_category);
+	int (*SetChannelMicCategory)(struct AudioHwControl *control, uint32_t channel_num, uint32_t mic_category);
 
 	/**
 	 * @brief get mic category of audio channel.
@@ -259,7 +259,7 @@ struct AudioHwControl {
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*GetChannelMicCategory)(struct AudioHwControl *control, uint32_t channel_num);
+	int (*GetChannelMicCategory)(struct AudioHwControl *control, uint32_t channel_num);
 
 	/**
 	 * @brief set volume of record channel.
@@ -275,7 +275,7 @@ struct AudioHwControl {
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*SetCaptureChannelVolume)(struct AudioHwControl *control, uint32_t channel_num, uint32_t volume);
+	int (*SetCaptureChannelVolume)(struct AudioHwControl *control, uint32_t channel_num, uint32_t volume);
 
 	/**
 	 * @brief Get volume of record channel.
@@ -289,7 +289,7 @@ struct AudioHwControl {
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*GetCaptureChannelVolume)(struct AudioHwControl *control, uint32_t channel_num);
+	int (*GetCaptureChannelVolume)(struct AudioHwControl *control, uint32_t channel_num);
 
 	/**
 	 * @brief Set Capture volume for channel.
@@ -305,7 +305,7 @@ struct AudioHwControl {
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*SetCaptureVolume)(struct AudioHwControl *control, uint32_t channels, uint32_t volume);
+	int (*SetCaptureVolume)(struct AudioHwControl *control, uint32_t channels, uint32_t volume);
 
 	/**
 	 * @brief Set Micbst Gain.
@@ -320,7 +320,7 @@ struct AudioHwControl {
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*SetMicBstGain)(struct AudioHwControl *control, uint32_t mic_category, uint32_t gain);
+	int (*SetMicBstGain)(struct AudioHwControl *control, uint32_t mic_category, uint32_t gain);
 
 	/**
 	 * @brief Get Micbst Gain.
@@ -333,7 +333,7 @@ struct AudioHwControl {
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*GetMicBstGain)(struct AudioHwControl *control, uint32_t mic_category);
+	int (*GetMicBstGain)(struct AudioHwControl *control, uint32_t mic_category);
 
 	/**
 	 * @brief Set adc's hfp fc.
@@ -351,14 +351,14 @@ struct AudioHwControl {
 	 *	           @arg 6: 7.8125e10^-5 Fs
 	 *	           @arg 7: 3.90625e10^-5 Fs
 	 * @return Returns a value listed below: \n
-	 * int32_t | Description
+	 * int | Description
 	 * ----------------------| -----------------------
-	 * AUDIO_OK | the operation is successful.
-	 * AUDIO_ERR_INVALID_OPERATION | param not supported.
+	 * AMEDIA_OK | the operation is successful.
+	 * AMEDIA_ERR_INVALID_OPERATION | param not supported.
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*SetCaptureHpfFc)(struct AudioHwControl *control, uint32_t channel_num, uint32_t fc);
+	int (*SetCaptureHpfFc)(struct AudioHwControl *control, uint32_t channel_num, uint32_t fc);
 
 	/**
 	 * @brief Get adc's hfp fc.
@@ -377,7 +377,7 @@ struct AudioHwControl {
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*GetCaptureHpfFc)(struct AudioHwControl *control, uint32_t channel_num);
+	int (*GetCaptureHpfFc)(struct AudioHwControl *control, uint32_t channel_num);
 
 	/**
 	 * @brief Set capture eq enable.
@@ -385,14 +385,14 @@ struct AudioHwControl {
 	 * @param channel_num channel to enable eq, ranges 0 ~ (total_channel-1).
 	 * @param state true means enable eq, false means disable eq for this channel.
 	 * @return Returns a value listed below: \n
-	 * int32_t | Description
+	 * int | Description
 	 * ----------------------| -----------------------
-	 * AUDIO_OK | the operation is successful.
-	 * AUDIO_ERR_INVALID_OPERATION | param not supported.
+	 * AMEDIA_OK | the operation is successful.
+	 * AMEDIA_ERR_INVALID_OPERATION | param not supported.
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*SetCaptureEqEnable)(struct AudioHwControl *control, uint32_t channel_num, bool state);
+	int (*SetCaptureEqEnable)(struct AudioHwControl *control, uint32_t channel_num, bool state);
 
 	/**
 	 * @brief Set capture eq coef.
@@ -401,14 +401,14 @@ struct AudioHwControl {
 	 * @param band_sel band to set eq filter, ranges 0 ~ 4.
 	 * @param eq_filter_coef eq filter coefficient.
 	 * @return Returns a value listed below: \n
-	 * int32_t | Description
+	 * int | Description
 	 * ----------------------| -----------------------
-	 * AUDIO_OK | the operation is successful.
-	 * AUDIO_ERR_INVALID_OPERATION | param not supported.
+	 * AMEDIA_OK | the operation is successful.
+	 * AMEDIA_ERR_INVALID_OPERATION | param not supported.
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*SetCaptureEqFilter)(struct AudioHwControl *control, uint32_t channel_num, uint32_t band_sel, struct AudioHwEqFilterCoef *eq_filter_coef);
+	int (*SetCaptureEqFilter)(struct AudioHwControl *control, uint32_t channel_num, uint32_t band_sel, struct AudioHwEqFilterCoef *eq_filter_coef);
 
 	/**
 	 * @brief Set capture eq band state.
@@ -417,14 +417,14 @@ struct AudioHwControl {
 	 * @param band_sel band to set eq filter, ranges 0 ~ 4.
 	 * @param state true to enable band, false to disable band.
 	 * @return Returns a value listed below: \n
-	 * int32_t | Description
+	 * int | Description
 	 * ----------------------| -----------------------
-	 * AUDIO_OK | the operation is successful.
-	 * AUDIO_ERR_INVALID_OPERATION | param not supported.
+	 * AMEDIA_OK | the operation is successful.
+	 * AMEDIA_ERR_INVALID_OPERATION | param not supported.
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*SetCaptureEqBand)(struct AudioHwControl *control, uint32_t ad_chn, uint32_t band_sel, bool state);
+	int (*SetCaptureEqBand)(struct AudioHwControl *control, uint32_t ad_chn, uint32_t band_sel, bool state);
 
 	/**
 	 * @brief Set mic usage.
@@ -440,7 +440,7 @@ struct AudioHwControl {
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*SetMicUsage)(struct AudioHwControl *control, uint32_t mic_usage);
+	int (*SetMicUsage)(struct AudioHwControl *control, uint32_t mic_usage);
 
 	/**
 	 * @brief Get mic usage.
@@ -455,7 +455,7 @@ struct AudioHwControl {
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*GetMicUsage)(struct AudioHwControl *control);
+	int (*GetMicUsage)(struct AudioHwControl *control);
 
 	/**
 	 * @brief Adjust PLL clk .
@@ -481,7 +481,7 @@ struct AudioHwControl {
 	 * @since 1.0
 	 * @version 1.0
 	 */
-	int32_t (*SetRecordMute)(struct AudioHwControl *control, uint32_t channel, bool mute);
+	int (*SetRecordMute)(struct AudioHwControl *control, uint32_t channel, bool mute);
 
 	/**
 	 * @brief Set Audio ADC Mute.

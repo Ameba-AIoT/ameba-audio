@@ -115,22 +115,22 @@ void AudioManager_Destroy(void);
  * @param[in] sources      Array of @p num_sources source endpoint configs.
  * @param[in] num_sinks    Number of entries in @p sinks.
  * @param[in] sinks        Array of @p num_sinks sink endpoint configs.
- * @return Non-negative patch index on success; negative OSAL error code on
+ * @return Non-negative patch index on success; negative AMEDIA_ERR_* code on
  *         failure.
  * @retval >=0                          Patch index, pass to
  *                                      AudioManager_ReleaseAudioPatch().
- * @retval OSAL_ERR_NO_INIT             @p manager is NULL or not the active
+ * @retval AMEDIA_ERR_NO_INIT           @p manager is NULL or not the active
  *                                      singleton.
- * @retval OSAL_ERR_INVALID_OPERATION   Endpoint configuration not supported
+ * @retval AMEDIA_ERR_INVALID_OPERATION Endpoint configuration not supported
  *                                      by the hardware.
  * @note  Only supported on amebadplus (I2S-IN -> I2S-OUT) in the passthrough
  *        architecture; on the mixer build this function is a stub that
  *        returns 0 and logs an error.
  * @see   AudioManager_ReleaseAudioPatch, AudioPatchConfig
  */
-int32_t AudioManager_CreateAudioPatch(struct AudioManager *manager,
-                                        uint32_t num_sources, struct AudioPatchConfig *sources,
-                                        uint32_t num_sinks, struct AudioPatchConfig *sinks);
+int AudioManager_CreateAudioPatch(struct AudioManager *manager,
+                                  uint32_t num_sources, struct AudioPatchConfig *sources,
+                                  uint32_t num_sinks, struct AudioPatchConfig *sinks);
 
 /**
  * @brief Release a hardware audio patch previously created by
@@ -142,15 +142,15 @@ int32_t AudioManager_CreateAudioPatch(struct AudioManager *manager,
  * @param[in] manager      AudioManager singleton; must not be NULL.
  * @param[in] patch_index  Index returned by AudioManager_CreateAudioPatch().
  * @return Result of the release operation.
- * @retval AUDIO_OK                     The patch was released successfully.
- * @retval AUDIO_ERR_NO_INIT            @p manager is NULL or not the active
+ * @retval AMEDIA_OK                    The patch was released successfully.
+ * @retval AMEDIA_ERR_NO_INIT           @p manager is NULL or not the active
  *                                      singleton.
- * @retval AUDIO_ERR_INVALID_OPERATION  @p patch_index is unknown or already
+ * @retval AMEDIA_ERR_INVALID_OPERATION @p patch_index is unknown or already
  *                                      released.
  * @note  On the mixer build this function is a stub that returns 0.
  * @see   AudioManager_CreateAudioPatch
  */
-int32_t AudioManager_ReleaseAudioPatch(struct AudioManager *manager, int32_t patch_index);
+int AudioManager_ReleaseAudioPatch(struct AudioManager *manager, int32_t patch_index);
 
 /** @} End of AudioManager_Functions group */
 

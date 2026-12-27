@@ -4,7 +4,6 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "osal_c/osal_errnos.h"
 #include "osal_c/osal_mem.h"
 #include "osal_c/osal_mutex.h"
 #include "osal_c/osal_thread.h"
@@ -562,7 +561,7 @@ PlaylistParser *PlaylistParser_Create(void)
         .stack_size = WORKER_STACK_SIZE,
         .joinable = true,
     };
-    if (osal_thread_create(&p->thread, WorkerLoop, p, &param) != OSAL_OK) {
+    if (osal_thread_create(&p->thread, WorkerLoop, p, &param) != 0) {
         SM_LOGE("create worker thread fail");
         osal_cond_destroy(&p->cond);
         osal_mutex_destroy(&p->lock);

@@ -25,7 +25,6 @@
 
 #include "audio/audio_control.h"
 #include "audio/audio_service.h"
-#include "common/audio_errnos.h"
 
 #include "audio_cmd_common.h"
 

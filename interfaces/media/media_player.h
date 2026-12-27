@@ -40,9 +40,10 @@
 #ifndef AMEBA_FWK_MEDIA_PLAYBACK_MEDIA_MEDIA_PLAYER_H
 #define AMEBA_FWK_MEDIA_PLAYBACK_MEDIA_MEDIA_PLAYER_H
 
-#include "parcel.h"
-#include "stream_source.h"
-#include "media_player_common.h"
+#include "media/media_errnos.h"
+#include "media/media_player_common.h"
+#include "media/parcel.h"
+#include "media/stream_source.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -138,15 +139,15 @@ void    MediaPlayer_Destory(MediaPlayer *player);
  * @param player The MediaPlayer object pointer.
  * @param url The url of the file you want to play.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | playback is not in idle state.
- * AUDIO_ERR_UNKNOWN_ERROR | operation is failed.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | playback is not in idle state.
+ * AMEDIA_ERR_UNKNOWN_ERROR | operation is failed.
  * @since 1.0
  * @version 1.0
  */
-int32_t MediaPlayer_SetDataSource(MediaPlayer *player, const char *url);
+int MediaPlayer_SetDataSource(MediaPlayer *player, const char *url);
 
 /**
  * @brief Sets the StreamSource to use.
@@ -154,30 +155,30 @@ int32_t MediaPlayer_SetDataSource(MediaPlayer *player, const char *url);
  * @param player The MediaPlayer object pointer.
  * @param source The StreamSource implemented by customer.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | playback is not in idle state.
- * AUDIO_ERR_UNKNOWN_ERROR | operation is failed.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | playback is not in idle state.
+ * AMEDIA_ERR_UNKNOWN_ERROR | operation is failed.
  * @since 1.0
  * @version 1.0
  */
-int32_t MediaPlayer_SetStreamSource(MediaPlayer *player, StreamSource *source);
+int MediaPlayer_SetStreamSource(MediaPlayer *player, StreamSource *source);
 
 /**
  * @brief Prepares the player for playback, synchronously.
  *
  * @param player The MediaPlayer object pointer.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | playback is not in idle state.
- * AUDIO_ERR_UNKNOWN_ERROR | operation is failed.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | playback is not in idle state.
+ * AMEDIA_ERR_UNKNOWN_ERROR | operation is failed.
  * @since 1.0
  * @version 1.0
  */
-int32_t MediaPlayer_Prepare(MediaPlayer *player);
+int MediaPlayer_Prepare(MediaPlayer *player);
 
 /**
  * @brief Prepares the player for playback, asynchronously.
@@ -192,15 +193,15 @@ int32_t MediaPlayer_Prepare(MediaPlayer *player);
  *
  * @param player The MediaPlayer object pointer.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | playback is not in idle state.
- * AUDIO_ERR_UNKNOWN_ERROR | operation is failed.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | playback is not in idle state.
+ * AMEDIA_ERR_UNKNOWN_ERROR | operation is failed.
  * @since 1.0
  * @version 1.0
  */
-int32_t MediaPlayer_PrepareAsync(MediaPlayer *player);
+int MediaPlayer_PrepareAsync(MediaPlayer *player);
 
 /**
 * @brief Starts or resumes playback. If playback had previously been paused,
@@ -210,15 +211,15 @@ int32_t MediaPlayer_PrepareAsync(MediaPlayer *player);
 *
 * @param player The MediaPlayer object pointer.
 * @return Returns a value listed below: \n
-* int32_t | Description
+* int | Description
 * ----------------------| -----------------------
-* AUDIO_OK | the operation is successful.
-* AUDIO_ERR_INVALID_OPERATION | playback is not in idle state.
-* AUDIO_ERR_UNKNOWN_ERROR | operation is failed.
+* AMEDIA_OK | the operation is successful.
+* AMEDIA_ERR_INVALID_OPERATION | playback is not in idle state.
+* AMEDIA_ERR_UNKNOWN_ERROR | operation is failed.
 * @since 1.0
 * @version 1.0
 */
-int32_t MediaPlayer_Start(MediaPlayer *player);
+int MediaPlayer_Start(MediaPlayer *player);
 
 /**
 * @brief Set the player to be looping or non-looping
@@ -226,45 +227,45 @@ int32_t MediaPlayer_Start(MediaPlayer *player);
 * @param player The MediaPlayer object pointer.
 * @param loop 1 means looping, 0 means non-looping.
 * @return Returns a value listed below: \n
-* int32_t | Description
+* int | Description
 * ----------------------| -----------------------
-* AUDIO_OK | the operation is successful.
-* AUDIO_ERR_INVALID_OPERATION | playback is not in idle state.
-* AUDIO_ERR_UNKNOWN_ERROR | operation is failed.
+* AMEDIA_OK | the operation is successful.
+* AMEDIA_ERR_INVALID_OPERATION | playback is not in idle state.
+* AMEDIA_ERR_UNKNOWN_ERROR | operation is failed.
 * @since 1.0
 * @version 1.0
 */
-int32_t MediaPlayer_SetLooping(MediaPlayer *player, int8_t loop);
+int MediaPlayer_SetLooping(MediaPlayer *player, int8_t loop);
 
 /**
  * @brief Stops playback after playback has been started or paused.
  *
  * @param player The MediaPlayer object pointer.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | playback is not in idle state.
- * AUDIO_ERR_UNKNOWN_ERROR | operation is failed.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | playback is not in idle state.
+ * AMEDIA_ERR_UNKNOWN_ERROR | operation is failed.
  * @since 1.0
  * @version 1.0
  */
-int32_t MediaPlayer_Stop(MediaPlayer *player);
+int MediaPlayer_Stop(MediaPlayer *player);
 
 /**
  * @brief Pauses playback. Call MediaPlayer_Start() to resume.
  *
  * @param player The MediaPlayer object pointer.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | playback is not in idle state.
- * AUDIO_ERR_UNKNOWN_ERROR | operation is failed.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | playback is not in idle state.
+ * AMEDIA_ERR_UNKNOWN_ERROR | operation is failed.
  * @since 1.0
  * @version 1.0
  */
-int32_t MediaPlayer_Pause(MediaPlayer *player);
+int MediaPlayer_Pause(MediaPlayer *player);
 
 /**
  * @brief Moves the media to specified time position.
@@ -272,15 +273,15 @@ int32_t MediaPlayer_Pause(MediaPlayer *player);
  * @param player The MediaPlayer object pointer.
  * @param msec The offset in milliseconds from the start to seek to.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | playback is not in idle state.
- * AUDIO_ERR_UNKNOWN_ERROR | operation is failed.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | playback is not in idle state.
+ * AMEDIA_ERR_UNKNOWN_ERROR | operation is failed.
  * @since 1.0
  * @version 1.0
  */
-int32_t MediaPlayer_Seek(MediaPlayer *player, int64_t msec);
+int MediaPlayer_Seek(MediaPlayer *player, int64_t msec);
 
 /**
  * @brief Resets the Player to its uninitialized state. After calling
@@ -289,15 +290,15 @@ int32_t MediaPlayer_Seek(MediaPlayer *player, int64_t msec);
  *
  * @param player The MediaPlayer object pointer.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | playback is not in idle state.
- * AUDIO_ERR_UNKNOWN_ERROR | operation is failed.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | playback is not in idle state.
+ * AMEDIA_ERR_UNKNOWN_ERROR | operation is failed.
  * @since 1.0
  * @version 1.0
  */
-int32_t MediaPlayer_Reset(MediaPlayer *player);
+int MediaPlayer_Reset(MediaPlayer *player);
 
 /**
  * @brief Gets the current playback position.
@@ -305,15 +306,15 @@ int32_t MediaPlayer_Reset(MediaPlayer *player);
  * @param player The MediaPlayer object pointer.
  * @param msec The current time updated during this function.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | playback is not in idle state.
- * AUDIO_ERR_UNKNOWN_ERROR | operation is failed.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | playback is not in idle state.
+ * AMEDIA_ERR_UNKNOWN_ERROR | operation is failed.
  * @since 1.0
  * @version 1.0
  */
-int32_t MediaPlayer_GetCurrentTime(MediaPlayer *player, int64_t *msec);
+int MediaPlayer_GetCurrentTime(MediaPlayer *player, int64_t *msec);
 
 /**
  * @brief Gets the duration of the file.
@@ -322,15 +323,15 @@ int32_t MediaPlayer_GetCurrentTime(MediaPlayer *player, int64_t *msec);
  * @param msec The duration in milliseconds, if no duration is available
  *         (for example, if streaming live content), -1 is updated.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | playback is not in idle state.
- * AUDIO_ERR_UNKNOWN_ERROR | operation is failed.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | playback is not in idle state.
+ * AMEDIA_ERR_UNKNOWN_ERROR | operation is failed.
  * @since 1.0
  * @version 1.0
  */
-int32_t MediaPlayer_GetDuration(MediaPlayer *player, int64_t *msec);
+int MediaPlayer_GetDuration(MediaPlayer *player, int64_t *msec);
 
 /**
  * @brief Checks whether the player is playing.
@@ -359,15 +360,15 @@ void MediaPlayer_SetCallback(MediaPlayer *player, MediaPlayerCallback *callbacks
  * @param left The volume of left channel.
  * @param right The volume of right channel.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | playback is not in idle state.
- * AUDIO_ERR_UNKNOWN_ERROR | operation is failed.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | playback is not in idle state.
+ * AMEDIA_ERR_UNKNOWN_ERROR | operation is failed.
  * @since 1.0
  * @version 1.0
  */
-int32_t MediaPlayer_SetVolume(MediaPlayer *player, float left, float right);
+int MediaPlayer_SetVolume(MediaPlayer *player, float left, float right);
 
 /**
  * @brief Sets player speed when play started.
@@ -376,15 +377,15 @@ int32_t MediaPlayer_SetVolume(MediaPlayer *player, float left, float right);
  * @param speed The speed of player.
  * @param pitch The pitch of player.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | playback is not in idle state.
- * AUDIO_ERR_UNKNOWN_ERROR | operation is failed.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | playback is not in idle state.
+ * AMEDIA_ERR_UNKNOWN_ERROR | operation is failed.
  * @since 1.0
  * @version 1.0
  */
-int32_t MediaPlayer_SetSpeed(MediaPlayer *player, float speed, float pitch);
+int MediaPlayer_SetSpeed(MediaPlayer *player, float speed, float pitch);
 
 /**
  * @brief Invokes player request.
@@ -392,15 +393,15 @@ int32_t MediaPlayer_SetSpeed(MediaPlayer *player, float speed, float pitch);
  * @param request The request parcel object pointer.
  * @param reply The reply parcel object pointer..
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | playback is not in idle state.
- * AUDIO_ERR_UNKNOWN_ERROR | operation is failed.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | playback is not in idle state.
+ * AMEDIA_ERR_UNKNOWN_ERROR | operation is failed.
  * @since 1.0
  * @version 1.0
  */
-int32_t MediaPlayer_Invoke(MediaPlayer *player, Parcel *request, Parcel *reply);
+int MediaPlayer_Invoke(MediaPlayer *player, Parcel *request, Parcel *reply);
 
 /**
  * @brief Sets a global config shared by all players, not bound to any player instance.
@@ -414,15 +415,15 @@ int32_t MediaPlayer_Invoke(MediaPlayer *player, Parcel *request, Parcel *reply);
  *
  * @param config The config parcel object pointer, holding a key and its value.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * OSAL_OK | the operation is successful.
- * OSAL_ERR_INVALID_PARAM | config is NULL or the key is invalid.
- * OSAL_ERR_NO_MEMORY | out of memory.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_PARAM | config is NULL or the key is invalid.
+ * AMEDIA_ERR_NO_MEMORY | out of memory.
  * @since 1.0
  * @version 1.0
  */
-int32_t MediaPlayer_SetConfig(Parcel *config);
+int MediaPlayer_SetConfig(Parcel *config);
 
 #ifdef __cplusplus
 }
