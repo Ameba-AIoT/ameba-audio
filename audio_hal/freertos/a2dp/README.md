@@ -20,7 +20,7 @@ Ameba audio project can achieve:
 
 ## Configurations
 
-Please see discriptions in component/audio/configs/include/ameba_audio_mixer_usrcfg.h, and setup component/audio/configs/ameba_audio_mixer_usrcfg.cpp.
+Please see discriptions in component/audio/configs/include/ameba_audio_mixer_usrcfg.h, and setup component/audio/configs/ameba_audio_mixer_usrcfg.c.
 Please see discriptions in component/audio/configs/include/ameba_audio_policy_configs.h, and setup component/audio/configs/audio_policy/ameba**/ameba_audio_policy_configs.c
 
 Enter directory:amebasmart_gcc_project
@@ -65,7 +65,7 @@ Build and Download:
 10. Notice: running uac and a2dp tests together takes 2.9M heap, please make sure memory is enough.
     adjust amebasmart_gcc_project/ameba_layout.ld if necessary.
 
-11. ameba_audio_mixer_usrcfg.cpp config setting is very very important. If you have distortion, please change kMultipleCopiedBuffer value.
+11. ameba_audio_mixer_usrcfg.c config setting is very very important. If you have distortion, please change kMultipleCopiedBuffer value.
 
 
 

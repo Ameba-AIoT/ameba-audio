@@ -41,7 +41,7 @@ ameba-audio/
 │   ├── hardware/        #   HAL-facing hardware interfaces
 │   ├── usb_audio/       #   USB audio (UAC) manager
 │   └── common/          #   Shared types and error codes
-├── audio_hal/           # Hardware abstraction layer (per-SoC + common)
+├── audio_hal/           # Hardware abstraction layer (per-OS, then per-SoC)
 │   ├── amebasmart/      #   AmebaSmart (RTL8730E) HAL
 │   ├── amebalite/       #   AmebaLite (RTL8720E) HAL
 │   ├── amebadplus/      #   AmebaDplus (RTL8721Dx) HAL
@@ -79,7 +79,7 @@ ameba-audio/
 Documentation for the latest version: [FreeRTOS SDK and User Guide](https://aiot.realmcu.com/en/latest/rtos/index.html) — build system, per-SoC guides and the full audio application notes.
 
 - API reference: the annotated public headers under [`interfaces/`](interfaces)
-- Per-SoC HAL notes: `audio_hal/<soc>/README.md`
+- Per-SoC HAL notes: `audio_hal/<os>/<soc>/README.md` (`<os>` is `freertos` or `zephyr`)
 
 For more information on the Ameba series chips, visit the [product page](https://aiot.realmcu.com/en/product/index.html).
 
@@ -120,7 +120,7 @@ Key menuconfig options (see `Kconfig`):
 - **Audio Commands** → build the console commands under `cmds/`
 
 Hardware wiring (amplifier, PLL vs. XTAL clock, port pins, etc.) is configured per SoC in
-`component/audio/audio_hal/<soc>/ameba_audio_hw_usrcfg.h`.
+`component/audio/audio_hal/freertos/<soc>/ameba_audio_hw_usrcfg.h`.
 
 ### Try a console command
 

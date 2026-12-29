@@ -45,6 +45,8 @@
 
 #define M_PI                     3.14159265358979323846
 #define MAX_TRACKS               8
+/* -X not given: each band keeps its own gain from aplay_eq_create() */
+#define APLAY_EQ_GAIN_UNSET      0x7fffffff
 
 typedef struct {
     int   channels;
@@ -65,6 +67,7 @@ typedef struct {
     int   duration;
     int   loop;
     int   eq;
+    int   eq_gain;
     char  filename[64];
     int   wav_header_size;
 } aplay_params_t;
@@ -87,6 +90,7 @@ static const aplay_params_t APLAY_DEFAULT_PARAMS = {
     .duration             = 86400,
     .loop                 = 1,
     .eq                   = 0,
+    .eq_gain              = APLAY_EQ_GAIN_UNSET,
     .wav_header_size      = 0,
 };
 static aplay_params_t s_params[MAX_TRACKS];
@@ -368,7 +372,8 @@ static bool aplay_refine_buffer_bytes(aplay_params_t *param) {
 
 static struct AudioEqualizer *audio_equalizer = NULL;
 
-static void aplay_eq_create(void)
+/* eq_gain: the level of every band in 0.01 dB, or APLAY_EQ_GAIN_UNSET. */
+static void aplay_eq_create(int eq_gain)
 {
     if (audio_equalizer) {
         RTK_LOGS(TAG, RTK_LOG_ALWAYS, "eq already started \n");
@@ -405,6 +410,12 @@ static void aplay_eq_create(void)
     int32_t type[10] = {[0 ... 9] = AUDIO_EQUALIZER_TYPE_PEAKING};
     type[0] = AUDIO_EQUALIZER_TYPE_HIGHPASS;
     type[9] = AUDIO_EQUALIZER_TYPE_LOWPASS;
+
+    if (eq_gain != APLAY_EQ_GAIN_UNSET) {
+        for (int i = 0; i < bands; i++) {
+            gain[i] = eq_gain;
+        }
+    }
 
     for (int i = 0; i < bands; i++) {
         AudioEqualizer_SetCenterFreq(audio_equalizer, i, fc[i]);
@@ -504,7 +515,7 @@ static void play_sample(aplay_params_t *param, aplay_file_context_t *file_ctx)
     if (param->eq) {
         //for passthrough, must create after track start.
         //for mixer, no limit.
-        aplay_eq_create();
+        aplay_eq_create(param->eq_gain);
     }
 
     if (param->speed) {
@@ -619,7 +630,7 @@ static void aplay_help(void)
         "\t-M, --buf-multi         buffer multiple\n"
         "\t-N, --gen-cnt           generated sample count\n"
         "\t-V, --verbose           verbose output\n"
-        "\t-X, --eq_gain           eq gain\n"
+        "\t-X, --eq_gain           gain of every eq band, 0.01 dB (-1500..1500)\n"
         /* Float */
         "\t-v, --volume            volume (0.0-1.0, default: 1.0)\n"
         /* Long only */
@@ -674,6 +685,8 @@ static void parse_aplay_params(cmd_params_t *params, aplay_params_t *p)
         {"--gen-cnt", &p->gen_cnt,         0},
         {"-V",        &p->verbose,         APLAY_DEFAULT_PARAMS.verbose},
         {"--verbose", &p->verbose,         APLAY_DEFAULT_PARAMS.verbose},
+        {"-X",        &p->eq_gain,         APLAY_DEFAULT_PARAMS.eq_gain},
+        {"--eq_gain", &p->eq_gain,         APLAY_DEFAULT_PARAMS.eq_gain},
     };
 
     cmd_parse_float_entry_t float_entries[] = {

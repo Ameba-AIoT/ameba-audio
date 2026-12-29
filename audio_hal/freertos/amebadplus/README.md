@@ -6,7 +6,7 @@
   - [Table of Contents](#table-of-contents)
   - [About ](#about-)
   - [Configurations ](#configurations-)
-    - [internal playback](#internal-playback)
+    - [demoboard playback](#demoboard-playback)
     - [I2S playback](#i2s-playback)
     - [internal record](#internal-record)
     - [I2S record](#i2s-record)
@@ -21,16 +21,16 @@ Ameba audio project can achieve:
 
 ## Configurations <a name = "configurations"></a>
 
-Please see discriptions in component/audio/audio_hal/<soc>/ameba_audio_hw_usrcfg.h.
+Please see discriptions in component/audio/audio_hal/freertos/<soc>/ameba_audio_hw_usrcfg.h.
 
-### internal playback
+### demoboard playback
 
-For audio playback, the default setting is using internal codec.
+For audio playback, the default setting is using demoboard codec.
 Please make sure your amplifier configurations are correctly set.
 
 ```
     //Audio amplifier pin, if your board has no audio amplifier pin , please set it as -1.
-    #define AUDIO_HW_AMPLIFIER_PIN          _PB_31
+    #define AUDIO_HW_AMPLIFIER_PIN          _PA_31
 
     //After enable amplifer, it need some time to be steady.
     #define AUDIO_HW_AMPLIFIER_ENABLE_TIME  90
@@ -45,28 +45,17 @@ Please make sure your amplifier configurations are correctly set.
      *amplifier stays unmute, so it can be set 0.
      */
     #define AUDIO_HW_AMPLIFIER_MUTE_ENABLE  0
-```
 
-If your amplifier is not controled by GPIO, and you need to add logic in our codes to avoid amplifier noise.
-Here is the time sequence of our playback:
+    //set the following clock type to 0 to use XTAL as clock source, when using internal playback.
+    #define AUDIO_HW_OUT_SPORT_CLK_TYPE     0
 
-```
-    1. when create hal's stream out, ameba_audio_stream_render.c's API ameba_audio_stream_tx_sport_init will be called, in which bclk clock will be generated.
-    2. when create hal's stream out, ameba_audio_stream_tx_codec_init will be called after ameba_audio_stream_tx_sport_init,         ameba_audio_stream_tx_codec_init->ameba_audo_stream_tx_codec_configure->ameba_audio_stream_tx_set_amp_state(true), amplifier will be enabled.
-    3. if hal is in standby mode, and user write first data, hal will exit standby and call ameba_audio_stream_tx_set_amp_state(true), amplifier will be enabled.
-    4. if hal enters standby mode, ameba_audio_stream_tx_set_amp_state(false) will be called to disable amplifer.
-    5. when destroy hal's stream out, first hal enters standby mode, and disable amplifier, then ameba_audio_stream_render.c's API ameba_audio_stream_tx_close will be called, and bclk clock will stop output.
-```
-
-Here are the suggestions for you to add related codes:
-
-```
-    1. set ameba_audio_hw_usrcfg.h's AUDIO_HW_AMPLIFIER_MUTE_ENABLE as 1, set AUDIO_HW_AMPLIFIER_TYPE as 0, if you have your own amplifier.
-    2. add amplifer's implentations in component/audio/audio_driver/amp_manager/dummy.c
-    3. if you want to do some initialization work of amplifier, the codes can be added in ameba_audio_stream_render.c's API ameba_audio_stream_tx_init.
-       after line:ameba_audio_stream_tx_sport_init(&rstream, config, device);
-    4. in ameba_audio_stream_control.c's ameba_audio_ctl_set_amp_state, add amplifer enable, and disable implementations.
-    5. if you want to deinit amplifier, the codes can be added in ameba_audio_stream_render.c's API ameba_audio_stream_tx_close, before line:AUDIO_SP_Deinit.
+    /*
+     *set the following clock type to 1 to usr I2S PLL as clock source, when using internal playback.
+     *in this case, please choose the right system clock in component/soc/amebadplus/usrcfg/ameba_bootcfg.c
+     *for audio playback with samplerate multiple of 8000, set PLL_CLK as PLL_688P128M.
+     *for audio playback with samplerate multiple of 11025, set PLLC_CLK as PLL_677P376M.
+     */
+    #define AUDIO_HW_OUT_SPORT_CLK_TYPE     1
 ```
 
 ### I2S playback
@@ -74,10 +63,10 @@ Here are the suggestions for you to add related codes:
 If you want to play with I2S, please change the following codes:
 
 ```
-    component/audio/audio_hal/ameba**/primary_audio_hw_stream_out.c
+    component/audio/audio_hal/freertos/ameba**/primary_audio_hw_stream_out.c
     out->out_pcm = ameba_audio_stream_tx_init(AMEBA_AUDIO_DEVICE_I2S, out->config);
 
-    component/audio/audio_hal/<soc>/ameba_audio_hw_usrcfg.h
+    component/audio/audio_hal/freertos/<soc>/ameba_audio_hw_usrcfg.h
     //if your external codec needs mclk from soc, and it's mclk should be mulitiplier of fs, set 1 here.
     //if your external codec needs fixed mclk from soc, set 2 here.
     //if your external codec doesn't need mclk from soc, set 1 here.
@@ -105,7 +94,18 @@ If you want to play with I2S, please change the following codes:
     //if your external codec needs fixed mclk from soc, set it's max mclk here:
     #define AUDIO_HW_OUT_FIXED_MCLK          20000000
 
-    //attention: if you use PA13, PA14 for I2S, it may conflict with SWD, please call sys_jtag_off() to disable SWD in your application codes.
+    //set the following clock type to 0 to use XTAL as clock source, when using i2s playback.
+    #define AUDIO_HW_OUT_SPORT_CLK_TYPE     0
+
+    /*
+     *set the following clock type to 1 to usr I2S PLL as clock source, when using i2s playback.
+     *in this case, please choose the right system clock in component/soc/amebadplus/usrcfg/ameba_bootcfg.c
+     *for audio playback with samplerate multiple of 8000, set PLL_CLK as PLL_688P128M.
+     *for audio playback with samplerate multiple of 11025, set PLLC_CLK as PLL_677P376M.
+     */
+    #define AUDIO_HW_OUT_SPORT_CLK_TYPE     1
+
+    //attention: make sure pinmux not conflict with other modules.
 ```
 
 For I2S, if you need to add logic in our codes to avoid amplifier noise.
@@ -121,24 +121,22 @@ Here is the time sequence of our playback:
 Here are the suggestions for you to add related codes:
 
 ```
-    1. set ameba_audio_hw_usrcfg.h's AUDIO_HW_AMPLIFIER_MUTE_ENABLE as 1.
-    2. if you want to do some initialization work of amplifier, the codes can be added in ameba_audio_stream_render.c's API ameba_audio_stream_tx_init.
+    1. set ameba_audio_hw_usrcfg.h's AUDIO_HW_AMPLIFIER_MUTE_ENABLE as 1, set AUDIO_HW_AMPLIFIER_TYPE as 0, if you have your own amplifier.
+    2. add amplifer's implentations in component/audio/audio_driver/amp_manager/dummy.c
+    3. if you want to do some initialization work of amplifier, the codes can be added in ameba_audio_stream_render.c's API ameba_audio_stream_tx_init.
        after line:ameba_audio_stream_tx_sport_init(&rstream, config, device);
-    3. in ameba_audio_stream_control.c's ameba_audio_ctl_set_amp_state, add amplifer enable, and disable implementations.
-    4. if you want to deinit amplifier, the codes can be added in ameba_audio_stream_render.c's API ameba_audio_stream_tx_close, before line:AUDIO_SP_Deinit.
+    4. in ameba_audio_stream_control.c's ameba_audio_ctl_set_amp_state, add amplifer enable, and disable implementations.
+    5. if you want to deinit amplifier, the codes can be added in ameba_audio_stream_render.c's API ameba_audio_stream_tx_close, before line:AUDIO_SP_Deinit.
 ```
 ### internal record
 
-For audio record, the default setting is using amic.
-If you want to use dmic, please set following configurations.
+For audio record, the default setting is using dmic, please set following configurations if it's different with your hardware.
 
 ```
     //for example, define audio record dmic devices as follows:
-    #define AUDIO_HW_DMIC_CLK_PIN           _PB_22
-    #define AUDIO_HW_DMIC_DATA0_PIN         _PB_21
-    #define AUDIO_HW_DMIC_DATA1_PIN         _PB_18
-    #define AUDIO_HW_DMIC_DATA2_PIN         _PB_17
-    #define AUDIO_HW_DMIC_DATA3_PIN         _PB_16
+    #define AUDIO_HW_DMIC_CLK_PIN           _PB_0
+    #define AUDIO_HW_DMIC_DATA0_PIN         _PB_1
+
     //After dmic clock enable, it need some time to be steady. Please set it's millisecond value here.
     #define AUDIO_HW_DMIC_STEADY_TIME       100
 ```
@@ -152,7 +150,7 @@ If you want to record with I2S, please change the following codes:
     ......
     record_config.device = DEVICE_IN_I2S;
 
-    component/audio/audio_hal/<soc>/ameba_audio_hw_usrcfg.h
+    component/audio/audio_hal/freertos/<soc>/ameba_audio_hw_usrcfg.h
     //if your external codec needs mclk from soc, and it's mclk should be mulitiplier of fs, set 1 here.
     //if your external codec needs fixed mclk from soc, set 2 here.
     //if your external codec doesn't need mclk from soc, set 1 here.
@@ -183,6 +181,6 @@ If you want to record with I2S, please change the following codes:
     //if your I2S in works in slave mode, set role as 1, otherwise set it as 0:
     #define AUDIO_I2S_IN_ROLE              1
 
-    //attention: if you use PA13, PA14 for I2S, it may conflict with SWD, please call sys_jtag_off() to disable SWD in your application codes.
+    //attention: make sure pinmux not conflict with other modules..
 
 ```

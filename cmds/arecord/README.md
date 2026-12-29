@@ -23,13 +23,13 @@ Ameba audio project can achieve:
 
 ## Configurations
 User can use default configurations when running on demo board. If user wants to change configuration:
-Please see discriptions in component/audio/audio_hal/<soc>/ameba_audio_hw_usrcfg.h, ameba_audio_hw_usrcfg.h is for audio hardware configurations.
+Please see discriptions in component/audio/audio_hal/freertos/<soc>/ameba_audio_hw_usrcfg.h, ameba_audio_hw_usrcfg.h is for audio hardware configurations.
 
 ### Hardware Configurations
 User can use default configurations when running on demo board. If user wants to change configuration:
 1. Setup the hardware pins, like dmic pins and so on.
 2. Define using pll clock or xtal clock for record.
-3. Please refer to component/audio/audio_hal/xx/README.md.
+3. Please refer to component/audio/audio_hal/<os>/<soc>/README.md.
 
 ## How to Build
 1. Refer to the online documentation to do menuconfig:
