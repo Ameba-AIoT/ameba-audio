@@ -38,52 +38,53 @@ set(private_compile_options)         #private compile_options
 # Component private part, user config begin
 
 ameba_list_append(private_sources
-    ${c_SOC_TYPE}/ameba_audio_stream_buffer.c
-    ${c_SOC_TYPE}/ameba_audio_stream.c
-    ${c_SOC_TYPE}/ameba_audio_stream_control.c
-    ${c_SOC_TYPE}/ameba_audio_stream_utils.c
-    ${c_SOC_TYPE}/ameba_audio_stream_render.c
-    ${c_SOC_TYPE}/ameba_audio_stream_capture.c
-    ${c_SOC_TYPE}/primary_audio_hw_stream_out.c
-    ${c_SOC_TYPE}/primary_audio_hw_card.c
-    ${c_SOC_TYPE}/primary_audio_hw_stream_in.c
-    ${c_SOC_TYPE}/audio_hw_manager.c
-    ${c_SOC_TYPE}/audio_hw_control.c
-    common/audio_hw_params_handle.c
+    freertos/${c_SOC_TYPE}/ameba_audio_stream_buffer.c
+    freertos/${c_SOC_TYPE}/ameba_audio_stream.c
+    freertos/${c_SOC_TYPE}/ameba_audio_stream_control.c
+    freertos/${c_SOC_TYPE}/ameba_audio_stream_utils.c
+    freertos/${c_SOC_TYPE}/ameba_audio_stream_render.c
+    freertos/${c_SOC_TYPE}/ameba_audio_stream_capture.c
+    freertos/${c_SOC_TYPE}/primary_audio_hw_stream_out.c
+    freertos/${c_SOC_TYPE}/primary_audio_hw_card.c
+    freertos/${c_SOC_TYPE}/primary_audio_hw_stream_in.c
+    freertos/${c_SOC_TYPE}/audio_hw_manager.c
+    freertos/${c_SOC_TYPE}/audio_hw_control.c
+    freertos/common/audio_hw_params_handle.c
 )
 
 ameba_list_append_if(CONFIG_AMEBASMART private_sources
-    ${c_SOC_TYPE}/ameba_audio_vad.c
-    ${c_SOC_TYPE}/primary_audio_hw_vad.c
+    freertos/${c_SOC_TYPE}/ameba_audio_vad.c
+    freertos/${c_SOC_TYPE}/primary_audio_hw_vad.c
 )
 
 ameba_list_append_if(CONFIG_AMEBADPLUS private_sources
-    ${c_SOC_TYPE}/ameba_audio_stream_audio_patch.c
+    freertos/${c_SOC_TYPE}/ameba_audio_stream_audio_patch.c
 )
 
 ameba_list_append_if(CONFIG_AMEBASMART private_sources
-    ${c_SOC_TYPE}/ameba_audio_stream_audio_patch.c
+    freertos/${c_SOC_TYPE}/ameba_audio_stream_audio_patch.c
 )
 
 ameba_list_append_if(CONFIG_AMEBALITE private_sources
-    ${c_SOC_TYPE}/ameba_audio_stream_audio_patch.c
+    freertos/${c_SOC_TYPE}/ameba_audio_stream_audio_patch.c
 )
 
 ameba_list_append_if(CONFIG_AUDIO_DEVICE_A2DP private_sources
-    a2dp/a2dp_audio_hw_card.c
-    a2dp/a2dp_audio_hw_stream_out.c
+    freertos/a2dp/a2dp_audio_hw_card.c
+    freertos/a2dp/a2dp_audio_hw_stream_out.c
 )
 
 ameba_list_append_if(CONFIG_AUDIO_DEVICE_USB private_sources
-    usb/usb_audio_hw_card.c
-    usb/usb_audio_hw_stream_out.c
+    freertos/usb/usb_audio_hw_card.c
+    freertos/usb/usb_audio_hw_stream_out.c
 )
 
 ameba_list_append(private_includes
-    ${c_CMPT_AUDIO_DIR}/audio_hal/${c_SOC_TYPE}
+    ${c_CMPT_AUDIO_DIR}/audio_hal/freertos/${c_SOC_TYPE}
     ${c_CMPT_AUDIO_DIR}/interfaces
     ${c_CMPT_AUDIO_DIR}/audio_driver/include
     ${c_CMPT_AUDIO_DIR}/audio_hal/common
+    ${c_CMPT_AUDIO_DIR}/audio_hal/freertos/common
     ${c_CMPT_AUDIO_DIR}/base/xlib/include
     ${c_CMPT_BLUETOOTH_DIR}/api/include
     ${c_CMPT_BLUETOOTH_DIR}/osif

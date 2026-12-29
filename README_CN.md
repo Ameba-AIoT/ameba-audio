@@ -41,7 +41,7 @@ ameba-audio/
 │   ├── hardware/        #   面向 HAL 的硬件接口
 │   ├── usb_audio/       #   USB 音频（UAC）管理器
 │   └── common/          #   共享类型与错误码
-├── audio_hal/           # 硬件抽象层（各 SoC + 通用）
+├── audio_hal/           # 硬件抽象层（先分 OS，再分 SoC）
 │   ├── amebasmart/      #   AmebaSmart (RTL8730E) HAL
 │   ├── amebalite/       #   AmebaLite (RTL8720E) HAL
 │   ├── amebadplus/      #   AmebaDplus (RTL8721Dx) HAL
@@ -79,7 +79,7 @@ ameba-audio/
 最新版文档请访问：[FreeRTOS SDK 及使用指南](https://aiot.realmcu.com/zh/latest/rtos/index.html) —— 涵盖构建系统、逐 SoC 指南及完整的音频应用笔记。
 
 - API 参考：[`interfaces/`](interfaces) 目录下带注释的公开头文件
-- 逐 SoC HAL 说明：`audio_hal/<soc>/README.md`
+- 逐 SoC HAL 说明：`audio_hal/<os>/<soc>/README.md`（`<os>` 为 `freertos` 或 `zephyr`）
 
 更多关于 Ameba 系列芯片的信息，请访问[官方产品页面](https://aiot.realmcu.com/zh/product/index.html)。
 
@@ -120,7 +120,7 @@ ameba.py monitor -p <PORT> -b 1500000
 - **Audio Commands** → 编译 `cmds/` 下的控制台命令
 
 硬件接线（功放、PLL 与 XTAL 时钟选择、端口引脚等）在各 SoC 的
-`component/audio/audio_hal/<soc>/ameba_audio_hw_usrcfg.h` 中配置。
+`component/audio/audio_hal/freertos/<soc>/ameba_audio_hw_usrcfg.h` 中配置。
 
 ### 试用控制台命令
 

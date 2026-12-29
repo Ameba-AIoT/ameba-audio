@@ -37,7 +37,7 @@ you will hear a periodic pop while DRC is on.
   output the recommended value is **1200** (= 25 ms). Both `aplay` and
   `arecord` accept `--period-size 1200` at runtime; the compile-time
   default lives in
-  `component/audio/configs/ameba_audio_mixer_usrcfg.cpp`
+  `component/audio/configs/ameba_audio_mixer_usrcfg.c`
   (`kPrimaryAudioConfig.out_period_frames`).
 
   Example:
