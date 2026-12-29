@@ -44,8 +44,8 @@ struct SpeechMindCallback {
  * @brief Acquire everything the pipeline needs: audio capture and the aivoice
  *        instance (which loads its resources). Call once before SpeechMind_Start().
  *
- * @return AUDIO_OK on success, AUDIO_ERR_INVALID_OPERATION if already inited,
- *         or a negative AUDIO_ERR_* on failure.
+ * @return AMEDIA_OK on success, AMEDIA_ERR_INVALID_OPERATION if already inited,
+ *         or a negative AMEDIA_ERR_* on failure.
  */
 int SpeechMind_Init(void);
 
@@ -55,7 +55,7 @@ int SpeechMind_Init(void);
  *
  * @param[in] callback Kept by reference, so it must outlive the pipeline.
  *                     Unused members must be NULL.
- * @return AUDIO_OK on success, AUDIO_ERR_INVALID_OPERATION if not inited.
+ * @return AMEDIA_OK on success, AMEDIA_ERR_INVALID_OPERATION if not inited.
  */
 int SpeechMind_SetCallback(SpeechMindCallback *callback);
 
@@ -63,7 +63,7 @@ int SpeechMind_SetCallback(SpeechMindCallback *callback);
  * @brief Start listening. Cheap enough to pair with SpeechMind_Stop()
  *        repeatedly; the aivoice resources stay loaded in between.
  *
- * @return AUDIO_OK on success, AUDIO_ERR_INVALID_OPERATION if not inited or
+ * @return AMEDIA_OK on success, AMEDIA_ERR_INVALID_OPERATION if not inited or
  *         already started.
  */
 int SpeechMind_Start(void);
@@ -72,7 +72,7 @@ int SpeechMind_Start(void);
  * @brief Stop listening but keep the pipeline loaded, so SpeechMind_Start()
  *        can resume without reloading aivoice resources.
  *
- * @return AUDIO_OK on success, AUDIO_ERR_INVALID_OPERATION if not started.
+ * @return AMEDIA_OK on success, AMEDIA_ERR_INVALID_OPERATION if not started.
  */
 int SpeechMind_Stop(void);
 

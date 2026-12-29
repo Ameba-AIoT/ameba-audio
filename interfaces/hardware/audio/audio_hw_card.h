@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -58,7 +58,7 @@ struct AudioHwCard {
 	 * @return Returns 0 if the operation is successful;
 	 * returns < 0 if error happens.
 	 */
-	int32_t (*SetParameters)(struct AudioHwCard *card, const char *strs);
+	int (*SetParameters)(struct AudioHwCard *card, const char *strs);
 
 	/**
 	 * @brief Get parameters of AudioHwcard.
@@ -78,7 +78,7 @@ struct AudioHwCard {
 	 * @return Returns 0 if the operation is successful;
 	 * returns < 0 if error happens.
 	 */
-	int32_t (*SetCaptureVolume)(const struct AudioHwCard *card, float volume);
+	int (*SetCaptureVolume)(const struct AudioHwCard *card, float volume);
 
 	/**
 	 * @brief Get capture volume of AudioHwcard.
@@ -88,7 +88,7 @@ struct AudioHwCard {
 	 * @return Returns 0 if the operation is successful;
 	 * returns < 0 if error happens.
 	 */
-	int32_t (*GetCaptureVolume)(const struct AudioHwCard *card, float *volume);
+	int (*GetCaptureVolume)(const struct AudioHwCard *card, float *volume);
 
 	/**
 	 * @brief Set playback volume of AudioHwcard.
@@ -98,7 +98,7 @@ struct AudioHwCard {
 	 * @return Returns 0 if the operation is successful;
 	 * returns < 0 if error happens.
 	 */
-	int32_t (*SetRenderVolume)(const struct AudioHwCard *card, float volume);
+	int (*SetRenderVolume)(const struct AudioHwCard *card, float volume);
 
 	/**
 	 * @brief Get playback volume of AudioHwcard.
@@ -108,7 +108,7 @@ struct AudioHwCard {
 	 * @return Returns 0 if the operation is successful;
 	 * returns < 0 if error happens.
 	 */
-	int32_t (*GetRenderVolume)(const struct AudioHwCard *card, float *volume);
+	int (*GetRenderVolume)(const struct AudioHwCard *card, float *volume);
 
 	/**
 	 * @brief Set mute playback status of AudioHwcard.
@@ -118,7 +118,7 @@ struct AudioHwCard {
 	 * @return Returns 0 if the operation is successful;
 	 * returns < 0 if error happens.
 	 */
-	int32_t (*SetRenderMute)(const struct AudioHwCard *card, bool muted);
+	int (*SetRenderMute)(const struct AudioHwCard *card, bool muted);
 
 	/**
 	 * @brief Get current playback mute status of AudioHwcard.
@@ -128,7 +128,7 @@ struct AudioHwCard {
 	 * @return Returns 0 if the operation is successful;
 	 * returns < 0 if error happens.
 	 */
-	int32_t (*GetRenderMute)(const struct AudioHwCard *card, bool *muted);
+	int (*GetRenderMute)(const struct AudioHwCard *card, bool *muted);
 
 	/**
 	 * @brief Set capture mute status to AudioHwcard.
@@ -138,7 +138,7 @@ struct AudioHwCard {
 	 * @return Returns 0 if the operation is successful;
 	 * returns < 0 if error happens.
 	 */
-	int32_t (*SetCaptureMute)(const struct AudioHwCard *card, bool muted);
+	int (*SetCaptureMute)(const struct AudioHwCard *card, bool muted);
 
 	/**
 	 * @brief Get current capture mute status of AudioHwcard.
@@ -148,7 +148,7 @@ struct AudioHwCard {
 	 * @return Returns 0 if the operation is successful;
 	 * returns < 0 if error happens.
 	 */
-	int32_t (*GetCaptureMute)(const struct AudioHwCard *card, bool *muted);
+	int (*GetCaptureMute)(const struct AudioHwCard *card, bool *muted);
 
 	/**
 	 * @brief Get input buffer size of AudioHwcard.
@@ -169,7 +169,7 @@ struct AudioHwCard {
 	 * @return Returns path index if the operation is successful;
 	 * returns < 0 if error happens.
 	 */
-	int32_t (*CreateAudioPatch)(struct AudioHwCard *card,
+	int (*CreateAudioPatch)(struct AudioHwCard *card,
 			int32_t num_sources, struct AudioHwPatchConfig *sources,
 			int32_t num_sinks, struct AudioHwPatchConfig *sinks);
 
@@ -181,7 +181,7 @@ struct AudioHwCard {
 	 * @return Returns 0 if the operation is successful;
 	 * returns < 0 if error happens.
 	 */
-	int32_t (*ReleaseAudioPatch)(struct AudioHwCard *card, int32_t patch_index);
+	int (*ReleaseAudioPatch)(struct AudioHwCard *card, int32_t patch_index);
 
 	/**
 	 * @brief Creates AudioHwStreamOut.

@@ -93,7 +93,7 @@ static uint32_t CaptureSample(uint32_t channels, uint32_t rate, uint32_t record_
 	}
 
 	/*get all cards*/
-	int32_t cards_size = audio_manager->GetCardsCount(audio_manager);
+	int cards_size = audio_manager->GetCardsCount(audio_manager);
 	struct AudioHwCardDescriptor *card_descs = audio_manager->GetCards(audio_manager);
 
 	if (cards_size < 0) {

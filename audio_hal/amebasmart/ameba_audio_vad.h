@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Realtek, LLC.
+ * Copyright (c) 2026 Realtek Semiconductor Corp.
  * All rights reserved.
  *
  * Licensed under the Realtek License, Version 1.0 (the "License");
@@ -30,6 +30,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <sys/types.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -72,19 +73,19 @@ void ameba_audio_vad_close(struct AmebaAudioVad *self);
  * @brief Enable VAD detector + IRQ + AP wake source, switch VADMEM clock to
  *        `CKSL_VADM_VAD` for sleep. Idempotent.
  */
-int32_t ameba_audio_vad_arm(struct AmebaAudioVad *self);
+int ameba_audio_vad_arm(struct AmebaAudioVad *self);
 
 /**
  * @brief Disable VAD detector + IRQ. Idempotent.
  */
-int32_t ameba_audio_vad_disarm(struct AmebaAudioVad *self);
+int ameba_audio_vad_disarm(struct AmebaAudioVad *self);
 
 /**
  * @brief Block on the wake semaphore. Returns 0 on wake-up, < 0 on timeout.
  *        On success, the wake callback (if registered) is invoked from worker
  *        context before this function returns.
  */
-int32_t ameba_audio_vad_wait_wakeup(struct AmebaAudioVad *self, uint32_t timeout_ms);
+int ameba_audio_vad_wait_wakeup(struct AmebaAudioVad *self, uint32_t timeout_ms);
 
 /**
  * @brief Read PCM out of the VAD SRAM ring via fwlib's `get_vad_data`.
@@ -100,13 +101,13 @@ int32_t ameba_audio_vad_wait_wakeup(struct AmebaAudioVad *self, uint32_t timeout
  *        costs 32 * channel_count bytes. Returns bytes copied, or 0 if the
  *        request was smaller than 1 ms.
  */
-int32_t ameba_audio_vad_read_lookback(struct AmebaAudioVad *self, void *buffer, size_t buffer_bytes);
+ssize_t ameba_audio_vad_read_lookback(struct AmebaAudioVad *self, void *buffer, size_t buffer_bytes);
 
 /**
  * @brief Switch ADC clock from VAD codec path to audio codec path so that
  *        AudioRecord can subsequently bring up SPORT/GDMA on the same mic.
  */
-int32_t ameba_audio_vad_switch_to_record(struct AmebaAudioVad *self);
+int ameba_audio_vad_switch_to_record(struct AmebaAudioVad *self);
 
 /**
  * @brief Full 8-step recovery: re-enable AC/AUDIO clocks, codec LDO, AMIC bias,
@@ -114,13 +115,13 @@ int32_t ameba_audio_vad_switch_to_record(struct AmebaAudioVad *self);
  *        IRQ enable, VADMEM clock back to VAD source, release the wakelock
  *        taken in the IRQ. Idempotent and safe whether or not AudioRecord ran.
  */
-int32_t ameba_audio_vad_rearm_full(struct AmebaAudioVad *self);
+int ameba_audio_vad_rearm_full(struct AmebaAudioVad *self);
 
 /**
  * @brief Update detection thresholds. NOP for fields left at 0 in `cfg`.
  *        Safe to call any time after `_open`; effective immediately.
  */
-int32_t ameba_audio_vad_set_thresholds(struct AmebaAudioVad *self, const struct AmebaAudioVadConfig *cfg);
+int ameba_audio_vad_set_thresholds(struct AmebaAudioVad *self, const struct AmebaAudioVadConfig *cfg);
 
 /**
  * @brief Latest VAD trigger address inside the SRAM ring (raw fwlib value).

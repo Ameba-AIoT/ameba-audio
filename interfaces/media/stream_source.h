@@ -40,6 +40,8 @@
 #include <stdint.h>
 #include <sys/types.h>
 
+#include "media/media_errnos.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -51,14 +53,14 @@ struct StreamSource {
      *
      * @param source The StreamSource object pointer.
      * @return Returns a value listed below: \n
-     * int32_t | Description
+     * int | Description
      * ----------------------| -----------------------
-     * AUDIO_OK | prepare success.
-     * AUDIO_ERR_NO_INIT | source init fail.
+     * AMEDIA_OK | prepare success.
+     * AMEDIA_ERR_NO_INIT | source init fail.
      * @since 1.0
      * @version 1.0
      */
-    int32_t (*CheckPrepared)(const StreamSource *source);
+    int (*CheckPrepared)(const StreamSource *source);
 
     /**
      * @brief Returns the number of bytes read, or error value on failure. It's not an error if
@@ -70,7 +72,7 @@ struct StreamSource {
      * @param data The pointer that stores the data.
      * @param size The size of data to read.
      * @return Returns the number of bytes read, or error value on failure: \n
-     * AUDIO_ERR_INVALID_OPERATION | the operation is invalid.
+     * AMEDIA_ERR_INVALID_OPERATION | the operation is invalid.
      * STREAM_SOURCE_EOF | read meet the end of stream.
      * STREAM_SOURCE_READ_AGAIN | need to read again.
      * @since 1.0
@@ -84,15 +86,15 @@ struct StreamSource {
      * @param source The StreamSource object pointer.
      * @param size The size of the source.
      * @return Returns a value listed below: \n
-     * int32_t | Description
+     * int | Description
      * ----------------------| -----------------------
-     * AUDIO_OK | the operation is successful.
+     * AMEDIA_OK | the operation is successful.
      * STREAM_SOURCE_FAIL | operation is failed.
      * STREAM_SOURCE_UNKNOWN_LENGTH | this is an unknown length source.
      * @since 1.0
      * @version 1.0
      */
-    int32_t (*GetLength)(const StreamSource *source, int64_t *size);
+    int (*GetLength)(const StreamSource *source, int64_t *size);
 };
 
 enum {

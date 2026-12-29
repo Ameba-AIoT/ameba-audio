@@ -24,7 +24,6 @@
 #include "audio/audio_service.h"
 #include "audio/audio_track.h"
 #include "audio/audio_equalizer.h"
-#include "common/audio_errnos.h"
 
 #include "audio_cmd_common.h"
 

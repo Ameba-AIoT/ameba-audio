@@ -104,31 +104,31 @@ void AudioRecord_Destroy(struct AudioRecord *record);
  * @param config a {@link AudioRecordConfig} instance used to configure record information.
  * @param flags is the input flags of struct AudioRecord.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_NO_INIT | the init is not done.
- * AUDIO_ERR_INVALID_OPERATION | the config value is not proper.
- * AUDIO_ERR_NO_MEMORY | the memory alloc for record is fail.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_NO_INIT | the init is not done.
+ * AMEDIA_ERR_INVALID_OPERATION | the config value is not proper.
+ * AMEDIA_ERR_NO_MEMORY | the memory alloc for record is fail.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioRecord_Init(struct AudioRecord *record, const AudioRecordConfig *config, uint32_t flags);
+int AudioRecord_Init(struct AudioRecord *record, const AudioRecordConfig *config, uint32_t flags);
 
 /**
  * @brief Start audio record.
  *
  * @param record is the pointer of struct AudioRecord.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | should not start now.
- * AUDIO_ERR_DEAD_OBJECT | the ipc is dead.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | should not start now.
+ * AMEDIA_ERR_DEAD_OBJECT | the ipc is dead.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioRecord_Start(struct AudioRecord *record);
+int AudioRecord_Start(struct AudioRecord *record);
 
 /**
  * @brief Stop audio record.
@@ -190,14 +190,14 @@ int32_t AudioRecord_GetBufferSize(struct AudioRecord *record);
  * @param record is the pointer of struct AudioRecord.
  * @param sample_rate the sample_rate of record.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioRecord_SetSampleRate(struct AudioRecord *record, uint32_t sample_rate);
+int AudioRecord_SetSampleRate(struct AudioRecord *record, uint32_t sample_rate);
 
 /**
  * @brief Get samplerate of audio record.
@@ -215,14 +215,14 @@ uint32_t AudioRecord_GetSampleRate(struct AudioRecord *record);
  * @param record is the pointer of struct AudioRecord.
  * @param channel_count the channel count of record.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioRecord_SetChannelCount(struct AudioRecord *record, uint32_t channel_count);
+int AudioRecord_SetChannelCount(struct AudioRecord *record, uint32_t channel_count);
 
 /**
  * @brief Get channel count of audio record.
@@ -251,14 +251,14 @@ uint32_t AudioRecord_GetFormat(struct AudioRecord *record);
  * @param format supports AUDIO_FORMAT_PCM_16_BIT,
  * AUDIO_FORMAT_PCM_8_24_BIT, AUDIO_FORMAT_PCM_32_BIT.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioRecord_SetFormat(struct AudioRecord *record, uint32_t format);
+int AudioRecord_SetFormat(struct AudioRecord *record, uint32_t format);
 
 /**
  * @brief Set params of record.
@@ -282,14 +282,14 @@ int32_t AudioRecord_SetFormat(struct AudioRecord *record, uint32_t format);
  * strs alsa supports to set the channel of reference like:"ref_channel=2"
  * The meaning of the string: it means channel2 is the reference channel.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioRecord_SetParameters(struct AudioRecord *audio_record, const char *strs);
+int AudioRecord_SetParameters(struct AudioRecord *audio_record, const char *strs);
 
 /**
  * @brief Get timestamp of audio_record.
@@ -297,14 +297,14 @@ int32_t AudioRecord_SetParameters(struct AudioRecord *audio_record, const char *
  * @param audio_record is the pointer of struct AudioRecord.
  * @param tstamp the timestamp get from audio framework.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t    AudioRecord_GetTimestamp(struct AudioRecord *audio_record, AudioTimestamp *tstamp);
+int    AudioRecord_GetTimestamp(struct AudioRecord *audio_record, AudioTimestamp *tstamp);
 
 /**
  * @brief Get present recording PTS of record.
@@ -313,14 +313,14 @@ int32_t    AudioRecord_GetTimestamp(struct AudioRecord *audio_record, AudioTimes
  * @param now_ns the system time.
  * @param audio_ns the audio recording time.
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioRecord_GetPresentTime(struct AudioRecord *audio_record, int64_t *now_ns, int64_t *audio_ns);
+int AudioRecord_GetPresentTime(struct AudioRecord *audio_record, int64_t *now_ns, int64_t *audio_ns);
 
 /**
  * @brief Get present recording PTS of record.
@@ -328,14 +328,14 @@ int32_t AudioRecord_GetPresentTime(struct AudioRecord *audio_record, int64_t *no
  * @param audio_record is the pointer of struct AudioRecord.
  * @param trigger_ns the time record is triggered(start or stop).
  * @return Returns a value listed below: \n
- * int32_t | Description
+ * int | Description
  * ----------------------| -----------------------
- * AUDIO_OK | the operation is successful.
- * AUDIO_ERR_INVALID_OPERATION | param not supported.
+ * AMEDIA_OK | the operation is successful.
+ * AMEDIA_ERR_INVALID_OPERATION | param not supported.
  * @since 1.0
  * @version 1.0
  */
-int32_t AudioRecord_GetTriggerTimestamp(struct AudioRecord *audio_record, int64_t *trigger_ns);
+int AudioRecord_GetTriggerTimestamp(struct AudioRecord *audio_record, int64_t *trigger_ns);
 
 /** @} End of AudioRecord_Functions group */
 

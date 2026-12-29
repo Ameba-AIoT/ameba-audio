@@ -64,7 +64,6 @@
 #include "audio/audio_record.h"
 #include "audio/audio_service.h"
 #include "audio/audio_type.h"
-#include "common/audio_errnos.h"
 
 #include "audio_cmd_common.h"
 
@@ -375,7 +374,7 @@ static int vad_stage2_asr_from_audiorecord(const vad_params_t *p)
         .device        = (uint32_t)p->mic,
         .buffer_bytes  = 0,
     };
-    if (AudioRecord_Init(record, &cfg, AUDIO_INPUT_FLAG_NONE) != AUDIO_OK) {
+    if (AudioRecord_Init(record, &cfg, AUDIO_INPUT_FLAG_NONE) != AMEDIA_OK) {
         RTK_LOGS(TAG, RTK_LOG_ALWAYS, "AudioRecord_Init failed\n");
         AudioRecord_Destroy(record);
         return -1;
@@ -446,14 +445,14 @@ static void example_vad_thread(void *param)
         .det_mv_threshold = 10,
         .det_od_threshold = 15,
     };
-    if (AudioVad_Init(&vad_cfg) != AUDIO_OK) {
+    if (AudioVad_Init(&vad_cfg) != AMEDIA_OK) {
         RTK_LOGS(TAG, RTK_LOG_ALWAYS, "AudioVad_Init failed\n");
         vad_aivoice_deinit();
         rtos_task_delete(NULL);
         return;
     }
 
-    if (AudioVad_Start() != AUDIO_OK) {
+    if (AudioVad_Start() != AMEDIA_OK) {
         RTK_LOGS(TAG, RTK_LOG_ALWAYS, "AudioVad_Start failed\n");
         AudioVad_Deinit();
         vad_aivoice_deinit();
@@ -467,7 +466,7 @@ static void example_vad_thread(void *param)
              vad_cfg.mic_index, vad_cfg.channel_count);
 
     while (1) {
-        if (AudioVad_WaitWakeup(0xFFFFFFFFU) != AUDIO_OK) {
+        if (AudioVad_WaitWakeup(0xFFFFFFFFU) != AMEDIA_OK) {
             continue;
         }
 
